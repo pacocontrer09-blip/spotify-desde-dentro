@@ -1114,3 +1114,50 @@
 .c21-art path:nth-of-type(3) { display: none; }
 .eco2-paths path { stroke-width: 3; }
 .foot { bottom: 64px !important; right: 400px !important; }
+/* ===== Pasada 3 · fondos de color pleno ===== */
+.t-lilac .k-slab .ch { -webkit-text-stroke-color: #232323; }
+.t-lilac .fr-step i, .t-pink .fr-step i, .t-lime .fr-step i { -webkit-text-stroke-color: #232323 !important; }
+.t-lilac .fr-step.on i, .t-pink .fr-step.on i, .t-lime .fr-step.on i { color: #232323 !important; }
+.t-lilac .fr-step, .t-pink .fr-step, .t-lime .fr-step { color: #232323; }
+.t-lime .d9-mh, .t-lilac .f15-hist { color: #232323 !important; }
+.t-lime .d9-meter { background: rgba(35,35,35,0.16); }
+.t-lime .c20-timer > i { background: rgba(35,35,35,0.18); }
+.t-lime .k-grain, .t-lilac .k-grain, .t-pink .k-grain { mix-blend-mode: multiply; opacity: 0.16; }
+.foot { right: 128px !important; font-size: 21px !important; gap: 24px; }
+.foot > span { white-space: nowrap; }
+.foot > span:last-child { margin-right: 300px; max-width: none !important; overflow: hidden; text-overflow: ellipsis; }
+/* ===== Pasada 4 · calificación 6 → arreglos ===== */
+.foot > span { white-space: normal; }
+.foot > span:first-child { white-space: nowrap; }
+.foot > span:last-child { margin-right: 300px; max-width: 520px; overflow: visible; text-overflow: clip; text-align: right; line-height: 1.15; font-size: 19px; }
+.foot { opacity: 1 !important; align-items: flex-end; }
+.t-paper .foot { color: #4A4A46; }
+.eco2-hub em { font-size: 19px !important; max-width: 190px !important; }
+.side-b .eco2-ex { top: -196px !important; }
+.d12-gl { opacity: 1 !important; color: #232323 !important; }
+.d12-gl.on { color: #C42A18 !important; }
+.d9-rl { font-style: normal; font-size: 22px; font-weight: 800; margin-left: 8px; white-space: nowrap; }
+.d9-row.rep .d9-rep { width: 96px !important; }
+.c20-leg { position: absolute; left: 128px; top: 330px; display: flex; gap: 28px; font-family: 'Archivo', Arial, sans-serif; font-size: 24px; font-weight: 800; color: #232323; }
+.c20-leg span { display: flex; align-items: center; gap: 10px; }
+.c20-leg i { width: 40px; height: 6px; border-radius: 3px; background: #232323; }
+.c20-leg .r i { background: #FF4834; }
+.c20-waves, .c20-stamp { top: 420px !important; }
+.c20-stamp { top: 440px !important; }
+.c20-p1 { top: 660px !important; }
+.c20-flow { top: 400px !important; }
+.c20-prop { top: 690px !important; }
+.c24-w i { font-style: normal; display: inline-block; margin-right: 10px; color: #1ED760; -webkit-text-stroke: 0; }
+.c24-w.on i { color: #1ED760; }
+.f17-ring { left: -40px !important; width: 520px !important; top: -42px !important; height: 140px !important; }
+.references-slide { padding: 110px 128px 96px !important; }
+.references-slide h1 { font-family: 'Archivo', Arial, sans-serif !important; font-weight: 900 !important; font-variation-settings: 'wdth' 104; letter-spacing: -0.01em; }
+.references-slide::before { content: ''; position: absolute; right: -40px; top: -30px; width: 520px; height: 120px; rotate: -5deg; background: repeating-linear-gradient(90deg, #232323 0 46px, #EFF0EB 46px 92px); }
+.d9-rl { width: 260px; display: inline-block; }
+.d9-row:not(.rep) .d9-rep { display: inline-block; width: 96px; }
+.c20-leg { top: 380px !important; }
+.c20-waves { top: 480px !important; }
+.c20-stamp { top: 500px !important; }
+.c20-p1 { top: 730px !important; }
+.c20-flow { top: 460px !important; }
+.c20-prop { top: 760px !important; }

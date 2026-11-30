@@ -80,8 +80,8 @@ export const receipt = (E) => ({
 // ───────────────────────── 15 · CRM ─────────────────────────
 const PHONE = (x, c) => `<g transform="translate(${x} 0)"><rect x="0" y="0" width="64" height="112" rx="12" ${ST(c, 4)}/><path d="M24 98h16" ${ST(c, 4)}/></g>`;
 export const support = (E) => ({
-  ...base(E), theme: 'paper', focus: [1500, 640],
-  world: { mode: 'checker', accent: 'bone2', rings: 0.5, density: 6, speed: 0.08, warp: 0.8, center: [1, 0], fade: [0.55, 1.25], floor: 0 },
+  ...base(E), theme: 'lilac', focus: [1500, 640],
+  world: { mode: 'rings', accent: 'ink', rings: 0.2, center: [1, 1], density: 12, speed: 0.08, warp: 0.05, fade: [0.2, 0.55], floor: 0, base: 0.35 },
   html: `
     ${frame(E, 1, '#FF6FB5')}
     <svg class="f15-phones" data-phones viewBox="0 0 360 120" aria-hidden="true">${PHONE(0, K)}<path d="M96 56 H230 M214 42 L232 56 L214 70" ${ST(K, 4)}/>${PHONE(262, K)}
@@ -205,8 +205,8 @@ export const decision = (E) => ({
 // ───────────────────────── 18 · ERP ─────────────────────────
 const AMT = [[70, 70], [52, 52], [84, 84], [40, 58], [64, 64]];   // el 4.º renglón no cuadra
 export const ledger = (E) => ({
-  ...base(E), theme: 'paper', focus: [1320, 520],
-  world: { mode: 'checker', accent: 'bone2', rings: 0.5, density: 6, speed: -0.08, warp: 0.7, center: [0, 1], fade: [0.6, 1.3], floor: 0 },
+  ...base(E), theme: 'pink', focus: [1320, 520],
+  world: { mode: 'rings', accent: 'ink', rings: 0.2, center: [1, 1], density: 12, speed: 0.08, warp: 0.05, fade: [0.2, 0.55], floor: 0, base: 0.35 },
   html: `
     ${frame(E, 4, '#97CB10')}
     <div class="f18-book" data-book>

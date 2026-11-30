@@ -68,8 +68,8 @@ const FLAG = '<path d="M12 42V6M12 8h22l-5 7 5 7H12" $S/>';
 const MAG = '<circle cx="21" cy="21" r="12" $S/><path d="M30 30l12 12" $S/>';
 const MAIL = '<rect x="6" y="11" width="36" height="26" rx="3" $S/><path d="M7 13l17 13 17-13" $S/>';
 export const voice = (E) => ({
-  ...base(E), theme: 'paper', focus: [520, 520],
-  world: { mode: 'checker', accent: 'bone2', rings: 0.4, density: 6, speed: 0.08, warp: 0.7, center: [1, 0], fade: [0.6, 1.3], floor: 0 },
+  ...base(E), theme: 'lime', focus: [520, 520],
+  world: { mode: 'rings', accent: 'ink', rings: 0.2, center: [1, 1], density: 12, speed: 0.08, warp: 0.05, fade: [0.2, 0.55], floor: 0, base: 0.35 },
   html: `
     ${band('stripes red', 'right:-60px;top:-40px;width:520px;height:130px;rotate:-6deg')}
     ${head(E, { width: 1150, size: 54 })}
@@ -77,6 +77,7 @@ export const voice = (E) => ({
       <path data-wv d="${wave(0, 46)}" ${ST(K, 7)}/>
       <path data-wv d="${wave(0.35, 44)}" ${ST('#FF4834', 6)} opacity="0.95"/>
     </svg>
+    <div class="c20-leg" data-mask><span><i></i>una voz</span><span class="r"><i></i>imita una voz</span></div>
     <div class="c20-stamp" data-stamp>Revisar<br>autorización</div>
     <p class="k-p c20-p1" data-mask>${esc(E.points[0])}</p>
     <div class="c20-flow">
@@ -254,7 +255,7 @@ export const recap = (E) => ({
     <div class="abs" style="left:128px;top:96px;width:820px"><h2 class="k-title" data-mask style="font-size:52px">${esc(E.title)}</h2></div>
     <p class="c24-lead" data-mask>${esc(E.lead)}</p>
     <div class="c24-rec" data-rec><svg viewBox="-50 -50 100 100" aria-hidden="true"><g data-spin>${[48, 42, 36, 30, 24, 18].map((r, k) => `<circle r="${r}" fill="${k % 2 ? P : K}"/>`).join('')}<circle r="10" fill="#1ED760"/><circle r="2" fill="${K}"/></g></svg>
-      ${['Escuchar', 'Publicar', 'Orientar'].map((w, k) => `<b class="c24-w w${k}" data-w>${w}</b>`).join('')}</div>
+      ${['Escuchar', 'Publicar', 'Orientar'].map((w, k) => `<b class="c24-w w${k}" data-w><i>${k + 1}</i>${w}</b>`).join('')}</div>
     <div class="c24-card" data-card>
       ${band('checker', 'position:absolute;left:0;top:0;width:100%;height:70px')}
       <b class="c24-ct">Tres pruebas que haríamos antes de invertir</b>

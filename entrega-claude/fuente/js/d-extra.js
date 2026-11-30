@@ -56,8 +56,8 @@ const days = Array.from({ length: 30 }, () => '<i></i>').join('');
 const UNUSED = new Set([3, 8, 12, 13, 19, 24, 26, 29]);
 const P = { gratis: 'M 700 470 C 790 470, 800 590, 856 596', premium: 'M 700 760 C 790 760, 800 610, 856 604', out: 'M 1100 600 L 1290 600' };
 export const funding = (E) => ({
-  ...base(E), theme: 'paper', focus: [990, 600],
-  world: { mode: 'checker', accent: 'bone2', rings: 1, density: 6, speed: -0.1, warp: 0.8, center: [0.5, 0.0], fade: [0.35, 1.0], floor: 0 },
+  ...base(E), theme: 'lilac', focus: [990, 600],
+  world: { mode: 'rings', accent: 'ink', rings: 0.2, center: [1, 1], density: 12, speed: 0.08, warp: 0.05, fade: [0.2, 0.55], floor: 0, base: 0.35 },
   html: `
     <svg class="money-paths" viewBox="0 0 1920 1080"><defs><marker id="mp-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${Object.entries(P).map(([k, d]) => `<path class="mp" data-p="${k}" d="${d}" marker-end="url(#mp-tip)"/>`).join('')}</svg>
     <div class="m-coins" data-coins></div>

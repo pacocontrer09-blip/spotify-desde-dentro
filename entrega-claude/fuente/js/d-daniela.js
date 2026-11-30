@@ -17,8 +17,8 @@ const bars = (n, h = (i) => 20 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.31)
 // ───────────────────────── 09 · DJ ─────────────────────────
 const MIC = (c = K) => `<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" ${ST(c, 2)}/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" ${ST(c, 2)}/></svg>`;
 export const dj = (E) => ({
-  ...base(E), theme: 'paper', focus: [970, 440],
-  world: { mode: 'checker', accent: 'bone2', rings: 0.5, density: 6, speed: 0.1, warp: 0.9, center: [1, 0], fade: [0.55, 1.25], floor: 0 },
+  ...base(E), theme: 'lime', focus: [970, 440],
+  world: { mode: 'rings', accent: 'ink', rings: 0.2, center: [1, 1], density: 12, speed: 0.08, warp: 0.05, fade: [0.2, 0.55], floor: 0, base: 0.35 },
   html: `
     ${band('dots', 'right:-40px;top:-30px;width:520px;height:230px;rotate:6deg')}
     ${head(E, { width: 1150 })}
@@ -33,7 +33,7 @@ export const dj = (E) => ({
     ${scribble(['M770 300 C 800 270, 820 280, 840 310', 'M822 300 L842 312 L822 324', 'M1262 430 C 1300 400, 1330 410, 1362 438', 'M1342 428 L1364 440 L1344 452'], { color: K, width: 4, cls: 'd9-ar' })}
     <div class="d9-panel">
       <b class="d9-ph" data-mask>Ajusta lo que influye en tus sugerencias</b><span class="d9-mh" data-mask>influencia en tus sugerencias</span>
-      ${[0, 1, 2].map(k => `<div class="d9-row${k === 1 ? ' rep' : ''}" data-row><i class="d9-cov">${cover(k + 1)}</i><span class="d9-rep" aria-hidden="true">${k === 1 ? ('<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" ' + ST(K, 2.2) + '/></svg>').repeat(3) : ''}</span><span class="d9-meter"><i data-meter style="width:${[46, 96, 38][k]}%"></i></span></div>`).join('')}
+      ${[0, 1].map(k => `<div class="d9-row${k === 1 ? ' rep' : ''}" data-row><i class="d9-cov">${cover(k + 1)}</i><em class="d9-rl">${k === 1 ? 'repetiste una pista' : 'lo que escuchas'}</em><span class="d9-rep" aria-hidden="true">${k === 1 ? ('<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" ' + ST(K, 2.2) + '/></svg>').repeat(3) : ''}</span><span class="d9-meter"><i data-meter style="width:${[46, 96, 38][k]}%"></i></span></div>`).join('')}
       <p class="d9-p2" data-mask>${esc(E.points[1])}</p>
     </div>
     ${grain()}`,
@@ -82,12 +82,12 @@ export const wrapped = (E) => ({
   html: `
     ${head(E, { width: 900, size: 54 })}
     <div class="d10-ctx">
-      <div class="d10-c" data-ctx style="left:230px"><svg viewBox="0 0 100 100">${ICO.gym}</svg></div>
+      <div class="d10-c" data-ctx style="left:300px"><svg viewBox="0 0 100 100">${ICO.gym}</svg></div>
       <div class="d10-cov" data-cov>${cover(0)}</div>
-      <div class="d10-c" data-ctx style="left:830px"><svg viewBox="0 0 100 100">${ICO.book}</svg></div>
-      ${scribble(['M440 470 C 400 420, 360 430, 318 452', 'M330 440 L316 454 L334 462', 'M620 470 C 660 420, 700 430, 742 452', 'M728 440 L744 454 L726 462'], { color: K, width: 4, cls: 'd10-ar' })}
-      <span class="d10-l" style="left:30px"><b>Entrenar</b> → energía</span>
-      <span class="d10-l" style="left:630px"><b>Estudiar</b> → distracción</span>
+      <div class="d10-c" data-ctx style="left:900px"><svg viewBox="0 0 100 100">${ICO.book}</svg></div>
+      ${scribble(['M510 470 C 470 420, 430 430, 388 452', 'M400 440 L386 454 L404 462', 'M690 470 C 730 420, 770 430, 812 452', 'M798 440 L814 454 L796 462'], { color: K, width: 4, cls: 'd10-ar' })}
+      <span class="d10-l" style="left:100px"><b>Entrenar</b> → energía</span>
+      <span class="d10-l" style="left:700px"><b>Estudiar</b> → distracción</span>
     </div>
     <div class="d10-ses">
       <b class="d10-h" data-mask>${esc(before(E.points[0]))}</b>
@@ -230,15 +230,15 @@ export const quality = (E) => ({
     // Bucle: los dos tocan Play al mismo tiempo. Arriba suena de inmediato; abajo carga y suena tarde. El hueco = la espera.
     const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 + READ });
     loop.add(() => { qs.forEach(q => q.classList.remove('on')); gl.classList.remove('on'); }, 0)
-      .set(w0, { strokeDasharray: L0, strokeDashoffset: L0 }, 0).set(w1, { strokeDasharray: L1, strokeDashoffset: L1 }, 0).set(gap, { scaleX: 0 }, 0).set(spin, { opacity: 1 }, 0)
-      .to(w0, { strokeDashoffset: 0, duration: BEAT * 4, ease: 'none' }, BEAT * 0.5)
+      .set(w0, { strokeDasharray: L0, strokeDashoffset: L0, opacity: 0 }, 0).set(w1, { strokeDasharray: L1, strokeDashoffset: L1, opacity: 0 }, 0).set(gap, { scaleX: 0 }, 0).set(spin, { opacity: 1 }, 0)
+      .set(w0, { opacity: 1 }, BEAT * 0.5).to(w0, { strokeDashoffset: 0, duration: BEAT * 4, ease: 'none' }, BEAT * 0.5)
       .to(gap, { scaleX: 1, duration: BEAT * 2.4, ease: 'none' }, BEAT * 0.5)
       .add(() => gl.classList.add('on'), BEAT * 2.9)
       .to(spin, { opacity: 0, duration: 0.2 }, BEAT * 2.9)
-      .to(w1, { strokeDashoffset: 0, duration: BEAT * 2.8, ease: 'none' }, BEAT * 3)
+      .set(w1, { opacity: 1 }, BEAT * 3).to(w1, { strokeDashoffset: 0, duration: BEAT * 2.8, ease: 'none' }, BEAT * 3)
       .add(() => qs[0].classList.add('on'), BEAT * 3.6)
       .add(() => qs[1].classList.add('on'), BEAT * 4.4)
-      .to({}, { duration: 0.01 }, BEAT * 11);
+      .to({}, { duration: 0.01 }, BEAT * 18);
     return () => { tl.kill(); loop.kill(); loops.forEach(l => l.kill()); };
   },
 });
