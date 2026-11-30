@@ -4,6 +4,10 @@ Presentación final de Ciencia de los Servicios (ITESO, Otoño 2026). Es una pá
 
 Equipo: Daniela Olvera Campos · Jesús Nicolas Ureña Bonilla · Francisco Contreras Martínez · Leonardo Figueroa Álvarez.
 
+## Antes de diseñar una diapositiva
+
+Lee [docs/SISTEMA_DE_DISENO.md](docs/SISTEMA_DE_DISENO.md) y copia `slides/_plantilla.js`. Así tu diapositiva hereda el fondo de anillos, las transiciones, la tipografía y el ritmo de 112 bpm. Ejemplos ya terminados: 00 a 04.
+
 ## Cómo se usa al presentar
 
 - Flechas, espacio o clic para avanzar. Clic en el tercio izquierdo para regresar.
