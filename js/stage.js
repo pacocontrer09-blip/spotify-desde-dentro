@@ -68,6 +68,16 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateri
         float aw = fwidth(sq) * 1.2;
         ring = smoothstep(-aw, aw, sq);
       }
+      // Modo 2: semitono (Wrapped 2025). Puntos en rejilla cuyo tamaño respira como una onda que sale del centro.
+      if (uMode > 1.5) {
+        vec2 g = vec2(vUv.x * uAspect, vUv.y) * uDensity;
+        vec2 cell = fract(g) - 0.5;
+        float wv = 0.5 + 0.5 * sin(d * 14.0 - uTime * 2.2);
+        float rad = mix(0.08, 0.36, wv) * (0.35 + 0.65 * (1.0 - smoothstep(0.1, 1.1, d)));
+        float dd = length(cell);
+        float aw2 = fwidth(dd) * 1.2;
+        ring = 1.0 - smoothstep(rad - aw2, rad + aw2, dd);
+      }
       float dm = mix(d, min(d, d2), uDual);
       float far = 1.0 - smoothstep(uFadeIn, uFadeOut, dm);      // se apaga hacia la zona del texto
       float mask = 1.0 - smoothstep(uRadius - 0.004, uRadius, dm); // máscara de entrada
@@ -119,7 +129,7 @@ export function setWorld(spec = {}, dur = 1.1) {
   const to = {
     uAmount: spec.rings ?? 0, uDensity: spec.density ?? 13, uHole: spec.hole ?? 0,
     uSpeed: spec.speed ?? 0.32, uRadius: spec.radius ?? 2.5,
-    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1, uDual: spec.center2 ? 1 : 0, uBandOn: spec.band ? 1 : 0, uSpeed2: spec.speed2 ?? spec.speed ?? 0.32, uPulse: spec.pulse ?? 0, uBase: spec.base ?? 1, uMode: spec.mode === 'checker' ? 1 : 0,
+    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1, uDual: spec.center2 ? 1 : 0, uBandOn: spec.band ? 1 : 0, uSpeed2: spec.speed2 ?? spec.speed ?? 0.32, uPulse: spec.pulse ?? 0, uBase: spec.base ?? 1, uMode: spec.mode === 'checker' ? 1 : spec.mode === 'dots' ? 2 : 0,
   };
   const g = window.gsap;
   if (!g || reduced || dur === 0) {

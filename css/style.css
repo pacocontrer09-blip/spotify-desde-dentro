@@ -348,6 +348,38 @@ body.reduced .alt-wave i { animation: none; transform: scaleY(0.6); }
 .frozen-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: -1; pointer-events: none; }
 .slide.leaving { z-index: 0; }
 
+/* 04 · ecosistema v2: actores fijos con íconos, flujos de lo que aporta cada uno, dominó de falla */
+.eco2-paths { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.eco2-paths path { fill: none; stroke: rgba(239,240,235,0.55); stroke-width: 3; stroke-linecap: round; transition: stroke 250ms, opacity 250ms; }
+.eco-fail .eco2-paths path { opacity: 0.25; }
+.eco2-tokens { position: absolute; inset: 0; pointer-events: none; z-index: 12; }
+.eco2-tok { position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; background: var(--bg); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px var(--ink); will-change: transform, opacity; }
+.eco2-tok svg { width: 24px; height: 24px; }
+.eco2-hub { position: absolute; z-index: 15; width: 236px; height: 236px; border-radius: 50%; background: #1ED760; color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Archivo', Arial, sans-serif;
+  box-shadow: 0 0 0 12px var(--ink), 0 0 0 16px rgba(239,240,235,0.25); transition: filter 300ms; }
+.eco2-hub b { font-size: 46px; font-weight: 900; font-variation-settings: 'wdth' 115; margin-top: 6px; letter-spacing: -0.02em; line-height: 1; }
+.eco2-hub span { font-size: 25px; font-weight: 700; }
+.eco-fail .eco2-hub { filter: grayscale(1) brightness(0.5); }
+.eco2-actor { position: absolute; z-index: 14; width: 0; height: 0; font-family: 'Archivo', Arial, sans-serif; }
+.eco2-badge { position: absolute; left: -58px; top: -58px; width: 116px; height: 116px; border-radius: 50%; background: var(--bg); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px var(--ink); transition: filter 250ms, background 250ms; overflow: hidden; }
+.eco2-badge svg { width: 62px; height: 62px; }
+.eco2-badge .crack { position: absolute; inset: 0; opacity: 0; background:
+  linear-gradient(118deg, transparent 47%, var(--ink) 47.5%, var(--ink) 50.5%, transparent 51%),
+  linear-gradient(64deg, transparent 58%, var(--ink) 58.5%, var(--ink) 60.5%, transparent 61%); transition: opacity 150ms; }
+.eco2-txt { position: absolute; width: 270px; left: -135px; text-align: center; color: var(--paper); background: var(--ink); padding: 8px 10px 10px; border-radius: 14px; }
+.eco2-txt b { display: block; font-size: 26px; font-weight: 900; line-height: 1; font-variation-settings: 'wdth' 110; letter-spacing: -0.015em; }
+.eco2-txt span { display: block; margin-top: 5px; font-size: 22px; line-height: 1.16; opacity: 0.85; }
+.side-b .eco2-txt { top: 70px; }
+.side-t .eco2-txt { bottom: 70px; }
+.eco2-actor.down .eco2-badge { background: var(--red); filter: none; }
+.eco2-actor.down .crack { opacity: 1; }
+.eco2-actor.down .eco2-txt b { color: var(--red); }
+.eco2-actor.stall .eco2-badge { filter: grayscale(1) brightness(0.5); }
+.eco2-actor.stall .eco2-txt { opacity: 0.35; }
+
 /* Pie: tema de clase (lo que el profe busca) + ponente */
 .foot b.topic { font-weight: 800; font-variation-settings: 'wdth' 110; margin-right: 18px; padding: 4px 12px; border-radius: 8px; background: rgba(239,240,235,0.12); }
 .t-paper .foot b.topic { background: rgba(35,35,35,0.08); }
