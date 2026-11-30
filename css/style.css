@@ -200,30 +200,24 @@ body.reduced #grain { animation: none; }
 .yr-k { margin: 10px 0 0; font-size: 24px; font-weight: 600; }
 
 /* 02 · dos lados unidos por Spotify */
-.half { position: absolute; top: 0; bottom: 0; width: 960px; }
-.half-l { left: 0; background: var(--lime); transform-origin: 100% 50%; }
-.half-r { left: 960px; background: var(--lilac); transform-origin: 0 50%; }
-.flow { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
-.flow path { stroke: var(--ink); stroke-width: 4; fill: none; stroke-dasharray: 2 12; stroke-linecap: round; }
-.flow .dot-song { fill: var(--ink); }
-.flow .dot-data { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
-.flow-k { position: absolute; margin: 0; font-family: 'Archivo', Arial, sans-serif; font-size: 22px; font-weight: 700; white-space: nowrap; }
-.hub { position: absolute; width: 180px; height: 180px; border-radius: 50%; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 26px; font-variation-settings: 'wdth' 110; box-shadow: 0 0 0 10px rgba(35,35,35,0.12); }
-.side { position: absolute; top: 384px; width: 480px; display: flex; flex-direction: column; align-items: center; text-align: center; font-family: 'Archivo', Arial, sans-serif; }
-.side-photo { position: relative; width: 240px; height: 240px; }
-.side-photo .wr-circle { inset: 0; border: 6px solid var(--ink); }
-.photo-rings { position: absolute; left: -80px; top: -80px; width: 400px; height: 400px; overflow: visible; }
-.photo-rings circle { fill: none; stroke: var(--ink); stroke-width: 4; opacity: 0.55; }
-.side-h { margin: 26px 0 6px; font-size: 46px; font-weight: 800; font-variation-settings: 'wdth' 115; letter-spacing: -0.02em; }
-.side-b { margin: 0; font-size: 27px; line-height: 1.28; max-width: 440px; font-weight: 500; }
-.versus { position: absolute; left: 0; right: 0; top: 842px; height: 140px; padding: 0 128px; background: var(--ink); color: var(--paper);
-  display: grid; grid-template-columns: 250px auto auto auto 1fr; gap: 40px; align-items: center; font-family: 'Archivo', Arial, sans-serif; }
+.ph { box-shadow: 0 0 0 8px var(--ink); }
+.ph-l { outline: 6px solid var(--lime); outline-offset: 8px; }
+.ph-r { outline: 6px solid var(--lilac); outline-offset: 8px; }
+.hub { position: absolute; width: 180px; height: 180px; border-radius: 50%; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 26px; font-variation-settings: 'wdth' 110; box-shadow: 0 0 0 8px var(--ink), 0 0 0 12px var(--paper); }
+.side { position: absolute; top: 690px; width: 660px; text-align: center; font-family: 'Archivo', Arial, sans-serif; }
+.side-h { margin: 0 0 8px; font-size: 60px; font-weight: 800; font-variation-settings: 'wdth' 118; letter-spacing: -0.025em; line-height: 1; }
+.side-l .side-h { color: var(--lime); } .side-r .side-h { color: var(--lilac); }
+.side-b { margin: 0 auto; font-size: 27px; line-height: 1.28; max-width: 520px; font-weight: 500; }
+.versus { position: absolute; left: 0; right: 0; top: 850px; height: 146px; padding: 0 128px; background: var(--paper); color: var(--ink);
+  display: grid; grid-template-columns: 190px auto auto auto 1fr; gap: 38px; align-items: center; font-family: 'Archivo', Arial, sans-serif; }
 .versus p { margin: 0; }
 .vs-q { font-weight: 800; font-size: 27px; line-height: 1.05; font-variation-settings: 'wdth' 110; }
-.vs { display: flex; align-items: center; gap: 16px; font-size: 22px; line-height: 1.25; }
+.vs { display: flex; align-items: center; gap: 16px; font-size: 22px; line-height: 1.22; }
 .vs .logo { flex: none; }
 .vs b { display: block; font-weight: 800; font-size: 25px; }
-.vs-us { background: rgba(30,215,96,0.14); border: 2px solid #1ED760; border-radius: 18px; padding: 14px 20px; }
+.vs-us { background: var(--ink); color: var(--paper); border-radius: 18px; padding: 14px 22px; font-size: 21px; }
 .vs-us b { color: #1ED760; }
+.t-ink .foot { z-index: 2; }
+.slide:has(.versus) .foot { bottom: 30px; }
 
 [hidden] { display: none !important; }

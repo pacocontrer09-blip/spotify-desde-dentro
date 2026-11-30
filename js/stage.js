@@ -27,6 +27,9 @@ const world = {
   uSpeed: { value: 0.32 },
   uAspect: { value: 16 / 9 },
   uFadeIn: { value: 0.45 }, uFadeOut: { value: 0.9 }, uFloor: { value: 0.07 }, uSheen: { value: 0 }, uWarp: { value: 1 },
+  // Segundo campo de anillos (dos fuentes que se cruzan) y franja vertical donde se ven
+  uDual: { value: 0 }, uCenter2: { value: new THREE.Vector2(0.25, 0.5) }, uAccent2: { value: new THREE.Color(0xA99BFF) },
+  uBand: { value: new THREE.Vector2(0, 1) }, uBandOn: { value: 0 },
 };
 bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
   uniforms: world, depthTest: false, depthWrite: false,
@@ -34,13 +37,14 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateri
   fragmentShader: `
     varying vec2 vUv;
     uniform float uTime, uDensity, uAmount, uRadius, uHole, uSpeed, uAspect, uFadeIn, uFadeOut, uFloor, uSheen, uWarp;
-    uniform vec3 uInk, uAccent; uniform vec2 uCenter;
+    uniform vec3 uInk, uAccent, uAccent2; uniform vec2 uCenter, uCenter2, uBand; uniform float uDual, uBandOn;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
       return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y); }
     void main(){
       vec2 p = vUv - uCenter; p.x *= uAspect;
-      float d = length(p), a = atan(p.y, p.x);
+      vec2 p2 = vUv - uCenter2; p2.x *= uAspect;
+      float d = length(p), a = atan(p.y, p.x), d2 = length(p2);
       // Distorsión lenta: los anillos respiran como onda de sonido
       float w = (noise(vec2(cos(a) * 1.6 + uTime * 0.12, sin(a) * 1.6 + d * 2.2 - uTime * 0.18)) - 0.5) * 0.07;
       w += sin(a * 3.0 + uTime * 0.55) * 0.010 * smoothstep(0.0, 0.6, d);
@@ -48,13 +52,22 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateri
       float s = abs(fract(x) - 0.5) * 2.0;
       float aa = fwidth(x) * 1.5;
       float ring = 1.0 - smoothstep(0.5 - aa, 0.5 + aa, s);
-      float far = 1.0 - smoothstep(uFadeIn, uFadeOut, d);              // se apaga hacia la zona del texto
-      float mask = 1.0 - smoothstep(uRadius - 0.004, uRadius, d); // máscara de entrada
-      float hole = smoothstep(uHole, uHole + 0.003, d);
-      float k = ring * uAmount * mix(uFloor, 1.0, far) * mask * hole;
+      // Segundo campo: donde los dos se cruzan aparece el moiré (XOR), como la ilusión óptica de Wrapped
+      float x2 = (d2 - w * uWarp) * uDensity - uTime * uSpeed;
+      float s2 = abs(fract(x2) - 0.5) * 2.0;
+      float aa2 = fwidth(x2) * 1.5;
+      float ring2 = 1.0 - smoothstep(0.5 - aa2, 0.5 + aa2, s2);
+      ring = mix(ring, abs(ring - ring2), uDual);
+      float dm = mix(d, min(d, d2), uDual);
+      float far = 1.0 - smoothstep(uFadeIn, uFadeOut, dm);      // se apaga hacia la zona del texto
+      float mask = 1.0 - smoothstep(uRadius - 0.004, uRadius, dm); // máscara de entrada
+      float hole = smoothstep(uHole, uHole + 0.003, d) * mix(1.0, smoothstep(uHole, uHole + 0.003, d2), uDual);
+      float band = mix(1.0, smoothstep(uBand.x, uBand.x + 0.07, vUv.y) * (1.0 - smoothstep(uBand.y - 0.07, uBand.y, vUv.y)), uBandOn);
+      float k = ring * uAmount * mix(uFloor, 1.0, far) * mask * hole * band;
+      vec3 acc = mix(uAccent, uAccent2, smoothstep(0.42, 0.58, vUv.x) * uDual);
       // Brillo que gira (vinil): dos lóbulos de luz que dan la vuelta
       k *= mix(1.0, 0.55 + 0.45 * pow(abs(cos(a - uTime * 1.6)), 6.0), uSheen);
-      gl_FragColor = vec4(mix(uInk, uAccent, k), 1.0);
+      gl_FragColor = vec4(mix(uInk, acc, k), 1.0);
       #include <colorspace_fragment>
     }`,
 })));
@@ -89,22 +102,28 @@ export const stage = {
 // (con GSAP si está, si no de golpe) para que el fondo se transforme en vez de cortarse.
 export function setWorld(spec = {}, dur = 1.1) {
   const C = stage.color;
-  const ink = new THREE.Color(C[spec.ink] ?? C.ink), acc = new THREE.Color(C[spec.accent] ?? C.lime);
+  const ink = new THREE.Color(C[spec.ink] ?? C.ink), acc = new THREE.Color(C[spec.accent] ?? C.lime), acc2 = new THREE.Color(C[spec.accent2] ?? C.lilac);
   const to = {
     uAmount: spec.rings ?? 0, uDensity: spec.density ?? 13, uHole: spec.hole ?? 0,
     uSpeed: spec.speed ?? 0.32, uRadius: spec.radius ?? 2.5,
-    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1,
+    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1, uDual: spec.center2 ? 1 : 0, uBandOn: spec.band ? 1 : 0,
   };
   const g = window.gsap;
   if (!g || reduced || dur === 0) {
     world.uInk.value.copy(ink); world.uAccent.value.copy(acc);
     for (const k in to) world[k].value = to[k];
     if (spec.center) world.uCenter.value.set(...spec.center);
+    if (spec.center2) world.uCenter2.value.set(...spec.center2);
+    world.uAccent2.value.copy(acc2);
+    if (spec.band) world.uBand.value.set(...spec.band);
     return;
   }
   g.to(world.uInk.value, { r: ink.r, g: ink.g, b: ink.b, duration: dur, ease: 'expo.inOut', overwrite: true });
   g.to(world.uAccent.value, { r: acc.r, g: acc.g, b: acc.b, duration: dur, ease: 'expo.inOut', overwrite: true });
   for (const k in to) g.to(world[k], { value: to[k], duration: dur, ease: 'expo.inOut', overwrite: true });
+  g.to(world.uAccent2.value, { r: acc2.r, g: acc2.g, b: acc2.b, duration: dur, ease: 'expo.inOut', overwrite: true });
+  if (spec.center2) g.to(world.uCenter2.value, { x: spec.center2[0], y: spec.center2[1], duration: dur, ease: 'expo.inOut', overwrite: true });
+  if (spec.band) g.to(world.uBand.value, { x: spec.band[0], y: spec.band[1], duration: dur, ease: 'expo.inOut', overwrite: true });
   if (spec.center) g.to(world.uCenter.value, { x: spec.center[0], y: spec.center[1], duration: dur, ease: 'expo.inOut', overwrite: true });
 }
 
