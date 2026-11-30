@@ -16,13 +16,13 @@ const ico = {
 export default {
   title: 'Qué hace que alguien elija Spotify',
   topic: 'Diferenciación frente a alternativas',
+  focus: [330, 640],
   speaker: 'Leonardo',
   time: '0:25',
   theme: 'paper',
   source: 'Manual p. 4, refs. [2–8]',
-  world: { accent: 'lime', rings: 0 },
+  world: { mode: 'checker', accent: 'bone2', rings: 1, density: 7, speed: 0.12, warp: 1, center: [0.92, 0.0], fade: [0.55, 1.35], floor: 0 },
   html: `
-    <div class="motif motif-check fade-bl" style="left:0;bottom:0;width:760px;height:420px;color:rgba(35,35,35,0.06)"></div>
     <div class="abs wr" style="left:128px;top:96px;width:1300px">
       <h2 class="wr-hero" data-hero style="font-size:104px;--w:100">
         <span class="ln">Qué hace que alguien</span>

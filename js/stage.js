@@ -29,7 +29,7 @@ const world = {
   uFadeIn: { value: 0.45 }, uFadeOut: { value: 0.9 }, uFloor: { value: 0.07 }, uSheen: { value: 0 }, uWarp: { value: 1 },
   // Segundo campo de anillos (dos fuentes que se cruzan) y franja vertical donde se ven
   uDual: { value: 0 }, uCenter2: { value: new THREE.Vector2(0.25, 0.5) }, uAccent2: { value: new THREE.Color(0xA99BFF) },
-  uBand: { value: new THREE.Vector2(0, 1) }, uBandOn: { value: 0 }, uSpeed2: { value: 0.32 }, uPulse: { value: 0 }, uBase: { value: 1 },
+  uBand: { value: new THREE.Vector2(0, 1) }, uBandOn: { value: 0 }, uSpeed2: { value: 0.32 }, uPulse: { value: 0 }, uBase: { value: 1 }, uMode: { value: 0 },
 };
 bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
   uniforms: world, depthTest: false, depthWrite: false,
@@ -37,7 +37,7 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateri
   fragmentShader: `
     varying vec2 vUv;
     uniform float uTime, uDensity, uAmount, uRadius, uHole, uSpeed, uAspect, uFadeIn, uFadeOut, uFloor, uSheen, uWarp;
-    uniform vec3 uInk, uAccent, uAccent2; uniform vec2 uCenter, uCenter2, uBand; uniform float uDual, uBandOn, uSpeed2, uPulse, uBase;
+    uniform vec3 uInk, uAccent, uAccent2; uniform vec2 uCenter, uCenter2, uBand; uniform float uDual, uBandOn, uSpeed2, uPulse, uBase, uMode;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
       return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y); }
@@ -58,6 +58,16 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateri
       float aa2 = fwidth(x2) * 1.5;
       float ring2 = 1.0 - smoothstep(0.5 - aa2, 0.5 + aa2, s2);
       ring = mix(ring, abs(ring - ring2), uDual);
+      // Modo 1: tablero ondulado (Wrapped 2025). Las casillas se deforman como tela y avanzan lento.
+      if (uMode > 0.5) {
+        vec2 q = vec2(vUv.x * uAspect, vUv.y) * uDensity;
+        q.x += uTime * uSpeed;
+        q.y += sin(q.x * 0.55 + uTime * 0.7) * 0.45 * uWarp;
+        q.x += sin(q.y * 0.45 - uTime * 0.5) * 0.35 * uWarp;
+        float sq = sin(q.x * 3.14159) * sin(q.y * 3.14159);   // signo alterna como tablero
+        float aw = fwidth(sq) * 1.2;
+        ring = smoothstep(-aw, aw, sq);
+      }
       float dm = mix(d, min(d, d2), uDual);
       float far = 1.0 - smoothstep(uFadeIn, uFadeOut, dm);      // se apaga hacia la zona del texto
       float mask = 1.0 - smoothstep(uRadius - 0.004, uRadius, dm); // máscara de entrada
@@ -97,7 +107,7 @@ export const stage = {
     return { x: (p.x * 0.5 + 0.5) * 1920, y: (-p.y * 0.5 + 0.5) * 1080 };
   },
   // Paleta compartida
-  color: { ink: 0x232323, paper: 0xEFF0EB, lime: 0x97CB10, red: 0xFF4834, lilac: 0xA99BFF, pink: 0xFF6FB5 },
+  color: { ink: 0x232323, paper: 0xEFF0EB, lime: 0x97CB10, red: 0xFF4834, lilac: 0xA99BFF, pink: 0xFF6FB5, bone2: 0xDFE0D8, ink2: 0x2E2E2E, green: 0x1ED760 },
   world,
 };
 
@@ -109,7 +119,7 @@ export function setWorld(spec = {}, dur = 1.1) {
   const to = {
     uAmount: spec.rings ?? 0, uDensity: spec.density ?? 13, uHole: spec.hole ?? 0,
     uSpeed: spec.speed ?? 0.32, uRadius: spec.radius ?? 2.5,
-    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1, uDual: spec.center2 ? 1 : 0, uBandOn: spec.band ? 1 : 0, uSpeed2: spec.speed2 ?? spec.speed ?? 0.32, uPulse: spec.pulse ?? 0, uBase: spec.base ?? 1,
+    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1, uDual: spec.center2 ? 1 : 0, uBandOn: spec.band ? 1 : 0, uSpeed2: spec.speed2 ?? spec.speed ?? 0.32, uPulse: spec.pulse ?? 0, uBase: spec.base ?? 1, uMode: spec.mode === 'checker' ? 1 : 0,
   };
   const g = window.gsap;
   if (!g || reduced || dur === 0) {
@@ -161,6 +171,18 @@ export function unmount() {
   }
   if (current.dispose) current.dispose();
   current = null;
+}
+
+// Foto del fondo actual (anillos + escena 3D) en un lienzo 2D: la diapositiva que sale la conserva
+// mientras el fondo compartido ya cambia al de la nueva (sin esto, su fondo cambiaría a media transición).
+export function snapshot() {
+  renderer.clear();
+  renderer.render(bgScene, bgCam);
+  if (current) { renderer.clearDepth(); renderer.render(scene, camera); }
+  const c = document.createElement('canvas');
+  c.width = canvas.width; c.height = canvas.height;
+  c.getContext('2d').drawImage(canvas, 0, 0);
+  return c;
 }
 
 export function step(n) { if (current && current.step) current.step(n); }

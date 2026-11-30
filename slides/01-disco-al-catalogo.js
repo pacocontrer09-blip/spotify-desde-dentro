@@ -9,6 +9,7 @@ const CX = 1450, CY = 560, R = 300, LABEL = 92;
 export default {
   title: 'Del disco al catálogo',
   topic: 'Evolución del servicio',
+  focus: [1450, 560],
   speaker: 'Leonardo',
   time: '0:50',
   theme: 'ink',

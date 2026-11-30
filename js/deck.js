@@ -1,5 +1,5 @@
 // Motor de la presentación: navegación, pasos, índice, pantalla completa y vista del ponente.
-import { mount, step as stepScene, resize, setReduced, setWorld, stage } from './stage.js';
+import { mount, step as stepScene, resize, setReduced, setWorld, stage, snapshot } from './stage.js';
 
 // Versión (la pone index.html) para que el navegador no muestre diapositivas viejas guardadas en caché
 const V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -51,9 +51,23 @@ function render(index, showAll = false, back = false) {
   sec.innerHTML = `${sl.html}
     <div class="foot"><span>${sl.topic ? `<b class="topic">${sl.topic}</b>` : ''}<em>${sl.speaker || ''}</em></span><span>${sl.source || ''}</span></div>`;
   deck.appendChild(sec);
+  // Transición: si cambia el color de fondo, la nueva entra por un IRIS que se abre desde el punto focal
+  // de la anterior (su centro de interés); si el fondo es del mismo color, empuje vertical. Cada diapositiva
+  // puede pedir la suya con transition: 'iris' | 'push' y su origen con enterFrom: [x, y].
+  const prev = slides[prevI] || {};
+  const iris = animate && old && (sl.transition === 'iris' || (sl.transition !== 'push' && (prev.theme || 'ink') !== theme));
   if (old) {
     old.classList.add('leaving');
-    if (animate) {
+    if (iris) {
+      const shot = snapshot();
+      shot.className = 'frozen-bg';
+      old.prepend(shot);
+      const [ox, oy] = sl.enterFrom || prev.focus || [960, 540];
+      sec.style.background = themes[theme] || themes.ink;
+      gsap.fromTo(sec, { clipPath: `circle(0px at ${ox}px ${oy}px)` }, { clipPath: `circle(2300px at ${ox}px ${oy}px)`, duration: 1.1, ease: 'expo.inOut',
+        onComplete: () => { old.remove(); sec.style.background = ''; sec.style.clipPath = ''; } });
+      gsap.to(old, { scale: 0.94, transformOrigin: `${ox}px ${oy}px`, filter: 'brightness(0.78)', duration: 1.1, ease: 'expo.inOut' });
+    } else if (animate) {
       gsap.to(old, { yPercent: back ? 100 : -100, duration: 0.9, ease: 'expo.inOut', onComplete: () => old.remove() });
       gsap.fromTo(sec, { yPercent: back ? -100 : 100 }, { yPercent: 0, duration: 0.9, ease: 'expo.inOut' });
     } else old.remove();
@@ -64,7 +78,7 @@ function render(index, showAll = false, back = false) {
   mount(sl.scene || null);
   setWorld({ ink: theme, ...(sl.world || {}) }, animate ? 1.1 : 0);
   if (sl.enter) {
-    const r = sl.enter(sec, { gsap, stage, reduced: reducedNow(), delay: animate ? 0.55 : 0.1 });
+    const r = sl.enter(sec, { gsap, stage, reduced: reducedNow(), delay: iris ? 0.45 : animate ? 0.55 : 0.1 });
     if (typeof r === 'function') cleanup = r;
   }
   first = false;

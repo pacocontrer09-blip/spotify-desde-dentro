@@ -9,13 +9,15 @@ Todo lo que necesitas para montar una diapositiva nueva con el mismo estilo. Si 
 3. **Se entiende sin el ponente** y se lee desde el fondo del salón: ningún texto de pantalla por debajo de 22 px; el cuerpo, de 26 a 30 px.
 4. **El texto va sobre fondo limpio.** Los anillos, motivos y fotos nunca pasan por debajo de un párrafo.
 5. **Un acento de color por diapositiva** y se alterna el fondo (carbón ↔ hueso), como en Wrapped.
-6. **Nada de relleno de IA:** sin etiquetas encima de los títulos, sin cadenas con « · », sin flechas pegadas al texto, sin títulos con una sola palabra de otro color.
+6. **Ningún fondo liso.** Fondo carbón: anillos (con pulso o dos campos). Fondo hueso: tablero ondulado (`mode: 'checker'`, `accent: 'bone2'`). Siempre con movimiento lento y dejando limpia la zona del texto.
+7. **La transición es parte del diseño.** Si cambia el color de fondo, la nueva entra por un iris que se abre desde el punto focal de la anterior (`focus: [x, y]` en la anterior, o `enterFrom` en la nueva); si es el mismo color, empuje vertical. Mejor aún: que un elemento de la anterior se transforme en el de la nueva (anillos → vinil en 00 → 01).
+8. **Nada de relleno de IA:** sin etiquetas encima de los títulos, sin cadenas con « · », sin flechas pegadas al texto, sin títulos con una sola palabra de otro color.
 
 ## Cómo está armado
 
 | Pieza | Archivo | Qué hace |
 |---|---|---|
-| Navegación y transición | `js/deck.js` | Carga las diapositivas en el orden de `js/order.js`. La que sale sube y arrastra a la que entra (sin fundido). |
+| Navegación y transición | `js/deck.js` | Carga las diapositivas en el orden de `js/order.js`. Iris desde el punto focal cuando cambia el fondo; empuje vertical cuando es el mismo color. Sube la versión en `index.html` (`?v=`) al publicar para que nadie vea archivos viejos. |
 | Mundo continuo | `js/stage.js` | Un solo fondo three.js (shader de anillos) debajo de todas las diapositivas. Cada una sólo le cambia parámetros con `world`. |
 | Ayudantes | `js/wr.js` | `splitChars` (título que se estira), `maskIn` (texto en bloque), `kick` (golpe de bombo), `BEAT`, `EASE`, `DUR`. |
 | Logos | `js/logos.js` | `logo('spotify' | 'applemusic' | 'youtubemusic' | 'amazonmusic', color, tamaño)`. |
@@ -25,6 +27,7 @@ Todo lo que necesitas para montar una diapositiva nueva con el mismo estilo. Si 
 
 ```js
 world: {
+  mode: 'rings',           // 'rings' (default) o 'checker' (tablero ondulado, para fondos hueso)
   accent: 'pink',          // lime · red · lilac · pink · paper
   rings: 1,                // 0 = fondo liso, 1 = anillos
   center: [0.7, 0.5],      // centro en coordenadas 0..1 (x, y desde abajo)

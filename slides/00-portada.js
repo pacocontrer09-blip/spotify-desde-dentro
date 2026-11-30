@@ -7,6 +7,7 @@ import { splitChars } from '../js/wr.js';
 
 export default {
   title: 'Spotify por dentro',
+  focus: [1382, 540],          // de aquí se abre el iris hacia la siguiente
   speaker: 'Leonardo',
   time: '0:15',
   theme: 'ink',

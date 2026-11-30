@@ -18,6 +18,7 @@ const actors = [
 export default {
   title: 'Todo está relacionado',
   topic: 'Ecosistema de servicios',
+  focus: [1350, 548],
   speaker: 'Leonardo',
   time: '1:00',
   theme: 'ink',

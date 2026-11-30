@@ -10,6 +10,7 @@ const uv = ([x, y]) => [x / 1920, 1 - y / 1080];
 export default {
   title: 'Qué obtiene quien escucha y quien publica',
   topic: 'Propuesta de valor',
+  focus: [960, 500],
   speaker: 'Leonardo',
   time: '0:30',
   theme: 'ink',

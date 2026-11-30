@@ -20,11 +20,12 @@ const bars = [86, 58, 40, 26, 16].map(h => `<i style="--h:${h}%"></i>`).join('')
 export default {
   title: '¿Quién paga, quién cobra y qué recibe?',
   topic: 'Modelo de ingresos',
+  focus: [960, 600],
   speaker: 'Leonardo',
   time: '0:50',
   theme: 'paper',
   source: 'Manual pp. 4–5, 8–9 · Barras y calendario ilustrativos',
-  world: { accent: 'red', rings: 0 },
+  world: { mode: 'checker', accent: 'bone2', rings: 1, density: 6, speed: -0.1, warp: 0.8, center: [0.5, 0.0], fade: [0.35, 1.0], floor: 0 },
   html: `
     <svg class="money-paths" data-paths viewBox="0 0 1920 1080">${PATHS.map((d, k) => `<path class="mp mp${k}" d="${d}"/>`).join('')}<g data-coins></g></svg>
 
@@ -38,7 +39,6 @@ export default {
     <p class="m-col" data-in style="left:128px;top:290px">Entran dos</p>
     <p class="m-col" data-in style="left:1270px;top:290px">Sale una</p>
 
-    <div class="motif motif-dots fade-tr" style="right:0;top:0;width:900px;height:520px;color:rgba(35,35,35,0.11)"></div>
     <div class="m-card" data-card="l" style="left:128px;top:330px;width:522px;height:280px">
       <div class="m-head"><b>Premium</b><span>Pagas acceso por mes.</span></div>
       <div class="cal" data-cal>${days}</div>

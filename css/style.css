@@ -344,6 +344,10 @@ body.reduced .motif { animation: none; }
 .alt-note { position: absolute; left: 128px; top: 918px; margin: 0; font-family: 'Archivo', Arial, sans-serif; font-size: 24px; font-weight: 600; opacity: 0.75; }
 body.reduced .alt-wave i { animation: none; transform: scaleY(0.6); }
 
+/* Transición iris: la diapositiva que sale guarda una foto de su fondo */
+.frozen-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: -1; pointer-events: none; }
+.slide.leaving { z-index: 0; }
+
 /* Pie: tema de clase (lo que el profe busca) + ponente */
 .foot b.topic { font-weight: 800; font-variation-settings: 'wdth' 110; margin-right: 18px; padding: 4px 12px; border-radius: 8px; background: rgba(239,240,235,0.12); }
 .t-paper .foot b.topic { background: rgba(35,35,35,0.08); }
