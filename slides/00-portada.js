@@ -4,7 +4,7 @@ export default {
   speaker: 'Leonardo',
   time: '0:10',
   theme: 'ink',
-  source: 'ITESO · Ciencia de los Servicios · Otoño 2026',
+  source: 'ITESO · Otoño 2026 · Fotografía ilustrativa generada para el manual',
   html: `
     <img class="abs photo round in-pop" style="--i:2;left:1180px;top:200px;width:560px;height:560px;border:14px solid var(--lime)" src="assets/portada_auriculares.jpg" alt="Persona con audífonos que escucha música con los ojos cerrados">
     <div class="abs sticker c-red tilt-r in-pop" style="--i:4;left:1560px;top:150px;width:230px;height:230px"><p class="say" style="font-size:34px">Cómo un catálogo se vuelve servicio</p></div>

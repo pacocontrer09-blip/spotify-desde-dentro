@@ -7,14 +7,13 @@ const actors = [
   { id: 'titulares', name: 'Titulares de derechos', c: 'pink' },
   { id: 'oyentes', name: 'Oyentes', c: 'lime' },
   { id: 'anunciantes', name: 'Anunciantes', c: 'paper' },
-  { id: 'equipo', name: 'Equipo de Spotify', c: 'lime' },
   { id: 'socios', name: 'Socios tecnológicos', c: 'lilac' },
 ];
 // Relaciones con su palabra corta
 const links = [
   ['artistas', 'sellos', 'catálogo'], ['sellos', 'centro', 'catálogo'], ['centro', 'oyentes', 'reproducción'],
   ['oyentes', 'centro', 'preferencias'], ['anunciantes', 'centro', 'publicidad'], ['centro', 'titulares', 'regalías'],
-  ['titulares', 'artistas', 'regalías'], ['equipo', 'centro', 'reproducción'], ['socios', 'centro', 'reproducción'], ['oyentes', 'anunciantes', 'audiencia'],
+  ['titulares', 'artistas', 'regalías'], ['socios', 'centro', 'reproducción'],
 ];
 
 export default {
@@ -24,15 +23,20 @@ export default {
   theme: 'ink',
   source: 'Manual pp. 8–9 · Elaboración propia',
   html: `
-    <p class="concept">Ecosistema de servicios</p>
+    <p class="concept">Ecosistema de servicios · marco de Lusch y Nambisan</p>
     <h2 class="title in" style="--i:0">Todo está relacionado</h2>
     <div class="abs node-label" data-node="centro"><p class="pill lime" style="font-size:34px">Spotify</p></div>
     ${actors.map(a => `<div class="abs node-label" data-node="${a.id}"><p class="pill ${a.c}">${a.name}</p></div>`).join('')}
     <div class="abs row" style="left:128px;bottom:110px;gap:12px;flex-wrap:wrap;width:1664px">
       ${['catálogo', 'audiencia', 'regalías', 'preferencias', 'publicidad', 'reproducción'].map((w, k) => `<p class="pill line in" style="--i:${k + 3};font-size:22px">${w}</p>`).join('')}
     </div>`,
-  notes: `Mapa completo desde el inicio; mantenerlo estable mientras se explica.
-«Un artista pone la música. Un sello o una distribuidora ayuda a incorporarla al catálogo. El oyente le da una audiencia y sus decisiones dejan señales que Spotify puede usar para recomendar. Los anunciantes pagan por llegar a esa audiencia, y los equipos de Spotify y sus socios sostienen la reproducción. Esas relaciones se alimentan entre sí. Esa red de personas y empresas que aportan y reciben algo es el ecosistema de Spotify.»
+  notes: `Idea en una frase: Para que suene una canción participan muchas personas y empresas que dependen unas de otras.
+Explicación sencilla: Es como un equipo de fútbol: si falla el portero, pierde todo el equipo aunque los demás jueguen bien.
+Palabras técnicas, en simple: Ecosistema de servicios = la red de todos los que aportan algo y reciben algo a cambio, con reglas compartidas.
+
+Mapa completo desde el inicio; mantenerlo estable mientras se explica.
+«Un artista pone la música. Un sello o una distribuidora ayuda a incorporarla al catálogo. El oyente le da una audiencia y sus decisiones dejan señales que Spotify puede usar para recomendar. Los anunciantes pagan por espacios para llegar a esa audiencia. Los socios tecnológicos habilitan o amplían la reproducción en dispositivos e infraestructura, y Spotify administra el acceso y coordina. Esas relaciones se alimentan entre sí. Esa red de personas y empresas que aportan y reciben algo, siguiendo reglas compartidas, es el ecosistema de Spotify.»
+Marco visto en clase: Lusch y Nambisan explican la innovación en servicios con tres partes: ecosistema, plataforma y cocreación. Hoy vamos a recorrer las tres.
 Distinguir a los titulares de derechos musicales de los accionistas que escuchan la presentación.`,
   scene(THREE, stage) {
     const C = stage.color;

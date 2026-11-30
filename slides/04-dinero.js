@@ -21,10 +21,14 @@ export default {
     <div class="abs sticker c-ink" style="left:880px;top:430px;width:300px;height:300px" data-step="1"><p class="mega" style="font-size:72px;color:var(--lime)">Spotify</p></div>
     <svg class="abs flow" data-step="2" style="left:1190px;top:560px" width="190" height="40" viewBox="0 0 190 40" aria-label="Flecha de regalías"><path d="M5 20 H 170 M150 5 L 175 20 L 150 35" fill="none" stroke="#FF4834" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="abs col" style="left:1390px;top:420px;gap:24px;width:400px" data-step="2">
-      <div class="card c-red"><p class="say" style="font-size:36px">Regalías</p><p class="small">Van a titulares de derechos, según sus reglas.</p></div>
+      <div class="card c-red"><p class="say" style="font-size:36px">Regalías</p><p class="small">Van a titulares de derechos, según su participación en reproducciones elegibles.</p></div>
       <div class="card c-lilac"><p class="say" style="font-size:32px">Artistas</p><p class="small">Reciben lo que les toque según sus acuerdos.</p></div>
     </div>
-    <p class="abs say" data-step="3" style="left:128px;top:880px;width:1664px;font-size:38px">El catálogo atrae oyentes, la audiencia sostiene los ingresos y los titulares hacen posible el contenido.</p>`,
-  notes: `«Quien paga Premium compra acceso por un periodo, y un mes que deja pasar se vence. Quien usa la opción gratuita puede escuchar con anuncios. El anunciante paga por llegar a una audiencia. [clic] Spotify, por su parte, paga regalías a titulares de derechos según sus reglas. Los artistas reciben lo que les corresponda conforme a sus acuerdos. [clic] Para un inversionista, esta es la relación que importa: el catálogo atrae oyentes, la audiencia sostiene ingresos y los titulares de derechos hacen posible ofrecer ese contenido. Veamos cómo entra una canción.»
+    <p class="abs say" data-step="3" style="left:128px;top:880px;width:1664px;font-size:38px">Nuestra lectura: el catálogo atrae oyentes, la audiencia sostiene los ingresos y los titulares hacen posible el contenido.</p>`,
+  notes: `Idea en una frase: El dinero entra por suscripciones y anuncios, y sale en regalías para los dueños de la música.
+Explicación sencilla: Es como una renta: pagas cada mes por usar algo que no es tuyo; si no lo usas ese mes, igual se te va.
+Palabras técnicas, en simple: Caducidad = lo que no usaste a tiempo no se guarda para después. Regalías = el pago a quien tiene los derechos de una canción.
+
+«Quien paga Premium compra acceso por un periodo, y un mes que deja pasar se vence. Quien usa la opción gratuita puede escuchar con anuncios. El anunciante paga por llegar a una audiencia. [clic] Spotify, por su parte, distribuye regalías a los titulares de derechos según su participación en reproducciones elegibles. Los artistas reciben lo que les corresponda conforme a sus acuerdos. [clic] Nuestra lectura, para un inversionista, es que esta es la relación que importa: el catálogo atrae oyentes, la audiencia sostiene ingresos y los titulares de derechos hacen posible ofrecer ese contenido. Veamos cómo entra una canción.»
 Evitar porcentajes de ingresos, márgenes y rentabilidad: el manual no los calcula.`,
 };

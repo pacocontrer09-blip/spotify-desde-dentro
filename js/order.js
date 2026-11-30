@@ -17,6 +17,7 @@ export const order = [
   '13-ampliar-experiencia',
   '14-sostener',
   '15-decision',
+  'r0-servicio',
   'r1-premisas',
   'r2-indicadores',
   'r3-fuentes',

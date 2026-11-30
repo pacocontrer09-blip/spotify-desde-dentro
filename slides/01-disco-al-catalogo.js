@@ -8,13 +8,19 @@ export default {
   theme: 'ink',
   source: 'Manual pp. 3–5, 9',
   html: `
-    <p class="concept">De la propiedad al acceso · intangibilidad · licuefacción de recursos</p>
+    <p class="concept">Qué es un servicio · de la propiedad al acceso · intangibilidad · licuefacción de recursos</p>
     <h2 class="title in" style="--i:0">Del disco al catálogo</h2>
-    <div class="abs col" style="left:128px;top:620px;width:620px;gap:20px">
-      <p class="say" data-step="0">Antes: comprabas una copia.</p>
+    <div class="abs col" style="left:128px;top:470px;width:700px;gap:18px">
+      <p class="say" data-step="0">Antes: comprabas un disco o una descarga.</p>
       <p class="say" data-step="1" style="color:var(--lime)">Ahora: entras a un catálogo licenciado y reproduces bajo demanda.</p>
+      <p class="body" data-step="2">Un servicio son actividades e interacciones que resuelven una necesidad. La necesidad de escuchar no cambió: cambió cómo se cubre.</p>
     </div>`,
-  notes: `«Antes, para volver a escuchar una canción cuando quisiéramos, comprábamos un disco o una descarga. [clic] Con Spotify, en lugar de comprar una copia, entramos a un catálogo licenciado y reproducimos bajo demanda. La música digital hizo posible separar el audio del disco y ofrecerlo por internet. Spotify convirtió ese acceso en un servicio que usamos continuamente. Por eso tiene que funcionar cada vez que volvemos a abrirlo.»
+  notes: `Idea en una frase: Antes comprabas la música; ahora pagas por poder escucharla cuando quieras.
+Explicación sencilla: Es como la diferencia entre comprar películas en DVD y tener Netflix: ya no guardas el disco, entras a un catálogo.
+Palabras técnicas, en simple: Licuefacción de recursos = el audio se 'despega' del disco físico y puede viajar por internet, como el agua que toma la forma de cualquier vaso.
+
+«Antes, para volver a escuchar una canción cuando quisiéramos, comprábamos un disco: vinilo, casete o CD. Después llegaron las descargas, como iTunes, donde comprabas cada archivo. [clic] Con Spotify, en lugar de comprar una copia, entramos a un catálogo licenciado y reproducimos bajo demanda. La música digital hizo posible separar el audio del disco y ofrecerlo por internet. Spotify convirtió ese acceso en un servicio que usamos continuamente. Por eso tiene que funcionar cada vez que volvemos a abrirlo.» [clic]
+«Eso es un servicio: actividades e interacciones que resuelven una necesidad o generan valor (Fitzsimmons, Fitzsimmons y Bordoloi; Vargo y Lusch). No nos llevamos la canción como objeto: pagamos por poder escucharla cuando la necesitamos. A eso se le llama intangibilidad.»
 Etiqueta: paso de la propiedad al acceso, intangibilidad y licuefacción de recursos (el audio se separa de su soporte).`,
   scene(THREE, stage) {
     const C = stage.color;
