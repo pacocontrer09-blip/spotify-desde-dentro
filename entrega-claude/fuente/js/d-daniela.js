@@ -6,6 +6,7 @@
 //  13 metrics  · lima pleno     · una sesión como pista con marcas; «¿Te sirvió?» gigante al final
 // Texto de Leo palabra por palabra (lead, puntos y textos del visual original).
 import { BEAT, EASE, splitChars } from './wr.js';
+import { logo } from './logos.js';
 import { slab, band, grain, scribble, slabIn, slabBreathe, drawIn, bandIn, esc, before, after, head, maskUp, cover } from './kit.js';
 
 const K = '#232323', P = '#EFF0EB';
@@ -14,60 +15,65 @@ const base = (E) => ({ title: E.title, topic: E.topic, speaker: E.speaker, time:
 const bars = (n, h = (i) => 20 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.31)) * 80) => Array.from({ length: n }, (_, i) => `<i style="height:${h(i).toFixed(1)}%"></i>`).join('');
 
 // ───────────────────────── 09 · DJ ─────────────────────────
+const MIC = (c = K) => `<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" ${ST(c, 2)}/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" ${ST(c, 2)}/></svg>`;
 export const dj = (E) => ({
-  ...base(E), theme: 'paper', focus: [1300, 400],
-  world: { mode: 'checker', accent: 'bone2', rings: 1, density: 6, speed: 0.1, warp: 0.9, center: [1, 0], fade: [0.5, 1.2], floor: 0 },
+  ...base(E), theme: 'paper', focus: [970, 440],
+  world: { mode: 'checker', accent: 'bone2', rings: 0.5, density: 6, speed: 0.1, warp: 0.9, center: [1, 0], fade: [0.55, 1.25], floor: 0 },
   html: `
     ${band('dots', 'right:-40px;top:-30px;width:520px;height:230px;rotate:6deg')}
     ${head(E, { width: 1150 })}
-    ${slab('DJ', { color: '#A99BFF', size: 380, style: 'left:112px;top:300px' })}
-    <p class="k-p" data-mask style="left:128px;top:640px;width:620px">${esc(E.points[0])}</p>
-    <div class="d9-bubble" data-bubble><b>«Pon algo para entrenar»</b></div>
-    ${scribble(['M1240 470 C 1260 520, 1300 540, 1352 548', 'M1336 536 L1354 549 L1334 560', 'M520 330 C 620 250, 760 300, 846 352', 'M826 338 L848 353 L824 364'], { color: K, width: 4, cls: 'd9-ar' })}
-    <div class="d9-wave" data-wave>${bars(26)}</div>
-    <span class="d9-wl k-sm" data-mask>Tu petición cambia lo que suena</span>
+    <div class="d9-bubble" data-bubble><i class="d9-mic">${MIC(K)}</i><b>«Pon algo para entrenar»</b></div>
+    <p class="k-p" data-mask style="left:128px;top:460px;width:640px">${esc(E.points[0])}</p>
+    <div class="d9-dj" data-dj>
+      <div class="d9-djtop">${logo('spotify', '#1ED760', 46)}<b>DJ</b></div>
+      <div class="d9-djwave" data-djwave>${bars(18)}</div>
+      <div class="d9-djfoot"><span>Tu petición cambia lo que suena</span><i>${MIC(P)}</i></div>
+    </div>
+    <div class="d9-wave" data-wave>${bars(24)}</div>
+    ${scribble(['M770 300 C 800 270, 820 280, 840 310', 'M822 300 L842 312 L822 324', 'M1262 430 C 1300 400, 1330 410, 1362 438', 'M1342 428 L1364 440 L1344 452'], { color: K, width: 4, cls: 'd9-ar' })}
     <div class="d9-panel">
       <b class="d9-ph" data-mask>Ajusta lo que influye en tus sugerencias</b>
-      ${[0, 1, 2].map(k => `<div class="d9-row${k === 1 ? ' rep' : ''}" data-row><i class="d9-cov">${cover(k + 1)}</i>${k === 1 ? `<span class="d9-rep" aria-hidden="true">${('<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" ' + ST(K, 2.2) + '/></svg>').repeat(3)}</span>` : ''}<span class="d9-meter"><i data-meter style="width:${[46, 96, 38][k]}%"></i></span></div>`).join('')}
+      ${[0, 1, 2].map(k => `<div class="d9-row${k === 1 ? ' rep' : ''}" data-row><i class="d9-cov">${cover(k + 1)}</i><span class="d9-rep" aria-hidden="true">${k === 1 ? ('<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" ' + ST(K, 2.2) + '/></svg>').repeat(3) : ''}</span><span class="d9-meter"><i data-meter style="width:${[46, 96, 38][k]}%"></i></span></div>`).join('')}
       <p class="d9-p2" data-mask>${esc(E.points[1])}</p>
     </div>
     ${grain()}`,
   enter(el, { gsap, reduced, delay }) {
-    const word = el.querySelector('[data-slab]');
     const masks = el.querySelectorAll('[data-mask]');
     const bubble = el.querySelector('[data-bubble]');
+    const dj = el.querySelector('[data-dj]');
+    const djBars = [...el.querySelectorAll('[data-djwave] i')];
     const waveBars = [...el.querySelectorAll('[data-wave] i')];
     const rows = el.querySelectorAll('[data-row]');
     const meters = [...el.querySelectorAll('[data-meter]')];
     const ar = el.querySelectorAll('.d9-ar path');
-    if (!gsap || reduced) { splitChars(word); return; }
+    if (!gsap || reduced) return;
     const tl = gsap.timeline({ delay });
     bandIn(tl, el.querySelector('[data-band]'), 0, 'right');
     maskUp(tl, masks, 0.1);
-    const chars = slabIn(tl, word, 0.2);
-    tl.fromTo(bubble, { scale: 0.6, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.9, ease: EASE.hero }, 0.45)
+    tl.fromTo(dj, { y: 80, rotation: 6, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, duration: 1.0, ease: EASE.in }, 0.2)
+      .fromTo(bubble, { scale: 0.6, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.9, ease: EASE.hero }, 0.4)
       .fromTo(waveBars, { scaleY: 0.1 }, { scaleY: 1, duration: 0.6, ease: EASE.in, stagger: 0.015 }, 0.6)
       .fromTo(rows, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: EASE.in, stagger: 0.08, clearProps: 'transform,opacity' }, 0.7);
-    drawIn(gsap, tl, ar[0], 1.0, 0.4); drawIn(gsap, tl, ar[1], 1.4, 0.12); drawIn(gsap, tl, ar[2], 0.7, 0.5); drawIn(gsap, tl, ar[3], 1.2, 0.12);
-    const loops = [];
-    tl.add(() => loops.push(...slabBreathe(gsap, chars)), 1.5);
-    // Bucle: 1) la petición llega y la onda cambia de forma · 2) la pista repetida pierde influencia
+    ar.forEach((p, k) => drawIn(gsap, tl, p, 0.9 + Math.floor(k / 2) * 0.4 + (k % 2) * 0.3, k % 2 ? 0.12 : 0.3));
+    // La voz del DJ: barras que hablan al pulso
+    const loops = [gsap.to(djBars, { scaleY: () => 0.25 + Math.random() * 0.75, duration: BEAT / 2, ease: 'sine.inOut', repeat: -1, yoyo: true, repeatRefresh: true, stagger: { each: 0.03, from: 'center' } })];
+    // Bucle: tu petición llega al DJ → cambia la onda · luego la pista repetida pierde influencia
     const calm = waveBars.map((_, i) => 20 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.31)) * 80);
-    const pump = waveBars.map((_, i) => 35 + Math.abs(Math.sin(i * 0.9)) * 65);
+    const pump = waveBars.map((_, i) => 40 + Math.abs(Math.sin(i * 0.9)) * 60);
     const loop = gsap.timeline({ repeat: -1, delay: delay + 1.8 });
-    loop.add(() => { bubble.classList.remove('on'); meters[1].parentNode.parentNode.classList.remove('cut'); }, 0)
+    loop.add(() => { bubble.classList.remove('on'); dj.classList.remove('on'); rows[1].classList.remove('cut'); }, 0)
       .set(meters[1], { width: '96%' }, 0)
       .to(waveBars, { height: (i) => calm[i] + '%', duration: 0.5, ease: EASE.move }, 0)
       .add(() => bubble.classList.add('on'), BEAT)
       .fromTo(bubble, { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1 }, BEAT)
-      .to(waveBars, { height: (i) => pump[i] + '%', duration: 0.6, ease: EASE.move, stagger: 0.02 }, BEAT * 1.6)
-      .add(() => meters[1].parentNode.parentNode.classList.add('cut'), BEAT * 5)
-      .to(meters[1], { width: '30%', duration: 0.9, ease: EASE.move }, BEAT * 5.4)
+      .add(() => dj.classList.add('on'), BEAT * 1.8)
+      .to(waveBars, { height: (i) => pump[i] + '%', duration: 0.6, ease: EASE.move, stagger: 0.02 }, BEAT * 2.4)
+      .add(() => rows[1].classList.add('cut'), BEAT * 5.5)
+      .to(meters[1], { width: '30%', duration: 0.9, ease: EASE.move }, BEAT * 5.8)
       .to({}, { duration: 0.01 }, BEAT * 10);
     return () => { tl.kill(); loop.kill(); loops.forEach(l => l.kill()); };
   },
 });
-
 // ───────────────────────── 10 · Wrapped ─────────────────────────
 const ICO = {
   gym: `<path d="M18 50h64M26 34v32M74 34v32M16 40v20M84 40v20" ${ST(K, 6)}/>`,
@@ -143,27 +149,26 @@ export const wrapped = (E) => ({
 });
 
 // ───────────────────────── 11 · Play ─────────────────────────
-const COLX = [660, 1050, 1440], COLW = 360;
+const COLX = [900, 1210, 1520], COLW = 280;
 export const play = (E) => ({
-  ...base(E), theme: 'ink', focus: [330, 520],
-  world: { mode: 'rings', accent: 'ink2', rings: 0.6, center: [330 / 1920, 1 - 520 / 1080], density: 10, speed: 0.12, warp: 0.2, fade: [0.15, 0.45], floor: 0, base: 0.5, pulse: BEAT * 2 },
+  ...base(E), theme: 'ink', focus: [300, 520],
+  world: { mode: 'rings', accent: 'ink2', rings: 0.6, center: [300 / 1920, 1 - 520 / 1080], density: 10, speed: 0.12, warp: 0.2, fade: [0.12, 0.38], floor: 0, base: 0.5, pulse: BEAT * 2 },
   html: `
     ${head(E, { width: 1200 })}
     <svg class="d11-play" data-play viewBox="0 0 300 330" aria-hidden="true"><defs><pattern id="d11-st" width="34" height="10" patternUnits="userSpaceOnUse"><rect width="26" height="10" fill="#97CB10"/></pattern></defs>
       <path d="M20 16 L284 165 L20 314 Z" fill="url(#d11-st)" stroke="${P}" stroke-width="10" stroke-linejoin="round"/></svg>
-    <div class="d11-player" data-mask><i class="d11-pb"><b data-prog></b></i><span>▶</span></div>
-    <span class="d11-row" data-mask style="top:330px">Lo que ves</span>
-    <span class="d11-row" data-mask style="top:690px;left:716px">Lo que lo permite</span>
-    <i class="d11-head" data-headline></i><i class="d11-ph" data-ph></i>
+    <div class="d11-player" data-mask><span>▶</span><i class="d11-pb"><b data-prog></b></i></div>
+    <i class="d11-band front"></i><i class="d11-band back"></i>
+    <span class="d11-row" data-mask style="top:378px">Lo que ves</span>
+    <span class="d11-row" data-mask style="top:738px">Lo que lo permite</span>
+    <i class="d11-head"></i><i class="d11-ph" data-ph></i>
     ${E.points.map((p, k) => {
       const [front, back] = after(p).split('. ');
       return `<div class="d11-col" data-col style="left:${COLX[k]}px">
-        <b class="d11-n">${k + 1}</b><b class="d11-t">${esc(before(p))}</b>
-        <p class="d11-f">${esc(front)}.</p>
-        <svg class="d11-pipe" viewBox="0 0 40 150" aria-hidden="true"><rect x="6" y="0" width="28" height="150" rx="14" fill="none" stroke="${P}" stroke-width="3"/>${[0, 1, 2].map(j => `<circle data-pk cx="20" cy="${140 - j * 50}" r="9" fill="#97CB10"/>`).join('')}</svg>
+        <div class="d11-front"><b class="d11-n">${k + 1}</b><b class="d11-t">${esc(before(p))}</b><p class="d11-f">${esc(front)}.</p></div>
+        <svg class="d11-pipe" viewBox="0 0 40 140" aria-hidden="true"><path d="M20 128 V18 M8 30 L20 16 L32 30" fill="none" stroke="${P}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${[0, 1, 2].map(j => `<circle data-pk cx="20" cy="${120 - j * 40}" r="9" fill="#97CB10"/>`).join('')}</svg>
         <p class="d11-b">${esc(back)}</p></div>`;
     }).join('')}
-    ${scribble(['M640 650 C 900 630, 1150 668, 1400 646 S 1700 640, 1810 650'], { color: P, width: 3, cls: 'd11-vis' })}
     ${grain()}`,
   enter(el, { gsap, reduced, delay }) {
     const masks = el.querySelectorAll('[data-mask]');
@@ -171,30 +176,29 @@ export const play = (E) => ({
     const cols = [...el.querySelectorAll('[data-col]')];
     const ph = el.querySelector('[data-ph]');
     const prog = el.querySelector('[data-prog]');
-    const vis = el.querySelector('.d11-vis path');
+    const bands = el.querySelectorAll('.d11-band');
     if (!gsap || reduced) return;
     const tl = gsap.timeline({ delay });
     maskUp(tl, masks, 0.1);
     tl.fromTo(tri, { scale: 0.5, opacity: 0, rotation: -30 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.0, ease: EASE.hero, transformOrigin: '40% 50%' }, 0)
-      .fromTo(cols, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EASE.in, stagger: 0.12, clearProps: 'transform,opacity' }, 0.4);
-    drawIn(gsap, tl, vis, 0.9, 0.9);
-    // Bucle: la barra de reproducción avanza; arriba lo que ves, y al mismo tiempo el audio sube por el tubo de abajo
+      .fromTo(bands, { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.9, ease: EASE.move, stagger: 0.1 }, 0.3)
+      .fromTo(cols, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EASE.in, stagger: 0.12, clearProps: 'transform,opacity' }, 0.5);
+    // Bucle: la barra avanza (lo que ves) y, al mismo tiempo, el audio sube por cada tubo (lo que lo permite)
     const loops = [gsap.to(tri, { scale: 1.04, duration: 0.09, repeat: -1, repeatDelay: BEAT - 0.18, yoyo: true, ease: 'power2.out' })];
     const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 });
-    const total = BEAT * 12;
+    const total = BEAT * 12, span = COLX[2] + COLW - COLX[0];
     loop.set(ph, { width: 0 }, 0).set(prog, { width: '0%' }, 0)
-      .to(ph, { width: COLX[2] + COLW - COLX[0], duration: total, ease: 'none' }, 0)
+      .to(ph, { width: span, duration: total, ease: 'none' }, 0)
       .to(prog, { width: '100%', duration: total, ease: 'none' }, 0);
     cols.forEach((c, k) => {
       const pk = c.querySelectorAll('[data-pk]');
       loop.add(() => cols.forEach((x, j) => x.classList.toggle('on', j === k)), (total * k) / 3 + 0.05);
-      loop.fromTo(pk, { attr: { cy: 142 }, opacity: 1 }, { attr: { cy: 8 }, opacity: 0.3, duration: BEAT * 1.2, ease: 'none', stagger: { each: BEAT * 0.4, repeat: k === 2 ? 4 : 2 } }, (total * k) / 3);
+      loop.fromTo(pk, { attr: { cy: 128 }, opacity: 1 }, { attr: { cy: 22 }, opacity: 0.25, duration: BEAT * 1.1, ease: 'none', stagger: { each: BEAT * 0.37, repeat: k === 2 ? 5 : 2 } }, (total * k) / 3);
     });
     loop.to({}, { duration: 0.6 }, total);
     return () => { tl.kill(); loop.kill(); loops.forEach(l => l.kill()); };
   },
 });
-
 // ───────────────────────── 12 · Calidad ─────────────────────────
 export const quality = (E) => ({
   ...base(E), theme: 'paper', focus: [900, 520],

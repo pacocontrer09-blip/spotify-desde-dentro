@@ -651,3 +651,48 @@
 .d13-end { position: absolute; left: 1110px; top: 700px; font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 900; color: #232323; }
 
 .t-pink .foot, .t-lime .foot, .t-pink .foot em, .t-lime .foot em, .t-pink .foot b, .t-lime .foot b { color: #232323 !important; opacity: 1 !important; }
+
+/* 09 v2 · tarjeta del DJ */
+.d9-bubble { left: 128px !important; top: 300px !important; display: flex; align-items: center; gap: 18px; padding: 26px 40px 26px 26px !important; }
+.d9-bubble b { font-size: 40px !important; }
+.d9-mic { width: 58px; height: 58px; flex: none; border-radius: 50%; background: #EFF0EB; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #232323; }
+.d9-mic svg { width: 32px; height: 32px; }
+.d9-bubble::after { left: auto !important; right: 70px; }
+.d9-dj { position: absolute; left: 810px; top: 280px; width: 400px; height: 300px; z-index: 4; border-radius: 26px; background: linear-gradient(160deg, #1F3B2C 0%, #121212 55%); color: #fff; padding: 26px 28px; font-family: 'Archivo', Arial, sans-serif; box-shadow: 0 0 0 4px #232323; transition: box-shadow 260ms; }
+.d9-dj.on { box-shadow: 0 0 0 4px #232323, 0 0 0 12px #A99BFF; }
+.d9-djtop { display: flex; align-items: center; gap: 16px; }
+.d9-djtop b { font-size: 76px; font-weight: 900; line-height: 0.9; font-variation-settings: 'wdth' 118; letter-spacing: -0.02em; }
+.d9-djwave { height: 90px; margin-top: 22px; display: flex; align-items: center; gap: 6px; }
+.d9-djwave i { flex: 1; background: #1ED760; border-radius: 4px; transform-origin: 50% 50%; }
+.d9-djfoot { position: absolute; left: 28px; right: 28px; bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.d9-djfoot span { font-size: 24px; font-weight: 700; line-height: 1.15; color: #E8E8E4; }
+.d9-djfoot i { width: 54px; height: 54px; flex: none; border-radius: 50%; background: #1ED760; display: flex; align-items: center; justify-content: center; }
+.d9-djfoot i svg { width: 30px; height: 30px; }
+.d9-djfoot i svg rect, .d9-djfoot i svg path { stroke: #121212; }
+.d9-wave { left: 1340px !important; top: 380px !important; width: 450px !important; height: 130px !important; }
+.d9-wl { display: none; }
+.d9-panel { left: 810px !important; top: 650px !important; width: 980px !important; }
+.d9-rep { width: 104px !important; }
+.d9-row:not(.rep) .d9-meter { margin-left: 0 !important; }
+/* 11 v2 · mapa del servicio */
+.d11-band { position: absolute; left: 640px; width: 1160px; z-index: 1; border-radius: 14px; }
+.d11-band.front { top: 410px; height: 230px; background: rgba(239,240,235,0.06); }
+.d11-band.back { top: 770px; height: 150px; background: rgba(151,203,16,0.08); }
+.d11-row { left: 640px !important; }
+.d11-head { position: absolute; top: 396px; left: 900px; width: 900px; height: 6px; border-radius: 3px; background: #3A3A38; z-index: 2; }
+.d11-ph { top: 396px !important; left: 900px !important; }
+.d11-col { top: 420px !important; width: 280px !important; }
+.d11-front { min-height: 210px; }
+.d11-t { font-size: 30px !important; }
+.d11-f, .d11-b { font-size: 26px !important; }
+.d11-pipe { width: 40px !important; height: 140px !important; margin: 0 0 6px 0 !important; }
+.d11-pipe circle { opacity: 0; }
+.d11-b { min-height: 70px; }
+.d11-row[style*="738px"] { top: 690px !important; }
+.d9-bubble b { font-size: 34px !important; }
+.d9-dj { left: 850px !important; }
+.d9-wave { left: 1380px !important; width: 410px !important; }
+.d9-panel { left: 128px !important; width: 1662px !important; top: 640px !important; }
+.d11-row { left: 664px !important; width: 210px; line-height: 1.15; font-size: 28px !important; }
+.d11-row[style*="378px"] { top: 500px !important; }
+.d11-row[style*="738px"] { top: 812px !important; }
