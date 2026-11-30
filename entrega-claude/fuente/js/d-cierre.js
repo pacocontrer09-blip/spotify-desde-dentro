@@ -5,6 +5,7 @@
 //  22 access  · hueso + verde  · audio y transcripción sincronizados + lector de pantalla que salta de buscar a reproducir
 //  23 impact  · carbón + rojo  · «55 542» gigante + prueba: baja el impacto por hora, la reproducción sigue igual
 import { BEAT, EASE, splitChars } from './wr.js';
+import { logo as logoR } from './logos.js';
 import { slab, band, grain, scribble, slabIn, slabBreathe, drawIn, bandIn, esc, before, after, head, maskUp, cover } from './kit.js';
 
 const K = '#232323', P = '#EFF0EB';
@@ -233,5 +234,78 @@ export const impact = (E) => ({
     const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 });
     loop.set(imp, { width: '86%' }, 0).to(imp, { width: '48%', duration: BEAT * 4, ease: EASE.move }, BEAT).to({}, { duration: 0.01 }, BEAT * 9);
     return () => { tl.kill(); loop.kill(); loops.forEach(l => l.kill()); };
+  },
+});
+
+// ───────────────────────── 24 · Lo que probaríamos (el «top 3» del final) ─────────────────────────
+// Como la lista final de Wrapped: tarjeta para compartir con las tres pruebas numeradas; cada una con un guiño
+// a su diapositiva (Play de la 11, ficha de créditos de la 6, interruptor de la 19). El vinil (de la 2) gira con
+// «Escuchar · Publicar · Orientar» y se enciende junto con su renglón.
+const CALL = [
+  `<svg viewBox="0 0 48 48"><path d="M14 8 L40 24 L14 40 Z" fill="#1ED760"/></svg>`,
+  `<svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="4" fill="none" stroke="#FF6FB5" stroke-width="4"/><path d="M13 18h22M13 25h16M13 32h19" stroke="#FF6FB5" stroke-width="4" stroke-linecap="round"/></svg>`,
+  `<svg viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="20" rx="10" fill="#FF6FB5"/><circle cx="34" cy="24" r="7" fill="#EFF0EB"/></svg>`,
+];
+export const recap = (E) => ({
+  ...base(E), theme: 'paper', focus: [360, 720],
+  world: { mode: 'checker', accent: 'bone2', rings: 0.4, density: 6, speed: 0.08, warp: 0.7, center: [0, 0], fade: [0.6, 1.3], floor: 0 },
+  html: `
+    <div class="abs" style="left:128px;top:96px;width:820px"><h2 class="k-title" data-mask style="font-size:52px">${esc(E.title)}</h2></div>
+    <p class="c24-lead" data-mask>${esc(E.lead)}</p>
+    <div class="c24-rec" data-rec><svg viewBox="-50 -50 100 100" aria-hidden="true"><g data-spin>${[48, 42, 36, 30, 24, 18].map((r, k) => `<circle r="${r}" fill="${k % 2 ? P : K}"/>`).join('')}<circle r="10" fill="#1ED760"/><circle r="2" fill="${K}"/></g></svg>
+      ${['Escuchar', 'Publicar', 'Orientar'].map((w, k) => `<b class="c24-w w${k}" data-w>${w}</b>`).join('')}</div>
+    <div class="c24-card" data-card>
+      ${band('checker', 'position:absolute;left:0;top:0;width:100%;height:70px')}
+      <b class="c24-ct">Tres pruebas que haríamos antes de invertir</b>
+      ${E.points.map((p, k) => `<div class="c24-row" data-row><i class="c24-n">${k + 1}</i><div><b>${esc(before(p))}</b><span>${esc(after(p))}</span></div><u>${CALL[k]}</u></div>`).join('')}
+      <div class="c24-sig">${logoR('spotify', '#1ED760', 40)}</div>
+    </div>
+    ${grain()}`,
+  enter(el, { gsap, reduced, delay }) {
+    const masks = el.querySelectorAll('[data-mask]'), card = el.querySelector('[data-card]'), rows = [...el.querySelectorAll('[data-row]')];
+    const ws = [...el.querySelectorAll('[data-w]')], rec = el.querySelector('[data-rec]'), spin = el.querySelector('[data-spin]');
+    if (!gsap || reduced) { rows.forEach(r => r.classList.add('on')); return; }
+    const tl = gsap.timeline({ delay });
+    maskUp(tl, masks, 0.05);
+    tl.fromTo(rec, { x: -160, rotation: -90, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: 1.1, ease: EASE.in }, 0.2)
+      .fromTo(card, { y: 220, rotation: 8, opacity: 0 }, { y: 0, rotation: 2, opacity: 1, duration: 1.0, ease: EASE.in }, 0.3)
+      .fromTo(rows, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: EASE.in, stagger: 0.12, clearProps: 'transform,opacity' }, 0.8);
+    const loops = [gsap.to(spin, { rotation: 360, duration: 6, ease: 'none', repeat: -1, svgOrigin: '0 0' })];
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 });
+    const lit = (k) => { rows.forEach((r, j) => r.classList.toggle('on', j <= k)); ws.forEach((w, j) => w.classList.toggle('on', j === k)); };
+    [0, 1, 2].forEach(k => loop.add(() => lit(k), BEAT * (k * 2.4)));
+    loop.to(card, { y: -16, rotation: 0, duration: 0.5, ease: EASE.move }, BEAT * 7.6)
+      .to(card, { y: 0, rotation: 2, duration: 0.6, ease: EASE.move }, BEAT * 9.4)
+      .add(() => lit(-1), BEAT * 11.8)
+      .to({}, { duration: 0.01 }, BEAT * 12);
+    return () => { tl.kill(); loop.kill(); loops.forEach(l => l.kill()); };
+  },
+});
+
+// ───────────────────────── Gracias · como la intro de Wrapped ─────────────────────────
+export const gracias = (speaker) => ({
+  title: 'Gracias', theme: 'ink', speaker, className: 'final-slide finale', focus: [960, 520],
+  world: { accent: 'lime', rings: 1, base: 0.45, center: [0.5, 0.52], fade: [0.62, 1.3], density: 13, warp: 0.35, speed: 0.2, hole: 0.38 },
+  html: `
+    ${band('stripes', 'left:-120px;top:120px;width:2200px;height:110px;rotate:-6deg', 'g-band')}
+    ${band('stripes', 'left:-120px;top:850px;width:2200px;height:110px;rotate:5deg', 'g-band')}
+    <svg class="g-spiral" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100 m0 -6 a6 6 0 1 1 -6 6 a14 14 0 1 1 14 14 a24 24 0 1 1 -24 -24 a36 36 0 1 1 36 36 a50 50 0 1 1 -50 -50" fill="none" stroke="#97CB10" stroke-width="5" stroke-linecap="round"/></svg>
+    ${slab('Gracias', { color: '#97CB10', size: 300, style: 'left:0;right:0;top:330px;text-align:center', cls: 'on-ink g-slab' })}
+    <p class="g-sub" data-mask>Spotify por dentro</p>
+    ${grain()}`,
+  enter(el, { gsap, stage, reduced, delay }) {
+    const word = el.querySelector('[data-slab]'), bands = el.querySelectorAll('[data-band]'), sp = el.querySelector('.g-spiral path'), sub = el.querySelector('.g-sub');
+    if (!gsap || reduced) { splitChars(word); return; }
+    const tl = gsap.timeline({ delay });
+    if (stage && stage.world && stage.world.uRadius) tl.fromTo(stage.world.uRadius, { value: 0 }, { value: 2.5, duration: 2.2, ease: 'expo.out' }, 0);
+    tl.fromTo(bands[0], { xPercent: -60 }, { xPercent: 0, duration: 1.1, ease: EASE.move }, 0.1)
+      .fromTo(bands[1], { xPercent: 60 }, { xPercent: 0, duration: 1.1, ease: EASE.move }, 0.1);
+    const chars = slabIn(tl, word, 0.3);
+    tl.fromTo(sub, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EASE.in }, 0.9);
+    const L = sp.getTotalLength(); gsap.set(sp, { strokeDasharray: L, strokeDashoffset: L });
+    tl.to(sp, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 1.0);
+    const loops = [gsap.to(bands, { backgroundPositionX: '+=184px', duration: BEAT * 8, ease: 'none', repeat: -1 })];
+    tl.add(() => loops.push(...slabBreathe(gsap, chars)), 1.6);
+    return () => { tl.kill(); loops.forEach(l => l.kill()); };
   },
 });

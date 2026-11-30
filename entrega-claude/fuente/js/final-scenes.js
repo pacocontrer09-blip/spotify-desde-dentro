@@ -169,26 +169,11 @@ const disenadas = {
   playlist: e => dPlaylist(e),
   dj: dDan.dj, wrapped: dDan.wrapped, play: dDan.play, quality: dDan.quality, metrics: dDan.metrics,
   receipt: dFra.receipt, support: dFra.support, report: dFra.report, decision: dFra.decision, ledger: dFra.ledger,
-  privacy: dCie.privacy, voice: dCie.voice, outside: dCie.outside, access: dCie.access, impact: dCie.impact,
+  privacy: dCie.privacy, voice: dCie.voice, outside: dCie.outside, access: dCie.access, impact: dCie.impact, recap: dCie.recap,
 };
 slides.forEach((sl, k) => { const d = disenadas[entries[k].scene]; if (d) slides[k] = d(entries[k]); });
 
-slides.push({
-  title: 'Gracias', theme: 'ink', speaker: entries.at(-1).speaker, className: 'final-slide finale',
-  world: { accent: 'lime', rings: 1, base: 0.8, center: [0.5, 0.52], fade: [0.65, 1.35],
-    density: 13, warp: 0.63, speed: 0.24 },
-  html: '<div class="closing"><div class="tape tape-top"></div><div class="tape tape-bottom"></div><h1 aria-label="Gracias">Gracias</h1><p>Spotify por dentro</p></div>',
-  enter(el, { gsap, reduced, delay }) {
-    if (!gsap || reduced) return;
-    const word = el.querySelector('h1');
-    const chars = splitChars(word).querySelectorAll('.ch');
-    const motion = gsap.timeline({ delay });
-    motion.from(chars, { y: 70, rotate: -12, scaleY: 0.6, stagger: 0.045, duration: 0.78, ease: EASE.hero }, 0)
-      .from(el.querySelector('.tape-top'), { x: -320, duration: 0.9, ease: EASE.in }, 0)
-      .from(el.querySelector('.tape-bottom'), { x: 320, duration: 0.9, ease: EASE.in }, 0);
-    return () => motion.kill();
-  },
-});
+slides.push(dCie.gracias(entries.at(-1).speaker));
 
 slides.push({
   title: 'Referencias', theme: 'paper', static: true, className: 'final-slide references-slide',

@@ -1003,3 +1003,30 @@
 .t-ink .c-steps p.on .c-n { color: #EFF0EB; }
 .c21-pilot { top: 720px !important; }
 .c21-print { width: 140px !important; height: 140px !important; }
+
+/* 24 · top 3 del final */
+.c24-lead { position: absolute; left: 128px; top: 250px; width: 800px; margin: 0; font-family: 'Archivo', Arial, sans-serif; font-size: 46px; font-weight: 900; line-height: 1.1; color: #232323; font-variation-settings: 'wdth' 106; }
+.c24-rec { position: absolute; left: 150px; top: 520px; width: 380px; height: 380px; z-index: 3; }
+.c24-rec > svg { width: 380px; height: 380px; display: block; }
+.c24-w { position: absolute; font-family: 'Archivo', Arial, sans-serif; font-size: 34px; font-weight: 900; color: #232323; padding: 4px 14px; transition: background 220ms, color 220ms; white-space: nowrap; }
+.c24-w.w0 { left: 400px; top: 40px; } .c24-w.w1 { left: 430px; top: 165px; } .c24-w.w2 { left: 400px; top: 290px; }
+.c24-w.on { background: #232323; color: #1ED760; }
+.c24-card { position: absolute; left: 1060px; top: 150px; width: 720px; height: 790px; z-index: 4; background: #232323; color: #EFF0EB; overflow: hidden; padding: 110px 44px 40px; font-family: 'Archivo', Arial, sans-serif; rotate: 2deg; }
+.c24-ct { display: block; font-size: 42px; font-weight: 900; line-height: 1.05; color: #1ED760; font-variation-settings: 'wdth' 110; margin-bottom: 26px; }
+.c24-row { display: flex; gap: 22px; align-items: flex-start; padding: 22px 0; border-top: 2px solid #3A3A38; opacity: 0.45; transition: opacity 260ms; }
+.c24-row.on { opacity: 1; }
+.c24-n { font-style: normal; font-size: 84px; font-weight: 900; line-height: 0.8; color: transparent; -webkit-text-stroke: 2.5px #EFF0EB; font-variation-settings: 'wdth' 120; flex: none; width: 70px; transition: color 240ms; }
+.c24-row.on .c24-n { color: #EFF0EB; }
+.c24-row b { display: block; font-size: 34px; font-weight: 900; }
+.c24-row span { display: block; margin-top: 6px; font-size: 26px; font-weight: 600; line-height: 1.22; color: #D6D6D2; }
+.c24-row u { margin-left: auto; flex: none; width: 56px; height: 56px; text-decoration: none; }
+.c24-row u svg { width: 56px; height: 56px; }
+.c24-sig { position: absolute; left: 44px; bottom: 34px; }
+/* Gracias */
+.g-slab { white-space: nowrap; }
+.g-slab .ch { text-shadow: none; }
+.g-sub { position: absolute; left: 0; right: 0; top: 650px; margin: 0; text-align: center; font-family: 'Archivo', Arial, sans-serif; font-size: 44px; font-weight: 900; color: #EFF0EB; font-variation-settings: 'wdth' 112; }
+.g-spiral { position: absolute; left: 1500px; top: 250px; width: 200px; height: 200px; z-index: 3; overflow: visible; }
+.finale .k-band { z-index: 1; }
+.g-spiral { left: 1640px !important; top: 300px !important; width: 150px !important; height: 150px !important; }
+.g-spiral { display: none !important; }
