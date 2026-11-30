@@ -4,7 +4,7 @@ import { approach } from '../js/stage.js';
 export default {
   title: 'Del disco al catálogo',
   speaker: 'Leonardo',
-  time: '0:35',
+  time: '0:50',
   theme: 'ink',
   source: 'Manual pp. 3–5, 9',
   html: `
@@ -15,13 +15,7 @@ export default {
       <p class="say" data-step="1" style="color:var(--lime)">Ahora: entras a un catálogo licenciado y reproduces bajo demanda.</p>
       <p class="body" data-step="2">Un servicio son actividades e interacciones que resuelven una necesidad. La necesidad de escuchar no cambió: cambió cómo se cubre.</p>
     </div>`,
-  notes: `Idea en una frase: Antes comprabas la música; ahora pagas por poder escucharla cuando quieras.
-Explicación sencilla: Es como la diferencia entre comprar películas en DVD y tener Netflix: ya no guardas el disco, entras a un catálogo.
-Palabras técnicas, en simple: Licuefacción de recursos = el audio se 'despega' del disco físico y puede viajar por internet, como el agua que toma la forma de cualquier vaso.
-
-«Antes, para volver a escuchar una canción cuando quisiéramos, comprábamos un disco: vinilo, casete o CD. Después llegaron las descargas, como iTunes, donde comprabas cada archivo. [clic] Con Spotify, en lugar de comprar una copia, entramos a un catálogo licenciado y reproducimos bajo demanda. La música digital hizo posible separar el audio del disco y ofrecerlo por internet. Spotify convirtió ese acceso en un servicio que usamos continuamente. Por eso tiene que funcionar cada vez que volvemos a abrirlo.» [clic]
-«Eso es un servicio: actividades e interacciones que resuelven una necesidad o generan valor (Fitzsimmons, Fitzsimmons y Bordoloi; Vargo y Lusch). No nos llevamos la canción como objeto: pagamos por poder escucharla cuando la necesitamos. A eso se le llama intangibilidad.»
-Etiqueta: paso de la propiedad al acceso, intangibilidad y licuefacción de recursos (el audio se separa de su soporte).`,
+  notes: "Idea en una frase: Antes comprabas la música; ahora pagas por poder escucharla cuando quieras.\nExplicación sencilla: Es como la diferencia entre comprar películas en DVD y tener Netflix: ya no guardas el disco, entras a un catálogo.\nPalabras técnicas, en simple: Licuefacción de recursos = el audio se 'despega' del disco físico y puede viajar por internet, como el agua que toma la forma de cualquier vaso.\n\nLO QUE SE DICE:\n«Antes, para escuchar una canción cuando quisieras, comprabas un disco: vinilo, casete o CD. Luego llegaron las descargas, como iTunes, donde comprabas cada archivo. [clic] Con Spotify ya no compras una copia: entras a un catálogo con licencia y escuchas lo que quieras, cuando quieras. El audio se separó del disco y ahora viaja por internet. [clic] Eso es un servicio: actividades e interacciones que resuelven una necesidad. La necesidad de escuchar música no cambió; cambió la forma de cubrirla. Y como no te llevas nada físico, decimos que el servicio es intangible: pagas por el acceso, no por un objeto.»\n\nPARA LA RONDA DE PREGUNTAS:\nLa definición viene de Fitzsimmons, Fitzsimmons y Bordoloi y de Vargo y Lusch (manual p. 5). Que el audio se separe del disco y se combine con datos es la licuefacción de recursos del marco de Lusch y Nambisan (p. 9).",
   scene(THREE, stage) {
     const C = stage.color;
     const root = new THREE.Group();

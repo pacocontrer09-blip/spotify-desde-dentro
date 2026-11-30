@@ -2,7 +2,7 @@
 export default {
   title: '¿Por qué Spotify te sugiere esa canción?',
   speaker: 'Daniela',
-  time: '0:40',
+  time: '0:55',
   theme: 'lilac',
   source: 'Manual pp. 9–10, 14 · [5], [15]',
   html: `
@@ -21,14 +21,10 @@ export default {
       <p class="mega in" style="--i:4;font-size:80px">→</p>
       <div class="card c-lime in" style="--i:5;width:440px"><p class="say" style="font-size:38px">Sugerencias</p><p class="small">Descubrimiento semanal y el DJ, que combina IA y criterio editorial</p></div>
     </div>
-    <div class="row" style="margin-top:56px;gap:24px;align-items:center" data-step="1">
+    <p class="body in" style="--i:6;margin-top:36px">Inteligencia artificial: sistemas que aprenden de tus señales de escucha para recomendarte algo.</p>
+    <div class="row" style="margin-top:28px;gap:24px;align-items:center" data-step="1">
       <p class="pill red" style="font-size:32px">¿Una canción para la tarea = tu favorita?</p>
       <p class="pill" style="font-size:32px">Puedes reducir su influencia en tu perfil</p>
     </div>`,
-  notes: `Idea en una frase: Spotify aprende de lo que escuchas para sugerirte música, y tú puedes corregirlo si se equivoca.
-Explicación sencilla: Es como un amigo que te recomienda canciones porque sabe qué te gusta; si un día te ve escuchando algo para una tarea, puede confundirse.
-Palabras técnicas, en simple: Perfil de gustos = lo que Spotify cree que te gusta según lo que escuchas. Densidad de recursos = juntar en un solo momento justo lo que te sirve: catálogo, tus datos y la selección de expertos. DJ = función que combina sugerencias hechas con IA con el criterio de editores de Spotify; donde está disponible, le puedes pedir qué escuchar.
-
-«Esa actividad ayuda a Spotify a interpretar lo que nos puede gustar. Así se reúnen el catálogo, las señales de escucha y la curaduría para sugerirte algo que podría servirte. Se ve en Descubrimiento semanal y en el DJ, que combina IA y criterio editorial. [clic] Pero si escucho una canción muchas veces para una tarea, podría parecer que es de mis favoritas. Puedo reducir la influencia de esa pista o lista en mi perfil de gustos. La personalización tiene valor cuando me ayuda a encontrar algo útil y cuando puedo corregir lo que el sistema interpreta.»
-No atribuir un efecto exacto o inmediato a un salto de canción. Los modos de reproducción aleatoria quedan como dato externo: no están en el manual.`,
+  notes: "Idea en una frase: Spotify aprende de lo que escuchas para sugerirte música, y tú puedes corregirlo si se equivoca.\nExplicación sencilla: Es como un amigo que te recomienda canciones porque sabe qué te gusta; si un día te ve escuchando algo para una tarea, puede confundirse.\nPalabras técnicas, en simple: Perfil de gustos = lo que Spotify cree que te gusta según lo que escuchas. Densidad de recursos = juntar en un solo momento justo lo que te sirve: catálogo, tus datos y la selección de expertos. DJ = función que combina sugerencias hechas con IA con el criterio de editores de Spotify; donde está disponible, le puedes pedir qué escuchar.\n\nLO QUE SE DICE:\n«¿Por qué Spotify te sugiere esa canción? Lo que escuchas y guardas son señales. Con esas señales arma tu perfil de gustos, y con ese perfil te sugiere música, por ejemplo en Descubrimiento semanal o con el DJ. Aquí entra la inteligencia artificial: sistemas que aprenden de los datos para recomendarte algo. El DJ, además, combina esa IA con el criterio de editores. [clic] Pero si escuchas una canción muchas veces para una tarea, el sistema puede creer que es tu favorita. Por eso puedes reducir la influencia de esa canción en tu perfil. La IA sirve cuando te ayuda y cuando tú la puedes corregir.»\n\nPARA LA RONDA DE PREGUNTAS:\nNo atribuir un efecto exacto o inmediato a saltarse una canción. Los modos de reproducción aleatoria no están en el manual.",
 };

@@ -2,7 +2,7 @@
 export default {
   title: '¿Qué cambia para quien escucha y para quien publica?',
   speaker: 'Leonardo',
-  time: '0:40',
+  time: '0:55',
   theme: 'lime',
   source: 'Manual pp. 4–5, 8, 11',
   html: `
@@ -24,11 +24,5 @@ export default {
       <p class="pill" style="font-size:22px;padding:10px 20px">Spotify: descubrimiento + Connect + Jam</p>
       <p class="pill line" style="font-size:22px;padding:10px 20px">Apple Music · fidelidad</p><p class="pill line" style="font-size:22px;padding:10px 20px">YouTube Music · video</p><p class="pill line" style="font-size:22px;padding:10px 20px">Amazon Music · audio HD</p>
     </div>`,
-  notes: `Idea en una frase: Spotify le sirve a dos tipos de personas a la vez: a quien escucha y a quien hace música.
-Explicación sencilla: Es como un mercado: le sirve al que compra y al que vende, y gana si los dos están contentos.
-Palabras técnicas, en simple: Propuesta de valor = lo que una empresa te promete que vas a obtener si la usas. Connect = seguir escuchando en otro equipo compatible, por ejemplo pasar la música del celular a una bocina. Jam = una sesión en la que varias personas agregan canciones a la misma lista. Descubrimiento semanal = una lista que Spotify arma con música que te puede gustar.
-
-Contexto en una frase: Spotify es una plataforma para escuchar música, pódcasts y, donde están disponibles, audiolibros. Nació en Suecia en 2006 y se lanzó en 2008. Tiene opción gratuita con publicidad y planes Premium.
-«Si escuchas, puedes buscar, armar listas, descubrir música y seguir en otro dispositivo compatible. Si haces música, puedes llevar un lanzamiento al catálogo por medio de una distribuidora y consultar cómo llegó a los oyentes. También hay pódcasts y, según el mercado, audiolibros. [clic] Frente a alternativas como Apple Music, YouTube Music o Amazon Music, vemos una razón concreta para elegir Spotify: la combinación de descubrimiento, continuidad con Connect y escucha compartida con Jam.»
-La comparación describe prioridades de uso, no un ranking.`,
+  notes: "Idea en una frase: Spotify le sirve a dos tipos de personas a la vez: a quien escucha y a quien hace música.\nExplicación sencilla: Es como un mercado: le sirve al que compra y al que vende, y gana si los dos están contentos.\nPalabras técnicas, en simple: Propuesta de valor = lo que una empresa te promete que vas a obtener si la usas. Connect = seguir escuchando en otro equipo compatible, por ejemplo pasar la música del celular a una bocina. Jam = una sesión en la que varias personas agregan canciones a la misma lista. Descubrimiento semanal = una lista que Spotify arma con música que te puede gustar.\n\nLO QUE SE DICE:\n«Spotify nació en Suecia en 2006 y se lanzó en 2008. Sirve para escuchar música, pódcasts y, en algunos países, audiolibros, gratis con anuncios o pagando Premium. Le sirve a dos personas a la vez. Si escuchas, buscas, armas tus listas, descubres música nueva y sigues escuchando en otro aparato. Si haces música, subes tu canción con ayuda de una distribuidora y ves cómo la están escuchando. [clic] ¿Por qué Spotify y no Apple Music, YouTube Music o Amazon Music? Cada uno destaca en algo: calidad de audio, video o audio HD. Spotify combina tres cosas: te ayuda a descubrir música, te deja pasarla del celular a una bocina con Connect y armarla en grupo con Jam.»\n\nPARA LA RONDA DE PREGUNTAS:\nLa comparación es por necesidades de uso, no un ranking; las funciones cambian por país, aparato y plan (manual p. 4).",
 };

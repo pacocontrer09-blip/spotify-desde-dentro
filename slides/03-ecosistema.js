@@ -19,7 +19,7 @@ const links = [
 export default {
   title: 'Todo está relacionado',
   speaker: 'Leonardo',
-  time: '0:50',
+  time: '1:00',
   theme: 'ink',
   source: 'Manual pp. 8–9 · Elaboración propia',
   html: `
@@ -30,14 +30,7 @@ export default {
     <div class="abs row" style="left:128px;bottom:110px;gap:12px;flex-wrap:wrap;width:1664px">
       ${['catálogo', 'audiencia', 'regalías', 'preferencias', 'publicidad', 'reproducción'].map((w, k) => `<p class="pill line in" style="--i:${k + 3};font-size:22px">${w}</p>`).join('')}
     </div>`,
-  notes: `Idea en una frase: Para que suene una canción participan muchas personas y empresas que dependen unas de otras.
-Explicación sencilla: Es como un equipo de fútbol: si falla el portero, pierde todo el equipo aunque los demás jueguen bien.
-Palabras técnicas, en simple: Ecosistema de servicios = la red de todos los que aportan algo y reciben algo a cambio, con reglas compartidas.
-
-Mapa completo desde el inicio; mantenerlo estable mientras se explica.
-«Un artista pone la música. Un sello o una distribuidora ayuda a incorporarla al catálogo. El oyente le da una audiencia y sus decisiones dejan señales que Spotify puede usar para recomendar. Los anunciantes pagan por espacios para llegar a esa audiencia. Los socios tecnológicos habilitan o amplían la reproducción en dispositivos e infraestructura, y Spotify administra el acceso y coordina. Esas relaciones se alimentan entre sí. Esa red de personas y empresas que aportan y reciben algo, siguiendo reglas compartidas, es el ecosistema de Spotify.»
-Marco visto en clase: Lusch y Nambisan explican la innovación en servicios con tres partes: ecosistema, plataforma y cocreación. Hoy vamos a recorrer las tres.
-Distinguir a los titulares de derechos musicales de los accionistas que escuchan la presentación.`,
+  notes: "Idea en una frase: Para que suene una canción participan muchas personas y empresas que dependen unas de otras.\nExplicación sencilla: Es como un equipo de fútbol: si falla el portero, pierde todo el equipo aunque los demás jueguen bien.\nPalabras técnicas, en simple: Ecosistema de servicios = la red de todos los que aportan algo y reciben algo a cambio, con reglas compartidas.\n\nLO QUE SE DICE:\n«Para que suene una sola canción participan muchos. La artista pone la música. Un sello o una distribuidora la sube al catálogo. Los dueños de los derechos autorizan que se use. Tú, como oyente, pones tu atención, y lo que escuchas le dice a Spotify qué te gusta. Los anunciantes pagan por llegar a ti y los socios tecnológicos hacen que suene en tu celular o tu bocina. Spotify coordina todo, y si uno falla, fallan todos. A esa red de personas y empresas que dan y reciben algo, con reglas compartidas, se le llama ecosistema de servicios. Para analizarlo usamos el marco de Lusch y Nambisan, que tiene tres partes: el ecosistema, la plataforma y la cocreación. Las vamos a ir viendo.»\n\nPARA LA RONDA DE PREGUNTAS:\nDistinguir a los titulares de derechos musicales de los accionistas que escuchan la presentación. Dónde se ve cada parte del marco: ecosistema en 03 y 05; plataforma en 01 (el audio se separa del disco), 07 (reunir catálogo, datos y curaduría) y 09 (funciones conectadas); cocreación en 06.",
   scene(THREE, stage) {
     const C = stage.color;
     const root = new THREE.Group();

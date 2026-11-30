@@ -42,5 +42,9 @@ Cada diapositiva trae en sus notas la idea en una frase, una comparación cotidi
 
 ## Pendiente de confirmar
 
-- El límite de 12 minutos viene del guion de Leo («lo que indicó el profesor»); no está en los lineamientos. El tiempo actual es 11:55.
+- El límite de 12 minutos viene del guion de Leo («lo que indicó el profesor»); no está en los lineamientos. El equipo decidió apuntar a unos 14 minutos (14:10 medidos a 130 palabras por minuto) para no recortar contenido: confirmar con el profesor si hay tolerancia.
 - Los PDF del manual y de los lineamientos no se subieron porque el repositorio es público.
+
+## Guion hablado
+
+Cada diapositiva separa en sus notas LO QUE SE DICE (entre «», con todo lo obligatorio adentro) de lo que queda PARA LA RONDA DE PREGUNTAS. Se quitaron repeticiones (regalías sólo en la 04), jerga antes de la idea y frases de salón de clase. Se agregó el gancho del manual (p. 3): «¿qué tiene que funcionar para que alguien quiera volver mañana?», que se responde en la 15. Herramienta: `python3 tools/guion_hablado.py` imprime palabras y tiempo por diapositiva.
