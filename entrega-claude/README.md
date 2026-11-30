@@ -4,6 +4,8 @@
 
 Para llevarla a Claude, copia el mensaje siguiente y adjunta `index.html` si Claude te pide el archivo. El HTML incluye imágenes, tipografía y animaciones. En [fuente](./fuente/) están también los archivos editables. Los textos y el orden están en [final-content.js](./fuente/js/final-content.js), y [final-scenes.js](./fuente/js/final-scenes.js) contiene los visuales, «Gracias» y las referencias.
 
+[Descargar las cuatro guías individuales con este reparto](./guias/)
+
 ## Mensaje para Claude
 
 Quiero que conviertas en un artefacto de Claude la presentación **Spotify por dentro**, para una exposición de Ciencia de los Servicios en el ITESO. Ya tenemos la presentación terminada. Toma como original esta versión exacta:
@@ -16,7 +18,7 @@ https://github.com/pacocontrer09-blip/spotify-desde-dentro/tree/main/entrega-cla
 
 Partimos del manual editorial y del guion del equipo. Después reorganizamos la exposición en un PDF para que cuatro personas pudieran contarla en doce minutos a un público que llega sin conocer Spotify ni la ciencia de los servicios. Ensayamos ese orden y lo llevamos a la web con la estética Wrapped y el movimiento que había trabajado Francisco. La carpeta `entrega-claude` reúne esas decisiones. Usa exclusivamente esa carpeta como fuente de la exposición.
 
-**Conserva las 26 diapositivas, en su orden exacto.** Mantén palabra por palabra los títulos, textos, etiquetas, ejemplos, datos y fuentes, incluidos los textos dentro de los visuales. Respeta los tiempos y el nombre del ponente al pie. Leonardo presenta de la 1 a la 6, Daniela de la 7 a la 10, Francisco de la 11 a la 18 y Jesús Nicolas de la 19 a la 24. Jesús Nicolas cierra con «Gracias» en la 25. Las referencias van en la 26, fuera de la exposición oral.
+**Conserva las 26 diapositivas, en su orden exacto.** Mantén palabra por palabra los títulos, textos, etiquetas, ejemplos, datos y fuentes, incluidos los textos dentro de los visuales. Respeta los tiempos y el nombre del ponente al pie. Leonardo presenta de la 1 a la 7, Daniela de la 8 a la 13, Francisco de la 14 a la 19 y Jesús Nicolas de la 20 a la 24. Jesús Nicolas cierra con «Gracias» en la 25. Las referencias van en la 26, fuera de la exposición oral.
 
 El público entiende cada concepto a través de algo que ocurre en Spotify. Las etiquetas discretas ayudan al equipo a reconocer las once premisas en el momento en que aparecen. En la 5, las flechas muestran qué intercambian los actores del ecosistema. La 6 distingue los créditos de «deja vu» del reparto de regalías. Más adelante hay cinco escenas distintas para cobros, soporte, informes, decisiones y contabilidad. Mantén cada escena, su ejemplo y su lugar. Conserva también la distinción entre los datos publicados, los ejemplos ilustrativos y las propuestas del equipo.
 
