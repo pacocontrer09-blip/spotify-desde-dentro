@@ -32,7 +32,7 @@ export const dj = (E) => ({
     <div class="d9-queue" data-queue>${[0, 1, 2, 3].map(k => `<i data-q><span class="a">${cover(k)}</span><span class="b">${cover(k + 2, ["#232323", "#A99BFF"])}</span></i>`).join("")}</div>
     ${scribble(['M770 300 C 800 270, 820 280, 840 310', 'M822 300 L842 312 L822 324', 'M1262 430 C 1300 400, 1330 410, 1362 438', 'M1342 428 L1364 440 L1344 452'], { color: K, width: 4, cls: 'd9-ar' })}
     <div class="d9-panel">
-      <b class="d9-ph" data-mask>Ajusta lo que influye en tus sugerencias</b>
+      <b class="d9-ph" data-mask>Ajusta lo que influye en tus sugerencias</b><span class="d9-mh" data-mask>influencia en tus sugerencias</span>
       ${[0, 1, 2].map(k => `<div class="d9-row${k === 1 ? ' rep' : ''}" data-row><i class="d9-cov">${cover(k + 1)}</i><span class="d9-rep" aria-hidden="true">${k === 1 ? ('<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" ' + ST(K, 2.2) + '/></svg>').repeat(3) : ''}</span><span class="d9-meter"><i data-meter style="width:${[46, 96, 38][k]}%"></i></span></div>`).join('')}
       <p class="d9-p2" data-mask>${esc(E.points[1])}</p>
     </div>
@@ -94,7 +94,7 @@ export const wrapped = (E) => ({
       <svg class="d10-line" viewBox="0 0 860 120" aria-hidden="true">
         <path data-ok d="M10 60 C 60 20, 110 100, 160 60 S 260 20, 310 60 S 410 100, 460 60" ${ST(K, 6)}/>
         <path data-cut d="M560 60 C 600 25, 640 95, 680 60 S 760 25, 840 60" ${ST(K, 6)}/>
-        <path d="M486 30 L506 60 L486 90 M534 30 L514 60 L534 90" ${ST(K, 4)}/>
+        <path d="M470 60 L486 40 M552 80 L568 60" ${ST(K, 6)}/><path d="M498 4 L516 30 L502 34 L522 64" ${ST(K, 5)}/>
       </svg>
       ${after(E.points[0]).split(". ").map((t, k, a) => `<p class="d10-s s${k}" data-mask>${esc(t)}${k < a.length - 1 ? "." : ""}</p>`).join("")}
     </div>
@@ -236,8 +236,8 @@ export const quality = (E) => ({
       .add(() => gl.classList.add('on'), BEAT * 2.9)
       .to(spin, { opacity: 0, duration: 0.2 }, BEAT * 2.9)
       .to(w1, { strokeDashoffset: 0, duration: BEAT * 2.8, ease: 'none' }, BEAT * 3)
-      .add(() => qs[0].classList.add('on'), BEAT * 6)
-      .add(() => qs[1].classList.add('on'), BEAT * 7.5)
+      .add(() => qs[0].classList.add('on'), BEAT * 3.6)
+      .add(() => qs[1].classList.add('on'), BEAT * 4.4)
       .to({}, { duration: 0.01 }, BEAT * 11);
     return () => { tl.kill(); loop.kill(); loops.forEach(l => l.kill()); };
   },
@@ -247,52 +247,48 @@ export const quality = (E) => ({
 // La sesión: espera al inicio (sin barras), audio, un corte, audio hasta el final
 const SEG = (i) => (i < 5 ? 0 : (i > 36 && i < 43 ? 0 : 20 + Math.abs(Math.sin(i * 1.3) * Math.cos(i * 0.27)) * 80));
 export const metrics = (E) => ({
-  ...base(E), theme: 'lime', focus: [1500, 780],
+  ...base(E), theme: 'lime', focus: [1500, 520],
   world: { mode: 'rings', accent: 'ink', rings: 0.22, center: [1, 1], density: 12, speed: 0.08, warp: 0.04, fade: [0.2, 0.55], floor: 0, base: 0.4 },
   html: `
-    ${head(E, { width: 1200 })}
+    ${head(E, { width: 1100 })}
     <b class="d13-tl" data-mask>Una sesión de escucha</b>
+    <div class="d13-q z0" data-zq><b>¿Arrancó?</b><b>¿Cuánto tardó?</b><i class="d13-brk"></i></div>
+    <div class="d13-q z1" data-zq><b>¿Hubo cortes?</b></div>
+    <div class="d13-q z2" data-zq><span>Al final</span></div>
+    ${slab('¿Te sirvió?', { color: K, size: 76, style: 'right:128px;top:338px' })}
     <div class="d13-track" data-track>${Array.from({ length: 76 }, (_, i) => `<i style="height:${SEG(i).toFixed(1)}%"></i>`).join('')}</div>
     <i class="d13-ph" data-ph></i>
-    ${[['¿Arrancó?', 150], ['¿Cuánto tardó?', 250], ['¿Hubo cortes?', 1040]].map(([t, x], k) => `<div class="d13-pin p${k}" data-pin style="left:${x}px"><i></i><b>${t}</b></div>`).join('')}
-    
-    ${E.points.map((p, k) => `<div class="d13-ind" data-ind style="top:${700 + k * 86}px"><i>${k + 1}</i><div><b>${esc(before(p))}</b><span>${esc(after(p))}</span></div></div>`).join('')}
-    <span class="d13-end" data-mask>Al final</span>
-    ${slab('¿Te sirvió?', { color: K, size: 104, style: 'left:1080px;top:774px' })}
-    ${scribble(['M1000 905 C 1030 950, 1070 940, 1092 900', 'M1076 904 L1094 897 L1097 917'], { color: K, width: 4, cls: 'd13-ar' })}
+    ${[182, 1000, 1760].map(x => `<i class="d13-con" data-con style="left:${x}px"></i>`).join('')}
+    ${E.points.map((p, k) => `<div class="d13-col" data-ind style="left:${[128, 760, 1310][k]}px"><i>${k + 1}</i><b>${esc(before(p))}</b><span>${esc(after(p))}</span></div>`).join('')}
     ${grain()}`,
   enter(el, { gsap, reduced, delay }) {
     const word = el.querySelector('[data-slab]');
     const masks = el.querySelectorAll('[data-mask]');
     const tbars = [...el.querySelectorAll('[data-track] i')];
-    const pins = [...el.querySelectorAll('[data-pin]')];
+    const zq = [...el.querySelectorAll('[data-zq]')];
     const inds = [...el.querySelectorAll('[data-ind]')];
+    const cons = [...el.querySelectorAll('[data-con]')];
     const ph = el.querySelector('[data-ph]');
-    const ar = el.querySelectorAll('.d13-ar path');
     if (!gsap || reduced) { splitChars(word); return; }
     const tl = gsap.timeline({ delay });
     maskUp(tl, masks, 0.05);
-    tl.fromTo(tbars, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: EASE.in, stagger: 0.008 }, 0.2)
-      .fromTo(pins, { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: EASE.hero, stagger: 0.12 }, 0.7)
-      .fromTo(inds, { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: EASE.in, stagger: 0.1, clearProps: 'transform,opacity' }, 0.6);
+    tl.fromTo(tbars, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: EASE.in, stagger: 0.006 }, 0.2)
+      .fromTo([...zq, ...cons], { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE.in, stagger: 0.06 }, 0.6)
+      .fromTo(inds, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: EASE.in, stagger: 0.1, clearProps: 'transform,opacity' }, 0.7);
     const chars = slabIn(tl, word, 0.8);
-    drawIn(gsap, tl, ar[0], 1.4, 0.4); drawIn(gsap, tl, ar[1], 1.8, 0.12);
     const loops = [];
     tl.add(() => loops.push(...slabBreathe(gsap, chars)), 2);
-    // Bucle: el cabezal recorre la sesión; en cada marca se enciende su indicador; al final, «¿Te sirvió?»
-    const X = (x) => x, at = [150, 250, 1040, 1788];
+    // Bucle: el cabezal recorre la sesión; cada zona enciende su pregunta y su indicador
+    const lit = (k) => { zq.forEach((z, j) => z.classList.toggle('on', j === k)); inds.forEach((z, j) => z.classList.toggle('on', j === k)); cons.forEach((z, j) => z.classList.toggle('on', j === k)); word.classList.toggle('on', k === 2); };
     const loop = gsap.timeline({ repeat: -1, delay: delay + 2 });
-    const lit = (k) => { pins.forEach((p, j) => p.classList.toggle('on', j === k)); inds.forEach((p, j) => p.classList.toggle('on', j === Math.min(k, 2) && k >= 0 && (k < 2 ? j === k : true))); };
-    loop.add(() => { lit(-1); inds.forEach(i => i.classList.remove('on')); word.classList.remove('on'); }, 0).set(ph, { left: X(128) }, 0)
-      .to(ph, { left: X(at[0]), duration: BEAT * 0.6, ease: 'none' }, 0)
-      .add(() => { pins.forEach((p, j) => p.classList.toggle('on', j === 0)); inds.forEach((p, j) => p.classList.toggle('on', j === 0)); }, BEAT * 0.6)
-      .to(ph, { left: X(at[1]), duration: BEAT * 1, ease: 'none' }, BEAT * 1.2)
-      .add(() => { pins.forEach((p, j) => p.classList.toggle('on', j === 1)); inds.forEach((p, j) => p.classList.toggle('on', j === 1)); }, BEAT * 2.2)
-      .to(ph, { left: X(at[2]), duration: BEAT * 3, ease: 'none' }, BEAT * 2.6)
-      .add(() => { pins.forEach((p, j) => p.classList.toggle('on', j === 2)); }, BEAT * 5.6)
-      .to(ph, { left: X(at[3]), duration: BEAT * 3, ease: 'none' }, BEAT * 6.2)
-      .add(() => { pins.forEach(p => p.classList.remove('on')); inds.forEach((p, j) => p.classList.toggle('on', j === 2)); word.classList.add('on'); }, BEAT * 9.2)
-      .fromTo(word, { rotation: 0 }, { rotation: -3, duration: 0.15, yoyo: true, repeat: 3, transformOrigin: '50% 50%' }, BEAT * 9.2)
+    loop.add(() => lit(0), 0).set(ph, { left: 128 }, 0)
+      .to(ph, { left: 300, duration: BEAT * 2, ease: 'none' }, 0)
+      .to(ph, { left: 960, duration: BEAT * 2.4, ease: 'none' }, BEAT * 2.2)
+      .add(() => lit(1), BEAT * 4.4)
+      .to(ph, { left: 1080, duration: BEAT * 1.4, ease: 'none' }, BEAT * 4.6)
+      .to(ph, { left: 1788, duration: BEAT * 2.6, ease: 'none' }, BEAT * 6.4)
+      .add(() => lit(2), BEAT * 9)
+      .fromTo(word, { rotation: 0 }, { rotation: -3, duration: 0.15, yoyo: true, repeat: 3, transformOrigin: '50% 50%' }, BEAT * 9)
       .to({}, { duration: 0.01 }, BEAT * 13);
     return () => { tl.kill(); loop.kill(); loops.forEach(l => l.kill()); };
   },

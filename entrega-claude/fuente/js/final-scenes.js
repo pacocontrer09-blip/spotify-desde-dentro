@@ -9,6 +9,7 @@ import dCredits from './d-credits.js';
 import dPlaylist from './d-playlist.js';
 import * as dDan from './d-daniela.js';
 import * as dFra from './d-francisco.js';
+import * as dCie from './d-cierre.js';
 import { history as dHistory, funding as dFunding } from './d-extra.js';
 
 const assets = /* EMBED_ASSETS */ {};
@@ -168,6 +169,7 @@ const disenadas = {
   playlist: e => dPlaylist(e),
   dj: dDan.dj, wrapped: dDan.wrapped, play: dDan.play, quality: dDan.quality, metrics: dDan.metrics,
   receipt: dFra.receipt, support: dFra.support, report: dFra.report, decision: dFra.decision, ledger: dFra.ledger,
+  privacy: dCie.privacy, voice: dCie.voice, outside: dCie.outside, access: dCie.access, impact: dCie.impact,
 };
 slides.forEach((sl, k) => { const d = disenadas[entries[k].scene]; if (d) slides[k] = d(entries[k]); });
 
