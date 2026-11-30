@@ -696,3 +696,19 @@
 .d11-row { left: 664px !important; width: 210px; line-height: 1.15; font-size: 28px !important; }
 .d11-row[style*="378px"] { top: 500px !important; }
 .d11-row[style*="738px"] { top: 812px !important; }
+
+/* tanda 9–13 · pulido */
+.d9-queue { position: absolute; left: 1380px; top: 360px; display: grid; grid-template-columns: repeat(4, 92px); gap: 14px; z-index: 3; }
+.d9-queue i { position: relative; width: 92px; height: 92px; display: block; perspective: 400px; }
+.d9-queue span { position: absolute; inset: 0; box-shadow: 0 0 0 3px #232323; backface-visibility: hidden; transition: transform 520ms cubic-bezier(.77,0,.175,1); }
+.d9-queue span svg { width: 100%; height: 100%; display: block; }
+.d9-queue .b { transform: rotateY(180deg); }
+.d9-queue i.flip .a { transform: rotateY(-180deg); }
+.d9-queue i.flip .b { transform: rotateY(0deg); }
+.d10-line { width: 860px !important; height: 150px !important; }
+.d10-s { position: absolute; width: 420px; font-size: 27px !important; }
+.d10-s.s0 { left: 0; top: 200px; }
+.d10-s.s1 { left: 520px; top: 200px; width: 360px; }
+.d12-wave { overflow: visible; }
+.d13-tl { top: 300px !important; }
+.d13-ind { width: 920px; }

@@ -29,7 +29,7 @@ export const dj = (E) => ({
       <div class="d9-djwave" data-djwave>${bars(18)}</div>
       <div class="d9-djfoot"><span>Tu petición cambia lo que suena</span><i>${MIC(P)}</i></div>
     </div>
-    <div class="d9-wave" data-wave>${bars(24)}</div>
+    <div class="d9-queue" data-queue>${[0, 1, 2, 3].map(k => `<i data-q><span class="a">${cover(k)}</span><span class="b">${cover(k + 2, ["#232323", "#A99BFF"])}</span></i>`).join("")}</div>
     ${scribble(['M770 300 C 800 270, 820 280, 840 310', 'M822 300 L842 312 L822 324', 'M1262 430 C 1300 400, 1330 410, 1362 438', 'M1342 428 L1364 440 L1344 452'], { color: K, width: 4, cls: 'd9-ar' })}
     <div class="d9-panel">
       <b class="d9-ph" data-mask>Ajusta lo que influye en tus sugerencias</b>
@@ -42,7 +42,7 @@ export const dj = (E) => ({
     const bubble = el.querySelector('[data-bubble]');
     const dj = el.querySelector('[data-dj]');
     const djBars = [...el.querySelectorAll('[data-djwave] i')];
-    const waveBars = [...el.querySelectorAll('[data-wave] i')];
+    const qs = [...el.querySelectorAll('[data-q]')];
     const rows = el.querySelectorAll('[data-row]');
     const meters = [...el.querySelectorAll('[data-meter]')];
     const ar = el.querySelectorAll('.d9-ar path');
@@ -52,22 +52,19 @@ export const dj = (E) => ({
     maskUp(tl, masks, 0.1);
     tl.fromTo(dj, { y: 80, rotation: 6, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, duration: 1.0, ease: EASE.in }, 0.2)
       .fromTo(bubble, { scale: 0.6, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.9, ease: EASE.hero }, 0.4)
-      .fromTo(waveBars, { scaleY: 0.1 }, { scaleY: 1, duration: 0.6, ease: EASE.in, stagger: 0.015 }, 0.6)
+      .fromTo(qs, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: EASE.in, stagger: 0.07 }, 0.6)
       .fromTo(rows, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: EASE.in, stagger: 0.08, clearProps: 'transform,opacity' }, 0.7);
     ar.forEach((p, k) => drawIn(gsap, tl, p, 0.9 + Math.floor(k / 2) * 0.4 + (k % 2) * 0.3, k % 2 ? 0.12 : 0.3));
     // La voz del DJ: barras que hablan al pulso
     const loops = [gsap.to(djBars, { scaleY: () => 0.25 + Math.random() * 0.75, duration: BEAT / 2, ease: 'sine.inOut', repeat: -1, yoyo: true, repeatRefresh: true, stagger: { each: 0.03, from: 'center' } })];
     // Bucle: tu petición llega al DJ → cambia la onda · luego la pista repetida pierde influencia
-    const calm = waveBars.map((_, i) => 20 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.31)) * 80);
-    const pump = waveBars.map((_, i) => 40 + Math.abs(Math.sin(i * 0.9)) * 60);
     const loop = gsap.timeline({ repeat: -1, delay: delay + 1.8 });
-    loop.add(() => { bubble.classList.remove('on'); dj.classList.remove('on'); rows[1].classList.remove('cut'); }, 0)
+    loop.add(() => { bubble.classList.remove('on'); dj.classList.remove('on'); rows[1].classList.remove('cut'); qs.forEach(q => q.classList.remove('flip')); }, 0)
       .set(meters[1], { width: '96%' }, 0)
-      .to(waveBars, { height: (i) => calm[i] + '%', duration: 0.5, ease: EASE.move }, 0)
       .add(() => bubble.classList.add('on'), BEAT)
       .fromTo(bubble, { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1 }, BEAT)
       .add(() => dj.classList.add('on'), BEAT * 1.8)
-      .to(waveBars, { height: (i) => pump[i] + '%', duration: 0.6, ease: EASE.move, stagger: 0.02 }, BEAT * 2.4)
+      .add(() => qs.forEach((q, k) => setTimeout(() => q.classList.add('flip'), k * 140)), BEAT * 2.4)
       .add(() => rows[1].classList.add('cut'), BEAT * 5.5)
       .to(meters[1], { width: '30%', duration: 0.9, ease: EASE.move }, BEAT * 5.8)
       .to({}, { duration: 0.01 }, BEAT * 10);
@@ -99,7 +96,7 @@ export const wrapped = (E) => ({
         <path data-cut d="M560 60 C 600 25, 640 95, 680 60 S 760 25, 840 60" ${ST(K, 6)}/>
         <path d="M486 30 L506 60 L486 90 M534 30 L514 60 L534 90" ${ST(K, 4)}/>
       </svg>
-      <p class="d10-s" data-mask>${esc(after(E.points[0]))}</p>
+      ${after(E.points[0]).split(". ").map((t, k, a) => `<p class="d10-s s${k}" data-mask>${esc(t)}${k < a.length - 1 ? "." : ""}</p>`).join("")}
     </div>
     <div class="d10-right">
       <b class="d10-h" data-mask>${esc(before(E.points[1]))}</b>
@@ -210,14 +207,15 @@ export const quality = (E) => ({
       <div class="d12-lab"><b>${['Lo que esperabas', 'Lo que pasó'][k]}</b><span>${['Que sonara al instante', 'Tuviste que esperar'][k]}</span></div>
       <i class="d12-btn">▶</i>
       ${k ? `<svg class="d12-spin" data-spin viewBox="-30 -30 60 60"><circle r="22" fill="none" stroke="#E0DED6" stroke-width="7"/><path d="M0 -22 A22 22 0 0 1 22 0" fill="none" stroke="#FF4834" stroke-width="7" stroke-linecap="round"/></svg>` : ''}
-      <div class="d12-wave" data-w${k} style="left:${k ? 880 : 560}px;width:${k ? 780 : 1100}px">${bars(k ? 30 : 42)}</div></div>`).join('')}
+      <svg class="d12-wave" data-w${k} style="left:${k ? 880 : 560}px;width:${k ? 780 : 1100}px" viewBox="0 0 ${k ? 780 : 1100} 94" preserveAspectRatio="none"><path d="${Array.from({ length: (k ? 780 : 1100) / 10 + 1 }, (_, i) => `${i ? "L" : "M"}${i * 10} ${(47 + Math.sin(i * 0.42) * Math.cos(i * 0.07) * 36).toFixed(1)}`).join(" ")}" fill="none" stroke="#232323" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></div>`).join('')}
     <div class="d12-gap" data-gap><i></i></div>
     <b class="d12-gl" data-gl>La espera se siente</b>
     ${E.points.map((p, k) => `<div class="d12-q" data-q style="left:${[128, 960][k]}px"><i data-box><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" ${ST(K, 3.4)}/></svg></i><span>${esc(p)}</span></div>`).join('')}
     ${grain()}`,
   enter(el, { gsap, reduced, delay }) {
     const masks = el.querySelectorAll('[data-mask]');
-    const w0 = [...el.querySelectorAll('[data-w0] i')], w1 = [...el.querySelectorAll('[data-w1] i')];
+    const w0 = el.querySelector('[data-w0] path'), w1 = el.querySelector('[data-w1] path');
+    const L0 = w0.getTotalLength(), L1 = w1.getTotalLength();
     const spin = el.querySelector('[data-spin]');
     const gap = el.querySelector('[data-gap]'), gl = el.querySelector('[data-gl]');
     const qs = [...el.querySelectorAll('[data-q]')];
@@ -232,12 +230,12 @@ export const quality = (E) => ({
     // Bucle: los dos tocan Play al mismo tiempo. Arriba suena de inmediato; abajo carga y suena tarde. El hueco = la espera.
     const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 });
     loop.add(() => { qs.forEach(q => q.classList.remove('on')); gl.classList.remove('on'); }, 0)
-      .set([...w0, ...w1], { scaleY: 0.05 }, 0).set(gap, { scaleX: 0 }, 0).set(spin, { opacity: 1 }, 0)
-      .to(w0, { scaleY: 1, duration: 0.3, ease: EASE.in, stagger: 0.03 }, BEAT * 0.5)
+      .set(w0, { strokeDasharray: L0, strokeDashoffset: L0 }, 0).set(w1, { strokeDasharray: L1, strokeDashoffset: L1 }, 0).set(gap, { scaleX: 0 }, 0).set(spin, { opacity: 1 }, 0)
+      .to(w0, { strokeDashoffset: 0, duration: BEAT * 4, ease: 'none' }, BEAT * 0.5)
       .to(gap, { scaleX: 1, duration: BEAT * 2.4, ease: 'none' }, BEAT * 0.5)
       .add(() => gl.classList.add('on'), BEAT * 2.9)
       .to(spin, { opacity: 0, duration: 0.2 }, BEAT * 2.9)
-      .to(w1, { scaleY: 1, duration: 0.3, ease: EASE.in, stagger: 0.03 }, BEAT * 3)
+      .to(w1, { strokeDashoffset: 0, duration: BEAT * 2.8, ease: 'none' }, BEAT * 3)
       .add(() => qs[0].classList.add('on'), BEAT * 6)
       .add(() => qs[1].classList.add('on'), BEAT * 7.5)
       .to({}, { duration: 0.01 }, BEAT * 11);
@@ -257,7 +255,7 @@ export const metrics = (E) => ({
     <div class="d13-track" data-track>${Array.from({ length: 76 }, (_, i) => `<i style="height:${SEG(i).toFixed(1)}%"></i>`).join('')}</div>
     <i class="d13-ph" data-ph></i>
     ${[['¿Arrancó?', 150], ['¿Cuánto tardó?', 250], ['¿Hubo cortes?', 1040]].map(([t, x], k) => `<div class="d13-pin p${k}" data-pin style="left:${x}px"><i></i><b>${t}</b></div>`).join('')}
-    <i class="d13-br" style="left:128px;width:118px"></i>
+    
     ${E.points.map((p, k) => `<div class="d13-ind" data-ind style="top:${700 + k * 86}px"><i>${k + 1}</i><div><b>${esc(before(p))}</b><span>${esc(after(p))}</span></div></div>`).join('')}
     <span class="d13-end" data-mask>Al final</span>
     ${slab('¿Te sirvió?', { color: K, size: 104, style: 'left:1080px;top:774px' })}
