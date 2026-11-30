@@ -1177,3 +1177,5 @@
 .c20-flow { top: 380px !important; transform: scale(1.06); transform-origin: left top; }
 .c20-prop { top: 700px !important; }
 .w8-cap { top: 836px !important; } .w8-cap span { font-size: 25px !important; }
+/* Sin pie en pantalla (tema, ponente y fuente siguen en las notas del ponente y en Referencias) */
+.foot { display: none !important; }
