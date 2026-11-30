@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista del ponente · Spotify por dentro</title>
+<style>
+  body { margin: 0; font-family: Inter, Arial, sans-serif; background: #191919; color: #EFF0EB; padding: 24px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 28px; margin: 0; }
+  .meta { color: #97CB10; font-weight: 700; font-size: 18px; }
+  #timer { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #notes { white-space: pre-wrap; font-size: 22px; line-height: 1.45; background: #232323; border-radius: 16px; padding: 24px; margin: 20px 0; max-height: 60vh; overflow: auto; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; font-size: 18px; padding: 12px 22px; border-radius: 999px; border: 0; cursor: pointer; background: #EFF0EB; color: #232323; }
+  button.go { background: #97CB10; }
+  button:focus-visible { outline: 3px solid #97CB10; outline-offset: 2px; }
+  #next { opacity: 0.7; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="title">Esperando la presentación…</h1><p class="meta" id="meta"></p></div>
+  <div id="timer">0:00</div>
+</header>
+<div id="notes">Abre la presentación en otra ventana. Esta vista se sincroniza sola.</div>
+<div class="row">
+  <button id="prev">‹ Anterior</button>
+  <button id="next-btn" class="go">Siguiente ›</button>
+  <button id="reset">Reiniciar reloj</button>
+  <span id="next"></span>
+</div>
+<script>
+  const ch = new BroadcastChannel('spotify-deck');
+  const $ = id => document.getElementById(id);
+  let t0 = Date.now();
+  ch.onmessage = e => {
+    const m = e.data; if (m.type !== 'state') return;
+    $('title').textContent = `${m.i} · ${m.title}`;
+    $('meta').textContent = `${m.speaker}${m.time ? ' · ' + m.time : ''} · paso ${m.s} de ${m.maxStep}`;
+    $('notes').textContent = m.notes || 'Sin notas.';
+    $('next').textContent = 'Sigue: ' + m.next;
+  };
+  ch.postMessage({ type: 'hello' });
+  $('prev').onclick = () => ch.postMessage({ type: 'prev' });
+  $('next-btn').onclick = () => ch.postMessage({ type: 'next' });
+  $('reset').onclick = () => { t0 = Date.now(); };
+  addEventListener('keydown', e => {
+    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); ch.postMessage({ type: 'next' }); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ch.postMessage({ type: 'prev' }); }
+  });
+  setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 500);
+</script>
+</body>
+</html>

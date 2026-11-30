@@ -1,0 +1,30 @@
+// 04 · Leonardo · Flujo de dinero con flechas que se dibujan
+export default {
+  title: '¿Quién paga, quién cobra y qué recibe?',
+  speaker: 'Leonardo',
+  time: '0:45',
+  theme: 'paper',
+  source: 'Manual pp. 4–5, 8–9',
+  html: `
+    <style>
+      .flow line, .flow path { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 900ms var(--ease-out); }
+      .flow.on line, .flow.on path { stroke-dashoffset: 0; }
+    </style>
+    <p class="concept">Modelo de ingresos · acceso · caducidad</p>
+    <h2 class="title in" style="--i:0">¿Quién paga, quién cobra y qué recibe?</h2>
+    <div class="abs col" style="left:128px;top:360px;gap:28px" data-step="1">
+      <div class="card c-lime" style="width:440px"><p class="say" style="font-size:36px">Premium</p><p class="small">Paga acceso por un periodo. El mes que no usas se vence.</p></div>
+      <div class="card c-ink" style="width:440px"><p class="say" style="font-size:36px">Opción gratuita</p><p class="small">Escucha con anuncios.</p></div>
+      <div class="card c-pink" style="width:440px"><p class="say" style="font-size:36px">Anunciantes</p><p class="small">Pagan por llegar a esa audiencia.</p></div>
+    </div>
+    <svg class="abs flow" data-step="1" style="left:580px;top:380px" width="300" height="440" viewBox="0 0 300 440" aria-label="Flechas de dinero que entran a Spotify"><g fill="none" stroke="#232323" stroke-width="8" stroke-linecap="round"><path d="M10 60 C 150 60, 150 220, 280 220"/><path d="M10 220 L 280 220"/><path d="M10 380 C 150 380, 150 220, 280 220"/></g></svg>
+    <div class="abs sticker c-ink" style="left:880px;top:430px;width:300px;height:300px" data-step="1"><p class="mega" style="font-size:72px;color:var(--lime)">Spotify</p></div>
+    <svg class="abs flow" data-step="2" style="left:1190px;top:560px" width="190" height="40" viewBox="0 0 190 40" aria-label="Flecha de regalías"><path d="M5 20 H 170 M150 5 L 175 20 L 150 35" fill="none" stroke="#FF4834" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="abs col" style="left:1390px;top:420px;gap:24px;width:400px" data-step="2">
+      <div class="card c-red"><p class="say" style="font-size:36px">Regalías</p><p class="small">Van a titulares de derechos, según sus reglas.</p></div>
+      <div class="card c-lilac"><p class="say" style="font-size:32px">Artistas</p><p class="small">Reciben lo que les toque según sus acuerdos.</p></div>
+    </div>
+    <p class="abs say" data-step="3" style="left:128px;top:880px;width:1664px;font-size:38px">El catálogo atrae oyentes, la audiencia sostiene los ingresos y los titulares hacen posible el contenido.</p>`,
+  notes: `«Quien paga Premium compra acceso por un periodo, y un mes que deja pasar se vence. Quien usa la opción gratuita puede escuchar con anuncios. El anunciante paga por llegar a una audiencia. [clic] Spotify, por su parte, paga regalías a titulares de derechos según sus reglas. Los artistas reciben lo que les corresponda conforme a sus acuerdos. [clic] Para un inversionista, esta es la relación que importa: el catálogo atrae oyentes, la audiencia sostiene ingresos y los titulares de derechos hacen posible ofrecer ese contenido. Veamos cómo entra una canción.»
+Evitar porcentajes de ingresos, márgenes y rentabilidad: el manual no los calcula.`,
+};

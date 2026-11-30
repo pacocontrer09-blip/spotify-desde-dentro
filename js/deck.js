@@ -1,0 +1,119 @@
+// Motor de la presentación: navegación, pasos, índice, pantalla completa y vista del ponente.
+import { order } from './order.js';
+import { mount, step as stepScene, resize, setReduced } from './stage.js';
+
+const slides = await Promise.all(order.map(name =>
+  import(`../slides/${name}.js`).then(m => ({ name, ...m.default })).catch(err => {
+    console.error('No se pudo cargar', name, err);
+    return { name, title: `Error en ${name}.js`, theme: 'red', html: `<p class="say">No se pudo cargar slides/${name}.js. Revisa la consola.</p>`, notes: String(err) };
+  })
+));
+
+const deck = document.getElementById('deck');
+const stageEl = document.getElementById('stage');
+const bg = document.getElementById('stage-bg');
+const counter = document.getElementById('counter');
+const bar = document.getElementById('progress-bar');
+const indexEl = document.getElementById('index');
+const indexList = document.getElementById('index-list');
+const channel = 'BroadcastChannel' in window ? new BroadcastChannel('spotify-deck') : null;
+const themes = { ink: '#232323', paper: '#EFF0EB', lime: '#97CB10', red: '#FF4834', lilac: '#A99BFF', pink: '#FF6FB5' };
+
+let i = 0, s = 0, steps = [], maxStep = 0;
+
+function fit() {
+  const w = window.innerWidth, h = window.innerHeight;
+  const scale = Math.min(w / 1920, h / 1080);
+  const left = (w - 1920 * scale) / 2, top = (h - 1080 * scale) / 2;
+  stageEl.style.transform = `translate(${left}px, ${top}px) scale(${scale})`;
+  Object.assign(bg.style, { left: left + 'px', top: top + 'px', width: 1920 * scale + 'px', height: 1080 * scale + 'px' });
+  resize({ left, top, width: 1920 * scale, height: 1080 * scale });
+}
+
+function render(index, showAll = false, back = false) {
+  i = Math.max(0, Math.min(slides.length - 1, index));
+  const sl = slides[i];
+  const theme = sl.theme || 'ink';
+  bg.style.backgroundColor = themes[theme] || themes.ink;
+  deck.innerHTML = `<section class="slide t-${theme}${back ? ' back' : ''}" aria-label="${sl.title}">${sl.html}
+    <div class="foot"><span>${String(i).padStart(2, '0')} · ${sl.speaker || ''}</span><span>${sl.source || ''}</span></div></section>`;
+  steps = [...deck.querySelectorAll('[data-step]')];
+  maxStep = steps.reduce((m, el) => Math.max(m, +el.dataset.step || 0), 0);
+  mount(sl.scene || null);
+  if (sl.enter) sl.enter(deck.firstElementChild);
+  setStep(showAll ? maxStep : 0);
+  if (location.hash !== '#' + i) history.replaceState(null, '', '#' + i);
+}
+
+function setStep(n) {
+  s = Math.max(0, Math.min(maxStep, n));
+  steps.forEach(el => el.classList.toggle('on', (+el.dataset.step || 0) <= s));
+  stepScene(s);
+  counter.textContent = `${i + 1} / ${slides.length}`;
+  bar.style.width = ((i + (maxStep ? s / maxStep : 1)) / slides.length * 100) + '%';
+  broadcast();
+}
+
+function next() { if (s < maxStep) setStep(s + 1); else if (i < slides.length - 1) render(i + 1); }
+function prev() { if (s > 0) setStep(s - 1); else if (i > 0) render(i - 1, true, true); }
+function go(n) { render(n); closeIndex(); }
+
+function broadcast() {
+  if (!channel) return;
+  const sl = slides[i], nx = slides[i + 1];
+  channel.postMessage({ type: 'state', i, s, maxStep, total: slides.length, title: sl.title, speaker: sl.speaker || '', time: sl.time || '', notes: sl.notes || '', next: nx ? nx.title : 'Fin' });
+}
+if (channel) channel.onmessage = e => {
+  const m = e.data;
+  if (m.type === 'next') next(); else if (m.type === 'prev') prev(); else if (m.type === 'go') go(m.i); else if (m.type === 'hello') broadcast();
+};
+
+// Índice
+indexList.innerHTML = slides.map((sl, k) => `<li><button data-go="${k}">${sl.title}${sl.speaker ? ' · ' + sl.speaker : ''}</button></li>`).join('');
+indexList.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+function openIndex() { indexEl.hidden = false; indexList.querySelectorAll('button').forEach((b, k) => b.classList.toggle('current', k === i)); indexList.querySelectorAll('button')[i].focus(); }
+function closeIndex() { indexEl.hidden = true; }
+
+function toggleFull() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else (document.documentElement.requestFullscreen?.() || Promise.reject()).catch(() => document.body.classList.toggle('expanded'));
+}
+function openPresenter() { window.open('presenter.html', 'ponente', 'width=1100,height=760'); }
+function toggleReduced() { const on = document.body.classList.toggle('reduced'); setReduced(on); }
+
+document.getElementById('btn-next').onclick = next;
+document.getElementById('btn-prev').onclick = prev;
+document.getElementById('btn-index').onclick = () => indexEl.hidden ? openIndex() : closeIndex();
+document.getElementById('btn-full').onclick = toggleFull;
+document.getElementById('btn-presenter').onclick = openPresenter;
+indexEl.addEventListener('click', e => { if (e.target === indexEl) closeIndex(); });
+
+window.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (!indexEl.hidden) { if (k === 'Escape' || k === 'i' || k === 'I') closeIndex(); return; }
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 'Home') render(0); else if (k === 'End') render(slides.length - 1);
+  else if (k === 'f' || k === 'F') toggleFull();
+  else if (k === 'p' || k === 'P') openPresenter();
+  else if (k === 'i' || k === 'I') openIndex();
+  else if (k === 'm' || k === 'M') toggleReduced();
+});
+
+// Clic en la diapositiva: tercio izquierdo regresa, el resto avanza
+document.getElementById('viewport').addEventListener('click', e => {
+  if (e.target.closest('#controls, #index, a, button')) return;
+  if (e.clientX < window.innerWidth / 3) prev(); else next();
+});
+// Deslizar en celular
+let tx = null;
+window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+window.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) (dx < 0 ? next : prev)(); tx = null; });
+
+window.addEventListener('resize', fit);
+window.addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (!isNaN(n) && n !== i) render(n); });
+
+fit();
+const start = parseInt(location.hash.slice(1), 10);
+render(isNaN(start) ? 0 : start);

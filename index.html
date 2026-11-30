@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spotify por dentro · Ciencia de los Servicios ITESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage-bg"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="stage">
+    <main id="deck" aria-live="polite"></main>
+  </div>
+  <div id="progress"><div id="progress-bar"></div></div>
+  <nav id="controls" aria-label="Controles de la presentación">
+    <button id="btn-prev" aria-label="Anterior">‹</button>
+    <span id="counter">1 / 1</span>
+    <button id="btn-next" aria-label="Siguiente">›</button>
+    <button id="btn-index" aria-label="Índice">Índice</button>
+    <button id="btn-presenter" aria-label="Abrir vista del ponente">Ponente</button>
+    <button id="btn-full" aria-label="Pantalla completa">⤢</button>
+  </nav>
+  <div id="index" hidden>
+    <div class="index-inner">
+      <p class="index-title">Ir a una diapositiva</p>
+      <ol id="index-list"></ol>
+      <p class="index-help">Flechas o clic para avanzar · F pantalla completa · P vista del ponente · I índice · M movimiento reducido</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/deck.js"></script>
+</body>
+</html>
