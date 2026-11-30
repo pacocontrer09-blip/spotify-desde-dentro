@@ -7,7 +7,7 @@ Revisión de las diapositivas contra el manual entregado en Canvas (tarea «Proy
 | Dato | Página | Cómo se presenta |
 |---|---|---|
 | Spotify nace en Suecia en 2006 y se lanza en 2008 | 4 | Dato |
-| 9 700 ÷ 10 000 = 97 %; antes 94 %; +3 pp; +3.19 % relativo | 12 | **Ejemplo hipotético** |
+| 9 700 ÷ 10 000 = 97 %; antes 94 %; +3 pp; +3.19 % relativo | 12 | **Ejemplo hipotético**, sólo en el respaldo r2 |
 | Fórmulas de inicio exitoso, P95, interrupciones y satisfacción (1 a 5) | 12 | Propuesta de medición del equipo |
 | SERVQUAL: 5 dimensiones · E-S-QUAL: eficiencia, cumplimiento, disponibilidad del sistema, privacidad | 12 | Modelos de clase |
 | TPS, CRM, MIS, DSS, ERP con el cobro fallido | 13 | Aplicación conceptual (no son los sistemas reales de Spotify) |
@@ -25,6 +25,7 @@ Revisión de las diapositivas contra el manual entregado en Canvas (tarea «Proy
 6. Las regalías se describen como en el manual: por participación en reproducciones elegibles.
 7. Las inferencias del equipo se marcan como «nuestra lectura» y la prioridad final como propuesta del equipo.
 8. Las fotos se acreditan como ilustrativas generadas para el manual.
+9. La diapositiva 10 explica los modelos de calidad (tema obligatorio) con la brecha entre lo esperado y lo recibido. El ejemplo hipotético del 97 % pasó al respaldo r2, porque no es un tema de los lineamientos y confundía a un público sin contexto.
 
 ## Huecos de los lineamientos que se cubrieron
 

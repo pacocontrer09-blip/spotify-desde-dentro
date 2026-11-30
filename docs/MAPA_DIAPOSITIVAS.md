@@ -17,7 +17,7 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 | 7 | ¿Por qué Spotify te sugiere esa canción? | Daniela | 0:40 | Diseñada |
 | 8 | Con Wrapped, tu escucha regresa como historia | Daniela | 0:45 | Diseñada |
 | 9 | Qué tiene que funcionar cuando le das play | Francisco | 1:00 | Contenido listo, falta diseño |
-| 10 | Que suene rápido y que sirva son dos cosas que podemos medir | Francisco | 0:55 | Contenido listo, falta diseño |
+| 10 | ¿Cómo sabemos si el servicio es bueno? | Francisco | 0:55 | Contenido listo, falta diseño |
 | 11 | Un cobro fallido pasa por varias manos | Francisco | 1:00 | Contenido listo, falta diseño |
 | 12 | ¿Quién puede usar el servicio y con qué cuidado? | Jesús Nicolas | 0:40 | Contenido listo, falta diseño |
 | 13 | ¿Cuándo vale la pena ampliar la experiencia? | Jesús Nicolas | 0:40 | Contenido listo, falta diseño |
@@ -25,7 +25,7 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 | 15 | ¿Qué probaríamos primero antes de invertir? | Jesús Nicolas | 0:55 | Contenido listo, falta diseño |
 | 16 | Respaldo · Qué es un servicio y sus 5 características | Respaldo | — | Contenido listo, falta diseño |
 | 17 | Respaldo · Las 11 premisas de la lógica dominante del servicio | Respaldo | — | Contenido listo, falta diseño |
-| 18 | Respaldo · Indicadores y modelos de calidad | Respaldo | — | Contenido listo, falta diseño |
+| 18 | Respaldo · Cómo lo mediríamos: indicadores | Respaldo | — | Contenido listo, falta diseño |
 | 19 | Respaldo · Fuentes | Respaldo | — | Contenido listo, falta diseño |
 
 ## Temas obligatorios de los lineamientos y dónde se cubren
@@ -41,7 +41,7 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 | Ecosistemas: framework visto en clase | 03 (marco de Lusch y Nambisan) · 05 (distancia cognitiva, visión compartida, flexibilidad, integridad, arquitectura de participación, protocolos) · 01 licuefacción · 07 densidad · 09 modularidad |
 | Co-creación | 06 (playlist y Jam) |
 | Procesos en los servicios | 09 (mapa de servicio) |
-| Modelos de calidad | 10 (SERVQUAL, E-S-QUAL) · r2 |
+| Modelos de calidad | 10 (SERVQUAL y E-S-QUAL con ejemplos de Spotify) · r2 indicadores para preguntas |
 | Sistemas de información | 11 (TPS, CRM, MIS, DSS, ERP) |
 | Inteligencia artificial | 07 (perfil de gustos, DJ) |
 | Ética en la tecnología | 12 (privacidad, exposición desigual, voces sintéticas) |
@@ -52,7 +52,7 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 ## Reglas de contenido
 
 - El público no sabe nada de Ciencia de los Servicios: primero la idea con un ejemplo cotidiano, después el nombre del concepto.
-- Todo sale del manual entregado (20 páginas). El 97 % es un ejemplo hipotético. Las 55 542 t CO₂e son sólo servicios de nube, alcance 3, categoría 1, informe 2025.
+- Todo sale del manual entregado (20 páginas). El 97 % es un ejemplo hipotético y sólo va en el respaldo r2. Las 55 542 t CO₂e son sólo servicios de nube, alcance 3, categoría 1, informe 2025.
 - Se distingue lo que documenta Spotify, lo que interpreta el equipo y lo que propone el equipo.
 - Las fotos son ilustrativas generadas para el manual. No hay personas ni cifras inventadas fuera de lo marcado como ilustrativo.
 - Las notas son base: cada ponente las reescribe con sus palabras (la IA se permite como herramienta, no al 100 %).
@@ -323,29 +323,29 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > El otro proceso, el de la artista: entrega su canción y sus datos por una distribuidora, revisa su perfil, publica y ve sus estadísticas en Spotify for Artists.
 > Aclarar siempre: es un mapa que hicimos nosotros para analizar, no cómo opera Spotify por dentro.
 
-## 10 · Que suene rápido y que sirva son dos cosas que podemos medir
+## 10 · ¿Cómo sabemos si el servicio es bueno?
 
 - **Ponente:** Francisco  ·  **Tiempo:** 0:55  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/10-medir.js`
-- **Conceptos de clase:** Modelos de calidad (SERVQUAL, E-S-QUAL) · indicadores
-- **Fuente:** Manual p. 12 · [G], [H] · Ejemplo hipotético
+- **Conceptos de clase:** Modelos de calidad: SERVQUAL y E-S-QUAL
+- **Fuente:** Manual p. 12 · [G], [H]
 
 **En pantalla:**
-- Ejemplo hipotético, no es un dato de Spotify.
-- De 10 000 veces que alguien tocó play, 9 700 sí sonaron: 97 %.
-- La semana anterior fue 94 %: subió 3 puntos.
-- ¿Y si la gente sigue igual de contenta? Entonces el problema está en otra parte.
-- Se mide lo que pasa en el sistema y también lo que siente la persona.
+- Esperas que la canción empiece al instante. Si tarda, hay una brecha entre lo que esperabas y lo que recibiste.
+- SERVQUAL mide esa brecha en cinco cosas: que reproduzca sin errores · que te ayuden si hay un problema · que confíes en sus controles · que considere distintas necesidades · cómo se ve la app.
+- E-S-QUAL hace lo mismo para apps: ¿fue fácil reproducir? ¿estaba la canción? ¿funcionó? ¿entendiste qué datos compartías?
+- La canción puede arrancar perfecto y aun así no gustarte. Por eso se mide lo que hace el sistema y lo que siente la persona.
 
 **Notas del ponente:**
 
-> Idea en una frase: que algo funcione y que a la gente le guste son dos cosas distintas, y hay que medir las dos.
-> Explicación sencilla: es como la calificación de un restaurante. Puede que la comida llegue rápido (eso se mide con reloj), pero si no sabe bien, nadie regresa (eso se mide preguntando).
-> «Les voy a dar un ejemplo inventado para aprender a leer un número. [clic] Si 9 700 de 10 000 intentos empiezan a sonar, el indicador de inicio exitoso da 97 %. [clic] Si antes daba 94 % en un grupo comparable, mejoró tres puntos porcentuales. [clic] ¿Y si la satisfacción se queda igual? Tal vez todavía hay cortes o a la gente le cuesta encontrar algo que le sirva.» (Pausa.)
-> [clic] «Para medir lo que siente la persona hay dos modelos. SERVQUAL compara lo que esperabas con lo que recibiste en cinco cosas: que funcione bien (fiabilidad), que te ayuden si hay problema (capacidad de respuesta), que confíes (seguridad), que se adapte a ti (empatía) y cómo se ve (elementos tangibles). E-S-QUAL es lo mismo para apps y páginas: eficiencia, cumplimiento, disponibilidad del sistema y privacidad.»
-> Si preguntan por el 3.19 %: de 94 a 97 son 3 puntos de diferencia; comparado con el 94 de antes es un aumento de 3.19 % (3 ÷ 94).
-> Si preguntan por el P95: es el tiempo que tardó en empezar la música para 95 de cada 100 personas. Se usa en lugar del promedio porque el promedio esconde a los que esperaron mucho.
-> Las fórmulas de los cuatro indicadores están en la diapositiva de respaldo. Comparar siempre el mismo grupo y el mismo periodo, y decir cuántas personas se midieron.
+> Idea en una frase: un servicio es bueno cuando lo que recibes es igual o mejor que lo que esperabas, y eso se mide.
+> Explicación sencilla: es como pedir comida a domicilio. Si te dijeron 20 minutos y llega en 40, aunque la comida esté rica te queda un mal sabor. Esa diferencia entre lo que esperabas y lo que pasó es lo que miden los modelos de calidad.
+> Palabras técnicas, en simple: Brecha = la diferencia entre lo que esperabas y lo que recibiste. SERVQUAL = modelo de Parasuraman, Zeithaml y Berry para medir esa brecha. E-S-QUAL = la versión para servicios digitales, como apps y páginas.
+>
+> «Cuando le das play, esperas que la canción empiece al instante. Si tarda, se abre una brecha entre lo que esperabas y lo que recibiste. [clic] SERVQUAL mide esa brecha en cinco dimensiones. En Spotify: fiabilidad, que reproduzca sin errores; capacidad de respuesta, que te ayuden si hay un problema; seguridad, que confíes en sus controles; empatía, que considere necesidades distintas; y elementos tangibles, cómo se ve la app y sus puntos de contacto. [clic] Para lo digital está E-S-QUAL, con cuatro dimensiones: eficiencia, ¿fue fácil reproducir?; cumplimiento, ¿estaba el audio que esperabas?; disponibilidad del sistema, ¿funcionó la sesión?; y privacidad, ¿entendiste qué datos compartías? [clic] Y algo importante: la canción puede arrancar perfecto y aun así no gustarte. Por eso no basta con medir el sistema; también hay que preguntarle a la persona cómo lo vivió.»
+>
+> Si el comité pregunta cómo lo medirían: el manual propone cuatro indicadores semanales (inicio exitoso, tiempo de inicio P95, interrupciones y satisfacción tras la escucha). Están en la diapositiva de respaldo, con un ejemplo de cómo se leen.
+> Transición a la 11: «Y cuando algo sí falla, por ejemplo un cobro, ¿qué pasa dentro de la empresa?».
 
 ## 11 · Un cobro fallido pasa por varias manos
 
@@ -483,7 +483,7 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 
 > Pantalla de respaldo. En Spotify (manual p. 6): FP3 audífonos y teléfono; FP4 curaduría; FP5 el disco también daba acceso al trabajo del artista; FP6 la Jam; FP7 Spotify propone y tú decides; FP8 tu biblioteca se vuelve rutina; FP9 artista graba, distribuidora pone datos, tú pones tu dispositivo; FP10 la misma canción ayuda a entrenar y distrae al que estudia; FP11 licencias y condiciones de uso.
 
-## 18 · Respaldo · Indicadores y modelos de calidad
+## 18 · Respaldo · Cómo lo mediríamos: indicadores
 
 - **Ponente:** Respaldo  ·  **Tiempo:** respaldo  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/r2-indicadores.js`
@@ -495,11 +495,13 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 - Tiempo de inicio P95 = segundos desde el toque hasta el audio que no supera el 95 % de los inicios exitosos
 - Interrupciones = sesiones con al menos una pausa involuntaria por carga ÷ sesiones con audio × 100
 - Satisfacción = respuestas de 4 o 5 ÷ respuestas válidas × 100, en escala de 1 a 5
+- Ejemplo hipotético: si de 10 000 veces que tocaron play, 9 700 sonaron, el inicio exitoso es 97 %. Si antes era 94 %, subió 3 puntos. Si la satisfacción no cambia, el problema está en otra parte del recorrido.
 - SERVQUAL: fiabilidad, capacidad de respuesta, seguridad, empatía y elementos tangibles. E-S-QUAL: eficiencia, cumplimiento, disponibilidad del sistema y privacidad.
 
 **Notas del ponente:**
 
 > Propuesta de medición semanal del equipo. Comparar el mismo segmento y periodo y reportar el tamaño de muestra. El 97 % de la diapositiva 10 es un ejemplo hipotético.
+> Ejemplo hipotético del manual (p. 12), sólo para preguntas: 9 700 de 10 000 intentos = 97 %. Si la semana anterior fue 94 % para el mismo grupo, subió 3 puntos porcentuales, que equivalen a +3.19 % relativo (3 ÷ 94). No es un dato de Spotify. P95 = el tiempo que tarda en empezar la música para 95 de cada 100 inicios exitosos; se usa en lugar del promedio porque el promedio esconde a quienes esperaron mucho.
 
 ## 19 · Respaldo · Fuentes
 

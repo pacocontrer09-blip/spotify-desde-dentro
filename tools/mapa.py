@@ -37,7 +37,7 @@ COBERTURA = """| Tema obligatorio | Diapositiva |
 | Ecosistemas: framework visto en clase | 03 (marco de Lusch y Nambisan) · 05 (distancia cognitiva, visión compartida, flexibilidad, integridad, arquitectura de participación, protocolos) · 01 licuefacción · 07 densidad · 09 modularidad |
 | Co-creación | 06 (playlist y Jam) |
 | Procesos en los servicios | 09 (mapa de servicio) |
-| Modelos de calidad | 10 (SERVQUAL, E-S-QUAL) · r2 |
+| Modelos de calidad | 10 (SERVQUAL y E-S-QUAL con ejemplos de Spotify) · r2 indicadores para preguntas |
 | Sistemas de información | 11 (TPS, CRM, MIS, DSS, ERP) |
 | Inteligencia artificial | 07 (perfil de gustos, DJ) |
 | Ética en la tecnología | 12 (privacidad, exposición desigual, voces sintéticas) |
@@ -46,7 +46,7 @@ COBERTURA = """| Tema obligatorio | Diapositiva |
 | Conclusiones | 15 |"""
 
 REGLAS = """- El público no sabe nada de Ciencia de los Servicios: primero la idea con un ejemplo cotidiano, después el nombre del concepto.
-- Todo sale del manual entregado (20 páginas). El 97 % es un ejemplo hipotético. Las 55 542 t CO₂e son sólo servicios de nube, alcance 3, categoría 1, informe 2025.
+- Todo sale del manual entregado (20 páginas). El 97 % es un ejemplo hipotético y sólo va en el respaldo r2. Las 55 542 t CO₂e son sólo servicios de nube, alcance 3, categoría 1, informe 2025.
 - Se distingue lo que documenta Spotify, lo que interpreta el equipo y lo que propone el equipo.
 - Las fotos son ilustrativas generadas para el manual. No hay personas ni cifras inventadas fuera de lo marcado como ilustrativo.
 - Las notas son base: cada ponente las reescribe con sus palabras (la IA se permite como herramienta, no al 100 %)."""
