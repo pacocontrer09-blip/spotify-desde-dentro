@@ -73,10 +73,10 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateri
         float hz = uCenter.y;
         float dep = hz - vUv.y;
         if (dep > 0.0) {
-          vec2 q = vec2((vUv.x - uCenter.x) * uAspect * 0.55 / dep, 0.28 / dep + uTime * uSpeed);
+          vec2 q = vec2((vUv.x - uCenter.x) * uAspect * 0.95 / dep, 0.5 / dep + uTime * uSpeed);
           float sq4 = sin(q.x * 3.14159) * sin(q.y * 3.14159);
           float aw4 = fwidth(sq4) * 1.2;
-          ring = smoothstep(-aw4, aw4, sq4) * smoothstep(0.0, 0.16, dep);
+          ring = smoothstep(-aw4, aw4, sq4) * smoothstep(0.0, 0.16, dep) * smoothstep(0.02, 0.13, vUv.y);
         } else { ring = 0.0; }
       }
       // Modo 3: rayas tipo código de barras (Wrapped 2025). Anchos distintos por raya, avanzan lento.
