@@ -1,5 +1,5 @@
 // Motor de navegación, transiciones, índice, pantalla completa y vista del ponente.
-import { resize, setReduced, setWorld, stage, snapshot } from './stage.js';
+import { resize, setReduced, setWorld, stage, snapshot, mount } from './stage.js';
 import { slides } from './final-scenes.js';
 
 const deck = document.getElementById('deck');
@@ -80,6 +80,8 @@ function render(index, back = false) {
   }
 
   setWorld({ ink: theme, static: sl.static, ...(sl.world || {}) }, animate ? 0.84 : 0);
+  // Escena 3D propia de la diapositiva (p. ej. el catálogo que sale del vinil); las demás no traen
+  mount(typeof sl.scene === 'function' ? sl.scene : null);
   if (sl.enter) {
     const r = sl.enter(sec, { gsap, stage, reduced: reducedNow(), delay: animate ? 0.2 : 0 });
     if (typeof r === 'function') cleanup = r;

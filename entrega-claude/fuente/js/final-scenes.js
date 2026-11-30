@@ -1,5 +1,11 @@
 import { entries, references } from './final-content.js';
 import { BEAT, EASE, kick, splitChars } from './wr.js';
+// Diapositivas diseñadas (deck anterior de Francisco) que reemplazan a las equivalentes, con el texto exacto de Leo
+import dVinyl from './d-vinyl.js';
+import dChoice from './d-choice.js';
+import dEco from './d-eco.js';
+import dRelease from './d-release.js';
+import { history as dHistory, funding as dFunding } from './d-extra.js';
 
 const assets = /* EMBED_ASSETS */ {};
 const photo = name => assets[name] || 'assets/' + name;
@@ -145,6 +151,17 @@ export const slides = entries.map((entry, index) => {
     notes: [lead, ...points, entry.topic, entry.source].join('\n\n'),
   };
 });
+
+// Reemplazos por tema: misma entrada (título, textos, tiempos, ponente, fuente), diseño y animación propios
+const disenadas = {
+  history: e => dHistory(e, photo('portada_auriculares.jpg')),
+  vinyl: e => dVinyl(e),
+  funding: e => dFunding(e),
+  choice: e => dChoice(e),
+  ecosystem: e => dEco(e),
+  release: e => dRelease(e),
+};
+slides.forEach((sl, k) => { const d = disenadas[entries[k].scene]; if (d) slides[k] = d(entries[k]); });
 
 slides.push({
   title: 'Gracias', theme: 'ink', speaker: entries.at(-1).speaker, className: 'final-slide finale',

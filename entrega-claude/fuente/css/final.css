@@ -306,3 +306,21 @@
 @media (prefers-reduced-motion: reduce) {
   #stage-bg, #progress-bar { transition: none; }
 }
+
+
+/* ── Diapositivas diseñadas que reemplazan a las genéricas (deck anterior de Francisco) ── */
+.cat-k { position: absolute; display: flex; justify-content: space-between; font-family: 'Archivo', Arial, sans-serif; font-size: 26px; font-weight: 800; color: var(--paper); z-index: 3; }
+.timeline.tl2 { grid-template-columns: repeat(2, 1fr); max-width: 900px; }
+.timeline.tl2 .tl-how { max-width: 400px; font-size: 27px; }
+.timeline.tl2 .tl-what { font-size: 58px; }
+.eco2-ex { position: absolute; left: -120px; width: 240px; top: -100px; margin: 0; text-align: center; font-family: 'Archivo', Arial, sans-serif; font-size: 18px; font-weight: 800; color: var(--bg); }
+.side-t .eco2-ex { top: 66px; }
+.eco2-hub em { font-style: normal; font-size: 15px; font-weight: 700; text-align: center; max-width: 170px; line-height: 1.15; margin-top: 4px; }
+.eco2-hub span { font-size: 18px !important; }
+.h1-lead { font-family: 'Archivo', Arial, sans-serif; font-size: 34px; font-weight: 700; line-height: 1.2; margin: 34px 0 0; max-width: 860px; }
+.ytl.ytl-big { position: relative; right: auto; top: auto; margin-top: 44px; }
+.ytl-big .ytl-stop span:not(.play) { font-size: 26px; max-width: 260px; }
+.ytl-big .ytl-stop b { font-size: 96px; }
+.f-access { position: absolute; left: 1290px; top: 520px; width: 500px; height: 160px; border-radius: 28px; background: #1ED760; color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: 'Archivo', Arial, sans-serif; }
+.f-access b { font-size: 72px; font-weight: 900; font-variation-settings: 'wdth' 120; letter-spacing: -0.03em; }
+.f-access.hit { animation: cardhit 0.7s cubic-bezier(0.23,1,0.32,1); }

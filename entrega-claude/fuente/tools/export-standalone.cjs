@@ -6,7 +6,7 @@ const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const data = (type, content) => `data:${type};base64,${Buffer.from(content).toString('base64')}`;
 const fileData = (type, name) => data(type, fs.readFileSync(path.join(root, name)));
 const script = content => `<script>${content.replace(/<\/script/gi, '<\\/script')}</script>`;
-const modules = Object.fromEntries(['stage', 'deck', 'final-scenes', 'final-content', 'wr'].map(name => {
+const modules = Object.fromEntries(['stage', 'deck', 'final-scenes', 'final-content', 'wr', 'logos', 'd-vinyl', 'd-choice', 'd-eco', 'd-release', 'd-extra'].map(name => {
   let source = read(`js/${name}.js`).replace(/(from ['"])\.\/([\w-]+)\.js(['"])/g, '$1spotify/$2$3');
   if (name === 'final-scenes') {
     const images = [...source.matchAll(/picture\('([^']+)'/g)].map(([, filename]) => filename);
