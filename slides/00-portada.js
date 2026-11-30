@@ -1,16 +1,10 @@
 // Portada · Leonardo · DISEÑO WRAPPED (prototipo del sistema)
 // Fondo: anillos del mundo continuo (js/stage.js) con hueco donde va la foto: los anillos son su marco.
 // Bucles: anillos que laten (shader), letras que se estiran como onda de sonido, garabato que se dibuja y se borra.
+import { splitChars } from '../js/wr.js';
 const NOTES = "LO QUE SE DICE:\n«Buenas tardes. Somos Daniela, Jesús Nicolas, Francisco y Leonardo. Hoy vamos a responder una pregunta que cualquier inversionista se haría: ¿qué tiene que funcionar para que alguien quiera volver a Spotify mañana?»\n\nPARA LA RONDA DE PREGUNTAS:\nLa pregunta sale de la introducción del manual (p. 3) y se responde en la diapositiva 15.";
 
 // Parte una línea en letras para poder animar el ancho de cada una
-const split = el => {
-  const txt = el.textContent; el.textContent = '';
-  const inner = document.createElement('span');
-  [...txt].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c === ' ' ? ' ' : c; inner.appendChild(s); });
-  el.appendChild(inner);
-  return inner;
-};
 
 export default {
   title: 'Spotify por dentro',
@@ -44,7 +38,7 @@ export default {
   notes: NOTES,
 
   enter(el, { gsap, stage, reduced, delay }) {
-    const lines = [...el.querySelectorAll('[data-hero] .ln')].map(split);
+    const lines = [...el.querySelectorAll('[data-hero] .ln')].map(splitChars);
     const chars = el.querySelectorAll('[data-hero] .ch');
     const photo = el.querySelector('[data-photo]');
     const bubble = el.querySelector('[data-bubble]');

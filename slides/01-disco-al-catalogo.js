@@ -1,15 +1,10 @@
 // 01 · Leonardo · DISEÑO WRAPPED
 // Transición: los anillos de la portada se encogen y SE VUELVEN el vinil (mismo shader del fondo).
 // Bucle: el disco se derrite en un catálogo de portadas y se vuelve a armar (licuefacción de recursos).
+import { splitChars } from '../js/wr.js';
 const S = { p: 0 }; // 0 = disco, 1 = catálogo (lo comparten el bucle GSAP y la escena 3D)
 const CX = 1450, CY = 560, R = 300, LABEL = 92;
 
-const split = el => {
-  const txt = el.textContent; el.textContent = '';
-  const inner = document.createElement('span');
-  [...txt].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c === ' ' ? ' ' : c; inner.appendChild(s); });
-  el.appendChild(inner); return inner;
-};
 
 export default {
   title: 'Del disco al catálogo',
@@ -43,7 +38,7 @@ export default {
   notes: "Idea en una frase: Antes comprabas la música; ahora pagas por poder escucharla cuando quieras.\nExplicación sencilla: Es como la diferencia entre comprar películas en DVD y tener Netflix: ya no guardas el disco, entras a un catálogo.\nPalabras técnicas, en simple: Licuefacción de recursos = el audio se 'despega' del disco físico y puede viajar por internet, como el agua que toma la forma de cualquier vaso.\n\nLO QUE SE DICE:\n«Antes, para escuchar una canción cuando quisieras, comprabas un disco: vinilo, casete o CD. Luego llegaron las descargas, como iTunes, donde comprabas cada archivo. Con Spotify ya no compras una copia: entras a un catálogo con licencia y escuchas lo que quieras, cuando quieras. El audio se separó del disco y ahora viaja por internet. Eso es un servicio: actividades e interacciones que resuelven una necesidad. La necesidad de escuchar música no cambió; cambió la forma de cubrirla. Y como no te llevas nada físico, decimos que el servicio es intangible: pagas por el acceso, no por un objeto.»\n\nPARA LA RONDA DE PREGUNTAS:\nLa definición viene de Fitzsimmons, Fitzsimmons y Bordoloi y de Vargo y Lusch (manual p. 5). Que el audio se separe del disco y se combine con datos es la licuefacción de recursos del marco de Lusch y Nambisan (p. 9).",
 
   enter(el, { gsap, stage, reduced, delay }) {
-    const lines = [...el.querySelectorAll('[data-hero] .ln')].map(split);
+    const lines = [...el.querySelectorAll('[data-hero] .ln')].map(splitChars);
     const chars = el.querySelectorAll('[data-hero] .ch');
     const label = el.querySelector('[data-label]');
     const bar = el.querySelector('.tl-line b');

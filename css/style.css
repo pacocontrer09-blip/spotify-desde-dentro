@@ -193,4 +193,37 @@ body.reduced #grain { animation: none; }
 .terms p { font-family: 'Archivo', Arial, sans-serif; font-size: 26px; line-height: 1.3; margin: 0; }
 .terms b { display: block; font-weight: 800; color: var(--lime); font-size: 28px; margin-bottom: 4px; }
 
+/* Piezas reutilizables del sistema */
+.lead { font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 500; line-height: 1.25; margin: 0; max-width: 1000px; }
+.years { position: absolute; display: flex; gap: 44px; font-family: 'Archivo', Arial, sans-serif; text-align: left; }
+.yr { margin: 0; font-size: 128px; font-weight: 800; line-height: 0.85; font-variation-settings: 'wdth' 62; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.yr-k { margin: 10px 0 0; font-size: 24px; font-weight: 600; }
+
+/* 02 · dos lados unidos por Spotify */
+.half { position: absolute; top: 0; bottom: 0; width: 960px; }
+.half-l { left: 0; background: var(--lime); transform-origin: 100% 50%; }
+.half-r { left: 960px; background: var(--lilac); transform-origin: 0 50%; }
+.flow { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.flow path { stroke: var(--ink); stroke-width: 4; fill: none; stroke-dasharray: 2 12; stroke-linecap: round; }
+.flow .dot-song { fill: var(--ink); }
+.flow .dot-data { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.flow-k { position: absolute; margin: 0; font-family: 'Archivo', Arial, sans-serif; font-size: 22px; font-weight: 700; white-space: nowrap; }
+.hub { position: absolute; width: 180px; height: 180px; border-radius: 50%; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 26px; font-variation-settings: 'wdth' 110; box-shadow: 0 0 0 10px rgba(35,35,35,0.12); }
+.side { position: absolute; top: 384px; width: 480px; display: flex; flex-direction: column; align-items: center; text-align: center; font-family: 'Archivo', Arial, sans-serif; }
+.side-photo { position: relative; width: 240px; height: 240px; }
+.side-photo .wr-circle { inset: 0; border: 6px solid var(--ink); }
+.photo-rings { position: absolute; left: -80px; top: -80px; width: 400px; height: 400px; overflow: visible; }
+.photo-rings circle { fill: none; stroke: var(--ink); stroke-width: 4; opacity: 0.55; }
+.side-h { margin: 26px 0 6px; font-size: 46px; font-weight: 800; font-variation-settings: 'wdth' 115; letter-spacing: -0.02em; }
+.side-b { margin: 0; font-size: 27px; line-height: 1.28; max-width: 440px; font-weight: 500; }
+.versus { position: absolute; left: 0; right: 0; top: 842px; height: 140px; padding: 0 128px; background: var(--ink); color: var(--paper);
+  display: grid; grid-template-columns: 250px auto auto auto 1fr; gap: 40px; align-items: center; font-family: 'Archivo', Arial, sans-serif; }
+.versus p { margin: 0; }
+.vs-q { font-weight: 800; font-size: 27px; line-height: 1.05; font-variation-settings: 'wdth' 110; }
+.vs { display: flex; align-items: center; gap: 16px; font-size: 22px; line-height: 1.25; }
+.vs .logo { flex: none; }
+.vs b { display: block; font-weight: 800; font-size: 25px; }
+.vs-us { background: rgba(30,215,96,0.14); border: 2px solid #1ED760; border-radius: 18px; padding: 14px 20px; }
+.vs-us b { color: #1ED760; }
+
 [hidden] { display: none !important; }
