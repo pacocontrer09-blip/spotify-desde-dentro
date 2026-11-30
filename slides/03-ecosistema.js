@@ -135,7 +135,7 @@ export default {
         .to(w.uAmount, { value: 0.12, duration: 0.4, ease: 'power2.out' }, 0.35)
         .add(() => flows.forEach((f, k) => k !== who && gsap.to(f, { sp: 0, duration: 0.25, delay: ((k - who + 6) % 6) * 0.12 })), 0.4)
         .add(() => actors.forEach((a, k) => k !== who && gsap.delayedCall(((k - who + 6) % 6) * 0.12 + 0.1, () => a.classList.add('stall'))), 0.4)
-        .fromTo(alert, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: EASE.hero }, 0.7)
+        .fromTo(alert, { opacity: 0, scale: 0.9, xPercent: -50 }, { opacity: 1, scale: 1, xPercent: -50, duration: 0.35, ease: EASE.hero }, 0.7)
         .to(alert, { opacity: 0, duration: 0.25, ease: 'power2.in' }, BEAT * 5)
         .add(() => { el.classList.remove('eco-fail'); actors.forEach(a => a.classList.remove('down', 'stall')); flows.forEach((f, k) => gsap.to(f, { sp: 1, duration: 0.5, delay: k * 0.08 })); }, BEAT * 5 + 0.1)
         .to(w.uAmount, { value: 0.55, duration: 0.8, ease: EASE.in }, BEAT * 5 + 0.1)
