@@ -14,6 +14,21 @@ Todo lo que necesitas para montar una diapositiva nueva con el mismo estilo. Si 
 8. **Cuando se muestre algo de Spotify, que se vea como la app:** interfaz ilustrativa (fondo #121212, cabecera con degradado del color de la portada, play verde #1ED760, filas de lista con texto gris #B3B3B3), con profundidad (inclinación 3D, sombra, se mece lento) y la nota «Interfaz ilustrativa». Ejemplo: la ficha de la 06 (`slides/05-publicar.js`, clases `.sp-ui`).
 9. **Nada de relleno de IA:** sin etiquetas encima de los títulos, sin cadenas con « · », sin flechas pegadas al texto, sin títulos con una sola palabra de otro color.
 
+
+## Cómo se ve Wrapped (y qué es «slop» aquí) · 30-nov, revisado contra las capturas de Wrapped 2025
+
+| Sí (Wrapped) | No (se ve hecho por IA o plantilla) |
+|---|---|
+| Una idea dominante por pantalla, tipografía o número **gigante** que puede salirse del borde | Cuadrícula de tarjetas del mismo tamaño compitiendo |
+| Op-art **blanco y negro a todo contraste** + **un** color saturado | Motivos tenues entintados de varios colores a la vez |
+| Círculos de línea fina, fotos recortadas en círculo, garabatos a mano | Tarjetas con esquina redonda y **sombra**, insignias con sombra, píldoras con borde, líneas punteadas, brillos |
+| Íconos de **línea** fina | Íconos rellenos dentro de bolitas de color |
+| Texto suelto sobre el fondo, sin cajas; énfasis con peso o color del acento | Recuadros con borde para cada concepto |
+| Movimiento con convicción: todo el bloque sube junto, columnas que crecen («sprint»), compuertas, un elemento que se transforma en otro | Cada pieza aparece con su retraso, rebotes (`back.out`), pulsos en todo, varios bucles a la vez |
+| Un solo bucle que explica algo, con pausas | Todo moviéndose todo el tiempo |
+
+Ejemplo de referencia ya hecho así: la diapositiva del ecosistema (`slides/03-ecosistema.js`, clases `.sp3-*`).
+
 ## Cómo está armado
 
 | Pieza | Archivo | Qué hace |

@@ -464,6 +464,28 @@ body.reduced .alt-wave i { animation: none; transform: scaleY(0.6); }
 .sp-ui .pub-ready.on { background: #1ED760; color: #000; }
 .sp-note { position: absolute; left: 0; right: 0; bottom: -30px; margin: 0; text-align: center; font-family: 'Archivo', Arial, sans-serif; font-size: 17px; opacity: 0.55; }
 
+/* 04 · ecosistema «sprint»: columnas de círculos de línea fina, sin cajas */
+.sp3-strings { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.sp3-strings line { stroke: rgba(239,240,235,0.55); stroke-width: 1.5; }
+.sp3-top { position: absolute; width: 140px; height: 140px; z-index: 3; }
+.sp3-top-k { position: absolute; margin: 0; font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 800; line-height: 1; font-variation-settings: 'wdth' 112; }
+.sp3-col { position: absolute; top: 0; width: 0; height: 1080px; color: var(--c); }
+.sp3-dot { position: absolute; left: -32px; width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid var(--c); background: var(--ink); }
+.sp3-head { position: absolute; left: -52px; width: 104px; height: 104px; border-radius: 50%; border: 3px solid var(--c); background: var(--ink); display: flex; align-items: center; justify-content: center; }
+.sp3-head svg { width: 54px; height: 54px; }
+.sp3-lbl { position: absolute; top: 838px; left: -82px; width: 164px; font-family: 'Archivo', Arial, sans-serif; color: var(--paper); }
+.sp3-lbl b { display: block; font-size: 22px; font-weight: 800; line-height: 1.05; }
+.sp3-lbl span { display: block; margin-top: 4px; font-size: 18px; line-height: 1.15; opacity: 0.7; }
+.sp3-col.down { --c: #FF4834; }
+.sp3-col.down .sp3-lbl b { color: #FF4834; }
+.sp3-col.stall .sp3-lbl { opacity: 0.3; }
+.sp3-shout { position: absolute; left: 860px; top: 330px; margin: 0; z-index: 20; opacity: 0; pointer-events: none; font-family: 'Archivo', Arial, sans-serif;
+  font-size: 150px; font-weight: 900; line-height: 0.86; letter-spacing: -0.04em; font-variation-settings: 'wdth' 125; color: #FF6FB5; }
+.sp3-p { font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.22; margin: 34px 0 0; max-width: 640px; }
+.sp3-def b { color: #FF6FB5; font-weight: 900; }
+.sp3-small { font-size: 25px; opacity: 0.8; margin-top: 24px; }
+.sp3-small b { color: #FF6FB5; }
+
 /* Pie: tema de clase (lo que el profe busca) + ponente */
 .foot b.topic { font-weight: 800; font-variation-settings: 'wdth' 110; margin-right: 18px; padding: 4px 12px; border-radius: 8px; background: rgba(239,240,235,0.12); }
 .t-paper .foot b.topic { background: rgba(35,35,35,0.08); }
