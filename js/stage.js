@@ -26,14 +26,14 @@ const world = {
   uHole: { value: 0 },     // hueco central (donde va una foto)
   uSpeed: { value: 0.32 },
   uAspect: { value: 16 / 9 },
-  uFadeIn: { value: 0.45 }, uFadeOut: { value: 0.9 }, uFloor: { value: 0.07 },
+  uFadeIn: { value: 0.45 }, uFadeOut: { value: 0.9 }, uFloor: { value: 0.07 }, uSheen: { value: 0 }, uWarp: { value: 1 },
 };
 bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
   uniforms: world, depthTest: false, depthWrite: false,
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
   fragmentShader: `
     varying vec2 vUv;
-    uniform float uTime, uDensity, uAmount, uRadius, uHole, uSpeed, uAspect, uFadeIn, uFadeOut, uFloor;
+    uniform float uTime, uDensity, uAmount, uRadius, uHole, uSpeed, uAspect, uFadeIn, uFadeOut, uFloor, uSheen, uWarp;
     uniform vec3 uInk, uAccent; uniform vec2 uCenter;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
@@ -44,7 +44,7 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateri
       // Distorsión lenta: los anillos respiran como onda de sonido
       float w = (noise(vec2(cos(a) * 1.6 + uTime * 0.12, sin(a) * 1.6 + d * 2.2 - uTime * 0.18)) - 0.5) * 0.07;
       w += sin(a * 3.0 + uTime * 0.55) * 0.010 * smoothstep(0.0, 0.6, d);
-      float x = (d + w) * uDensity - uTime * uSpeed;
+      float x = (d + w * uWarp) * uDensity - uTime * uSpeed;
       float s = abs(fract(x) - 0.5) * 2.0;
       float aa = fwidth(x) * 1.5;
       float ring = 1.0 - smoothstep(0.5 - aa, 0.5 + aa, s);
@@ -52,6 +52,8 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateri
       float mask = 1.0 - smoothstep(uRadius - 0.004, uRadius, d); // máscara de entrada
       float hole = smoothstep(uHole, uHole + 0.003, d);
       float k = ring * uAmount * mix(uFloor, 1.0, far) * mask * hole;
+      // Brillo que gira (vinil): dos lóbulos de luz que dan la vuelta
+      k *= mix(1.0, 0.55 + 0.45 * pow(abs(cos(a - uTime * 1.6)), 6.0), uSheen);
       gl_FragColor = vec4(mix(uInk, uAccent, k), 1.0);
       #include <colorspace_fragment>
     }`,
@@ -91,7 +93,7 @@ export function setWorld(spec = {}, dur = 1.1) {
   const to = {
     uAmount: spec.rings ?? 0, uDensity: spec.density ?? 13, uHole: spec.hole ?? 0,
     uSpeed: spec.speed ?? 0.32, uRadius: spec.radius ?? 2.5,
-    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07,
+    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1,
   };
   const g = window.gsap;
   if (!g || reduced || dur === 0) {
