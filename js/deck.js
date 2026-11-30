@@ -1,9 +1,11 @@
 // Motor de la presentación: navegación, pasos, índice, pantalla completa y vista del ponente.
-import { order } from './order.js';
 import { mount, step as stepScene, resize, setReduced, setWorld, stage } from './stage.js';
 
+// Versión (la pone index.html) para que el navegador no muestre diapositivas viejas guardadas en caché
+const V = new URL(import.meta.url).searchParams.get('v') || '';
+const { order } = await import(`./order.js?v=${V}`);
 const slides = await Promise.all(order.map(name =>
-  import(`../slides/${name}.js`).then(m => ({ name, ...m.default })).catch(err => {
+  import(`../slides/${name}.js?v=${V}`).then(m => ({ name, ...m.default })).catch(err => {
     console.error('No se pudo cargar', name, err);
     return { name, title: `Error en ${name}.js`, theme: 'red', html: `<p class="say">No se pudo cargar slides/${name}.js. Revisa la consola.</p>`, notes: String(err) };
   })
