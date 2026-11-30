@@ -75,7 +75,7 @@ function setStep(n) {
   steps.forEach(el => el.classList.toggle('on', (+el.dataset.step || 0) <= s));
   stepScene(s);
   counter.textContent = `${i + 1} / ${slides.length}`;
-  bar.style.width = ((i + (maxStep ? s / maxStep : 1)) / slides.length * 100) + '%';
+  bar.style.transform = `scaleX(${(i + (maxStep ? s / maxStep : 1)) / slides.length})`;
   broadcast();
 }
 

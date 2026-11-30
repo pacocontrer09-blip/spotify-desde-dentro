@@ -14,7 +14,7 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
-body { font-family: 'Inter', Arial, sans-serif; color: var(--paper); }
+body { font-family: 'Archivo', Arial, sans-serif; color: var(--paper); }
 button { font: inherit; }
 
 #viewport { position: fixed; inset: 0; }
@@ -106,7 +106,7 @@ h2.title { font-family: 'Anton', 'Arial Narrow', sans-serif; font-weight: 400; f
 
 /* Controles */
 #progress { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255,255,255,0.1); }
-#progress-bar { height: 100%; width: 0; background: var(--lime); transition: width 400ms ease; }
+#progress-bar { height: 100%; width: 100%; background: var(--lime); transform: scaleX(0); transform-origin: 0 50%; transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1); }
 #controls {
   position: absolute; z-index: 6; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   display: flex; gap: 6px; align-items: center; opacity: 0.25; transition: opacity 200ms;
