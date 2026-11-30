@@ -68,8 +68,17 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateri
         float aw = fwidth(sq) * 1.2;
         ring = smoothstep(-aw, aw, sq);
       }
+      // Modo 3: rayas tipo código de barras (Wrapped 2025). Anchos distintos por raya, avanzan lento.
+      if (uMode > 2.5) {
+        float gx = vUv.x * uAspect * uDensity + uTime * uSpeed;
+        float idx = floor(gx);
+        float wdt = 0.18 + 0.6 * hash(vec2(idx, 3.7));
+        float fx = fract(gx);
+        float aw3 = fwidth(gx) * 1.2;
+        ring = (1.0 - smoothstep(wdt - aw3, wdt + aw3, fx)) * step(0.35, hash(vec2(idx, 9.1)));
+      }
       // Modo 2: semitono (Wrapped 2025). Puntos en rejilla cuyo tamaño respira como una onda que sale del centro.
-      if (uMode > 1.5) {
+      if (uMode > 1.5 && uMode < 2.5) {
         vec2 g = vec2(vUv.x * uAspect, vUv.y) * uDensity;
         vec2 cell = fract(g) - 0.5;
         float wv = 0.5 + 0.5 * sin(d * 14.0 - uTime * 2.2);
@@ -129,7 +138,7 @@ export function setWorld(spec = {}, dur = 1.1) {
   const to = {
     uAmount: spec.rings ?? 0, uDensity: spec.density ?? 13, uHole: spec.hole ?? 0,
     uSpeed: spec.speed ?? 0.32, uRadius: spec.radius ?? 2.5,
-    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1, uDual: spec.center2 ? 1 : 0, uBandOn: spec.band ? 1 : 0, uSpeed2: spec.speed2 ?? spec.speed ?? 0.32, uPulse: spec.pulse ?? 0, uBase: spec.base ?? 1, uMode: spec.mode === 'checker' ? 1 : spec.mode === 'dots' ? 2 : 0,
+    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1, uDual: spec.center2 ? 1 : 0, uBandOn: spec.band ? 1 : 0, uSpeed2: spec.speed2 ?? spec.speed ?? 0.32, uPulse: spec.pulse ?? 0, uBase: spec.base ?? 1, uMode: ({ checker: 1, dots: 2, bars: 3 })[spec.mode] ?? 0,
   };
   const g = window.gsap;
   if (!g || reduced || dur === 0) {
