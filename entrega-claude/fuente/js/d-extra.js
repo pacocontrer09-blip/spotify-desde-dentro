@@ -59,7 +59,7 @@ export const funding = (E) => ({
   ...base(E), theme: 'paper', focus: [990, 600],
   world: { mode: 'checker', accent: 'bone2', rings: 1, density: 6, speed: -0.1, warp: 0.8, center: [0.5, 0.0], fade: [0.35, 1.0], floor: 0 },
   html: `
-    <svg class="money-paths" viewBox="0 0 1920 1080">${Object.entries(P).map(([k, d]) => `<path class="mp" data-p="${k}" d="${d}"/>`).join('')}</svg>
+    <svg class="money-paths" viewBox="0 0 1920 1080"><defs><marker id="mp-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${Object.entries(P).map(([k, d]) => `<path class="mp" data-p="${k}" d="${d}" marker-end="url(#mp-tip)"/>`).join('')}</svg>
     <div class="m-coins" data-coins></div>
     <div class="abs wr" style="left:128px;top:96px;width:1660px">
       <h2 class="wr-hero" data-hero style="font-size:84px;--w:100;letter-spacing:-0.03em">

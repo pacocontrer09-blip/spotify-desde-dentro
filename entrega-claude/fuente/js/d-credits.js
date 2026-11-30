@@ -3,7 +3,7 @@
 // Un garabato une la palabra con la ficha. Dentro de la tarjeta, cada rol se enciende junto con SU círculo;
 // luego una moneda va de Spotify a titulares y se reparte en tres círculos que cambian de tamaño en cada
 // vuelta: lo que recibe cada artista depende de su acuerdo. Texto de Leo palabra por palabra.
-import { splitChars, BEAT, EASE } from './wr.js';
+import { splitChars, BEAT, EASE, READ } from './wr.js';
 import { logo } from './logos.js';
 import { slab, band, grain, scribble, slabIn, slabBreathe, drawIn, bandIn } from './kit.js';
 
@@ -90,7 +90,7 @@ export default (E) => {
       const along = (node, path, t) => { const p = path.getPointAtLength(t * path.getTotalLength()); node.style.left = p.x + 'px'; node.style.top = p.y + 'px'; };
       const light = k => { roles.forEach((r, j) => r.classList.toggle('on', j === k)); cirs.forEach((c, j) => c.classList.toggle('on', j === k)); cls.forEach((c, j) => c.classList.toggle('on', j === k)); };
       let round = 0;
-      const loop = gsap.timeline({ repeat: -1, delay: delay + 1.8 });
+      const loop = gsap.timeline({ repeat: -1, delay: delay + 1.8 + READ });
       roles.forEach((_, k) => loop.add(() => light(k), k * BEAT * 2));
       const t2 = BEAT * 6, g = { t: 0 };
       loop.add(() => { light(-1); g.t = 0; gsap.set(coin, { opacity: 1, scale: 1 }); }, t2)

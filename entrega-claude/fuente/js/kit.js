@@ -29,15 +29,15 @@ export function slabIn(tl, el, at = 0) {
 // La palabra respira al pulso: el ancho late en ola y las rayas se deslizan despacio
 export function slabBreathe(gsap, chars) {
   return [
-    gsap.to(chars, { '--w': 108, duration: BEAT * 2, ease: 'sine.inOut', stagger: { each: 0.09, repeat: -1, yoyo: true } }),
-    gsap.to(chars, { backgroundPositionX: '+=68px', duration: BEAT * 8, ease: 'none', repeat: -1 }),
+    gsap.to(chars, { '--w': 116, duration: BEAT * 2, ease: 'sine.inOut', delay: 1.2, stagger: { each: 0.09, repeat: -1, yoyo: true } }),
+    gsap.to(chars, { backgroundPositionX: '+=68px', duration: BEAT * 8, ease: 'none', repeat: -1, delay: 1.2 }),
   ];
 }
 // Dibuja un trazo como hecho a mano: arranca lento y acelera
 export function drawIn(gsap, tl, path, at = 0, dur = 0.9) {
   const len = path.getTotalLength();
   gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-  tl.to(path, { strokeDashoffset: 0, duration: dur, ease: 'power2.in' }, at);
+  tl.to(path, { strokeDashoffset: 0, duration: dur, ease: 'power2.inOut' }, at);
   return len;
 }
 // Banda que entra barriendo desde su orilla

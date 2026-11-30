@@ -3,7 +3,7 @@
 // paradas → tres medallones de anillos (como los de los artistas en Wrapped) con un dibujo de línea que se
 // mueve: tu lista recibe la canción guardada, en Jam varias personas agregan a la misma cola, en Blend dos
 // gustos se cruzan. Un solo bucle recorre todo en el orden en que habla la ponente. Texto de Leo exacto.
-import { splitChars, BEAT, EASE } from './wr.js';
+import { splitChars, BEAT, EASE, READ } from './wr.js';
 import { slab, grain, scribble, slabIn, slabBreathe, drawIn } from './kit.js';
 
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -40,7 +40,7 @@ export default (E) => ({
   focus: [MX[1], MY],
   world: { mode: 'rings', accent: 'ink2', rings: 0.45, center: [0.5, 0.2], density: 7, speed: 0.06, warp: 0.3, fade: [0.6, 1.3], floor: 0, base: 0.4 },
   html: `
-    ${slab('Tu playlist', { color: G, size: 184, style: 'left:96px;top:-34px;rotate:-2deg', cls: 'w8-slab on-ink' })}
+    ${slab('Tu playlist', { color: G, size: 138, style: 'left:120px;top:56px', cls: 'w8-slab on-ink' })}
     <p class="w8-lead" data-mask>${esc(E.lead)}</p>
     ${scribble([CYCLE, 'M262 362 L238 376 L262 390'], { color: P, width: 3.5, cls: 'w8-cycle' })}
     ${STOPS.map(([n, x], k) => `<div class="w8-stop${k === 3 ? ' back' : ''}" data-stop style="left:${x}px"><i></i><b>${n}</b></div>`).join('')}
@@ -78,7 +78,7 @@ export default (E) => ({
     const tl = gsap.timeline({ delay });
     const chars = slabIn(tl, word, 0);
     tl.fromTo(masks, { clipPath: 'inset(0 0 100% 0)', y: 26 }, { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 0.8, ease: EASE.in, stagger: 0.06, clearProps: 'clipPath' }, 0.2)
-      .fromTo(meds, { scale: 0.7, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.0, ease: EASE.in, stagger: 0.09, clearProps: 'transform,opacity' }, 0.35)
+      .fromTo(meds, { scale: 0.85, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.0, ease: EASE.in, stagger: 0.09, clearProps: 'transform,opacity' }, 0.35)
       .fromTo(stops, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE.in, stagger: 0.12 }, 0.9);
     drawIn(gsap, tl, cyc[0], 0.5, 1.1); drawIn(gsap, tl, cyc[1], 1.6, 0.15);
 
@@ -102,7 +102,7 @@ export default (E) => ({
     const pos = { t: F[0] };
     const lenT = throwP.getTotalLength();
     gsap.set(throwP, { strokeDasharray: lenT, strokeDashoffset: lenT });
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.8 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.8 + READ });
     loop.add(() => {
       setActive(-1); lit(0); pos.t = F[0]; place(pos.t); gsap.set(dot, { opacity: 1 });
       gsap.set(newline, { strokeDasharray: 40, strokeDashoffset: 40 }); gsap.set(check, { scale: 0, transformOrigin: '50% 50%' });

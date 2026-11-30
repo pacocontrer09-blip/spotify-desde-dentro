@@ -5,7 +5,7 @@
 //  12 quality  · hueso + rojo   · dos líneas de tiempo: lo esperado y lo que pasó; el hueco es la espera
 //  13 metrics  · lima pleno     · una sesión como pista con marcas; «¿Te sirvió?» gigante al final
 // Texto de Leo palabra por palabra (lead, puntos y textos del visual original).
-import { BEAT, EASE, splitChars } from './wr.js';
+import { BEAT, EASE, READ, splitChars } from './wr.js';
 import { logo } from './logos.js';
 import { slab, band, grain, scribble, slabIn, slabBreathe, drawIn, bandIn, esc, before, after, head, maskUp, cover } from './kit.js';
 
@@ -58,7 +58,7 @@ export const dj = (E) => ({
     // La voz del DJ: barras que hablan al pulso
     const loops = [gsap.to(djBars, { scaleY: () => 0.25 + Math.random() * 0.75, duration: BEAT / 2, ease: 'sine.inOut', repeat: -1, yoyo: true, repeatRefresh: true, stagger: { each: 0.03, from: 'center' } })];
     // Bucle: tu petición llega al DJ → cambia la onda · luego la pista repetida pierde influencia
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.8 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.8 + READ });
     loop.add(() => { bubble.classList.remove('on'); dj.classList.remove('on'); rows[1].classList.remove('cut'); qs.forEach(q => q.classList.remove('flip')); }, 0)
       .set(meters[1], { width: '96%' }, 0)
       .add(() => bubble.classList.add('on'), BEAT)
@@ -124,19 +124,19 @@ export const wrapped = (E) => ({
     tl.fromTo(cov, { scale: 0.6, opacity: 0, rotation: -14 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.9, ease: EASE.hero }, 0.2)
       .fromTo(ctx, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: EASE.in, stagger: 0.1 }, 0.4)
       .fromTo(labels, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: EASE.in, stagger: 0.1 }, 0.55)
-      .fromTo(card, { y: 200, rotation: 10, opacity: 0 }, { y: 0, rotation: 3, opacity: 1, duration: 1.0, ease: EASE.in }, 0.35)
+      .fromTo(card, { y: 160, rotation: 6, opacity: 0 }, { y: 0, rotation: 3, opacity: 1, duration: 1.0, ease: EASE.in }, 0.35)
       .fromTo(tiles, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: EASE.hero, stagger: 0.06 }, 0.9);
     ar.forEach((p, k) => drawIn(gsap, tl, p, 0.8 + (k % 2) * 0.35 + (k > 1 ? 0.1 : 0), k % 2 ? 0.12 : 0.35));
     const lo = drawIn(gsap, tl, ok, 1.0, 0.7), lc = drawIn(gsap, tl, cut, 1.6, 0.4);
     // Bucle: la canción va a cada contexto · la onda corre y se corta · la tarjeta se comparte
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 2.2 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 2.2 + READ });
     const lit = (k) => { ctx.forEach((c, j) => c.classList.toggle('on', j === k)); labels.forEach((c, j) => c.classList.toggle('on', j === k)); };
     loop.add(() => lit(0), 0).to(cov, { x: -40, rotation: -10, duration: 0.5, ease: EASE.move }, 0)
       .add(() => lit(1), BEAT * 2).to(cov, { x: 40, rotation: 4, duration: 0.6, ease: EASE.move }, BEAT * 2)
       .add(() => lit(-1), BEAT * 4).to(cov, { x: 0, rotation: -4, duration: 0.5, ease: EASE.move }, BEAT * 4)
       .set([ok, cut], { strokeDashoffset: (i) => i ? lc : lo }, BEAT * 4.2)
       .to(ok, { strokeDashoffset: 0, duration: BEAT * 1.6, ease: 'none' }, BEAT * 4.3)
-      .to(el.querySelector('.d10-line'), { x: 6, duration: 0.05, repeat: 5, yoyo: true }, BEAT * 6)
+      
       .to(cut, { strokeDashoffset: 0, duration: BEAT * 1.2, ease: 'none' }, BEAT * 6.4)
       .to(card, { y: -18, rotation: 1, duration: 0.5, ease: EASE.move }, BEAT * 8.5)
       .to(card, { y: 0, rotation: 3, duration: 0.6, ease: EASE.move }, BEAT * 10)
@@ -177,12 +177,12 @@ export const play = (E) => ({
     if (!gsap || reduced) return;
     const tl = gsap.timeline({ delay });
     maskUp(tl, masks, 0.1);
-    tl.fromTo(tri, { scale: 0.5, opacity: 0, rotation: -30 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.0, ease: EASE.hero, transformOrigin: '40% 50%' }, 0)
+    tl.fromTo(tri, { scale: 0.8, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.0, ease: EASE.hero, transformOrigin: '40% 50%' }, 0)
       .fromTo(bands, { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.9, ease: EASE.move, stagger: 0.1 }, 0.3)
       .fromTo(cols, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EASE.in, stagger: 0.12, clearProps: 'transform,opacity' }, 0.5);
     // Bucle: la barra avanza (lo que ves) y, al mismo tiempo, el audio sube por cada tubo (lo que lo permite)
     const loops = [gsap.to(tri, { scale: 1.04, duration: 0.09, repeat: -1, repeatDelay: BEAT - 0.18, yoyo: true, ease: 'power2.out' })];
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 + READ });
     const total = BEAT * 12, span = COLX[2] + COLW - COLX[0];
     loop.set(ph, { width: 0 }, 0).set(prog, { width: '0%' }, 0)
       .to(ph, { width: span, duration: total, ease: 'none' }, 0)
@@ -228,7 +228,7 @@ export const quality = (E) => ({
       .fromTo(qs, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: EASE.in, stagger: 0.1, clearProps: 'transform,opacity' }, 0.6);
     const loops = [gsap.to(spin, { rotation: 360, duration: 0.9, ease: 'none', repeat: -1, transformOrigin: '50% 50%' })];
     // Bucle: los dos tocan Play al mismo tiempo. Arriba suena de inmediato; abajo carga y suena tarde. El hueco = la espera.
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 + READ });
     loop.add(() => { qs.forEach(q => q.classList.remove('on')); gl.classList.remove('on'); }, 0)
       .set(w0, { strokeDasharray: L0, strokeDashoffset: L0 }, 0).set(w1, { strokeDasharray: L1, strokeDashoffset: L1 }, 0).set(gap, { scaleX: 0 }, 0).set(spin, { opacity: 1 }, 0)
       .to(w0, { strokeDashoffset: 0, duration: BEAT * 4, ease: 'none' }, BEAT * 0.5)
@@ -280,7 +280,7 @@ export const metrics = (E) => ({
     tl.add(() => loops.push(...slabBreathe(gsap, chars)), 2);
     // Bucle: el cabezal recorre la sesión; cada zona enciende su pregunta y su indicador
     const lit = (k) => { zq.forEach((z, j) => z.classList.toggle('on', j === k)); inds.forEach((z, j) => z.classList.toggle('on', j === k)); cons.forEach((z, j) => z.classList.toggle('on', j === k)); word.classList.toggle('on', k === 2); };
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 2 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 2 + READ });
     loop.add(() => lit(0), 0).set(ph, { left: 128 }, 0)
       .to(ph, { left: 300, duration: BEAT * 2, ease: 'none' }, 0)
       .to(ph, { left: 960, duration: BEAT * 2.4, ease: 'none' }, BEAT * 2.2)
@@ -288,7 +288,7 @@ export const metrics = (E) => ({
       .to(ph, { left: 1080, duration: BEAT * 1.4, ease: 'none' }, BEAT * 4.6)
       .to(ph, { left: 1788, duration: BEAT * 2.6, ease: 'none' }, BEAT * 6.4)
       .add(() => lit(2), BEAT * 9)
-      .fromTo(word, { rotation: 0 }, { rotation: -3, duration: 0.15, yoyo: true, repeat: 3, transformOrigin: '50% 50%' }, BEAT * 9)
+      
       .to({}, { duration: 0.01 }, BEAT * 13);
     return () => { tl.kill(); loop.kill(); loops.forEach(l => l.kill()); };
   },

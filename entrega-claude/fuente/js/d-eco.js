@@ -45,7 +45,7 @@ export default (E) => ({
   time: E.time,
   theme: 'ink',
   source: E.source,
-  world: { mode: 'dots', accent: 'pink', rings: 0.55, center: [HUB[0] / 1920, 1 - HUB[1] / 1080], density: 30, fade: [0.25, 0.75], floor: 0 },
+  world: { mode: 'dots', accent: 'pink', rings: 0.3, center: [HUB[0] / 1920, 1 - HUB[1] / 1080], density: 30, fade: [0.25, 0.75], floor: 0 },
   html: `
     <svg class="eco2-paths" data-paths viewBox="0 0 1920 1080">
       ${pos.map(([x, y]) => `<path d="M ${x.toFixed(0)} ${y.toFixed(0)} Q ${((x + HUB[0]) / 2 + (y - HUB[1]) * 0.12).toFixed(0)} ${((y + HUB[1]) / 2 - (x - HUB[0]) * 0.12).toFixed(0)} ${HUB[0]} ${HUB[1]}"/>`).join('')}

@@ -4,7 +4,7 @@
 //  21 outside · lila pleno     · dos mitades: entrar a un mundo / agregar una capa + piloto de portada impresa
 //  22 access  · hueso + verde  · audio y transcripción sincronizados + lector de pantalla que salta de buscar a reproducir
 //  23 impact  · carbón + rojo  · «55 542» gigante + prueba: baja el impacto por hora, la reproducción sigue igual
-import { BEAT, EASE, splitChars } from './wr.js';
+import { BEAT, EASE, READ, splitChars } from './wr.js';
 import { logo as logoR } from './logos.js';
 import { slab, band, grain, scribble, slabIn, slabBreathe, drawIn, bandIn, esc, before, after, head, maskUp, cover } from './kit.js';
 
@@ -23,6 +23,7 @@ export const privacy = (E) => ({
   html: `
     ${head(E, { width: 760, size: 52 })}
     <div class="c19-tog" data-tog><i></i></div>
+    ${scribble(['M540 600 C 700 660, 840 640, 948 584', 'M926 576 L950 583 L934 602'], { color: P, width: 4, cls: 'c19-ar' })}
     <div class="c19-panel" data-panel>
       <b class="c19-ph">¿Qué orienta tus sugerencias?</b>
       <div class="c19-row" data-row>${num(1)}<i class="c19-ic">${I(EYE, P)}</i><b>Entender qué actividad se usa</b>
@@ -46,7 +47,7 @@ export const privacy = (E) => ({
       .fromTo(panel, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: EASE.in }, 0.3)
       .fromTo(steps, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: EASE.in, stagger: 0.1, clearProps: 'transform,opacity' }, 0.7);
     const lit = (k) => { rows.forEach((r, j) => r.classList.toggle('on', j === k)); steps.forEach((r, j) => r.classList.toggle('on', j === k)); };
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 + READ });
     loop.add(() => { lit(0); acts.forEach(a => a.classList.remove('on')); sw.classList.remove('on'); tog.classList.remove('on'); }, 0)
       .set(cur, { x: 640, y: 40, opacity: 0 }, 0);
     acts.forEach((a, k) => loop.add(() => a.classList.add('on'), BEAT * (0.6 + k * 0.4)));
@@ -80,7 +81,7 @@ export const voice = (E) => ({
     <p class="k-p c20-p1" data-mask>${esc(E.points[0])}</p>
     <div class="c20-flow">
       ${[['Reportar', FLAG], ['Revisar', MAG], ['Informar', MAIL]].map(([n, ic], k) => `<div class="c20-stop" data-stop style="left:${k * 300}px"><i>${I(ic, K, 3.6)}</i><b>${n}</b></div>`).join('')}
-      ${scribble(['M86 70 H 214', 'M200 58 L216 70 L200 82', 'M386 70 H 514', 'M500 58 L516 70 L500 82'], { color: K, width: 4, cls: 'c20-ar' })}
+      ${scribble(['M134 70 H 302', 'M288 58 L304 70 L288 82', 'M434 70 H 602', 'M588 58 L604 70 L588 82'], { color: K, width: 4, cls: 'c20-ar' })}
       <div class="c20-timer"><svg viewBox="0 0 48 48">${'<circle cx="24" cy="26" r="16" $S/><path d="M24 26V16M19 4h10" $S/>'.replace(/\$S/g, ST(K, 4))}</svg><i><b data-time></b></i></div>
     </div>
     <div class="c20-prop" data-mask><span>${esc(before(E.points[1]))}</span><p>${esc(after(E.points[1]))}</p></div>
@@ -95,7 +96,7 @@ export const voice = (E) => ({
     const L = wv.map(p => drawIn(gsap, tl, p, 0.3, 1.0));
     tl.fromTo(stops, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: EASE.in, stagger: 0.12 }, 0.6);
     el.querySelectorAll('.c20-ar path').forEach((p, k) => drawIn(gsap, tl, p, 0.9 + k * 0.1, 0.25));
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 + READ });
     loop.add(() => stops.forEach(s => s.classList.remove('on')), 0)
       .set(stamp, { opacity: 0, scale: 1.6, rotation: -20 }, 0).set(time, { width: '0%' }, 0)
       .to(stamp, { opacity: 1, scale: 1, rotation: -8, duration: 0.35, ease: 'power3.out' }, BEAT * 0.5)
@@ -107,8 +108,8 @@ export const voice = (E) => ({
 });
 
 // ───────────────────────── 21 · Fuera de la app ─────────────────────────
-const PORTAL = `<rect x="70" y="30" width="140" height="190" rx="70" ${ST(K, 6)}/><rect x="96" y="58" width="88" height="162" rx="44" fill="${K}"/>
-  <path d="M20 220 H 260" ${ST(K, 6)}/><path d="M30 190 l20 -30 l20 30 z M226 196 l14 -22 l14 22 z" fill="${K}"/>`;
+const PORTAL = `<circle cx="160" cy="110" r="90" fill="${P}" ${ST(K, 6)}/><path d="M70 110 H250 M160 20 C 120 60, 120 160, 160 200 M160 20 C 200 60, 200 160, 160 200" ${ST(K, 4)}/>
+  <path d="M40 220 C 90 196, 230 196, 280 220" ${ST(K, 6)}/><path d="M118 196 c-6 -30 30 -40 34 -14" ${ST(K, 4)}/>`;
 export const outside = (E) => ({
   ...base(E), theme: 'lilac', focus: [960, 520],
   world: { mode: 'rings', accent: 'ink', rings: 0.22, center: [0.5, 0.5], density: 9, speed: 0.08, warp: 0.1, fade: [0.15, 0.35], floor: 0, base: 0.4 },
@@ -117,13 +118,13 @@ export const outside = (E) => ({
     <div class="c21-half h0">
       <b class="c21-h" data-mask>Entrar a un mundo</b>
       <svg class="c21-art" viewBox="0 0 280 240" aria-hidden="true">${PORTAL}
-        <g data-av transform="translate(0 0)"><circle cx="40" cy="150" r="14" fill="${P}" stroke="${K}" stroke-width="5"/><path d="M40 166v34M26 182h28M40 200l-12 18M40 200l12 18" ${ST(K, 5)}/></g></svg>
+        <g data-av transform="translate(0 0)"><circle cx="20" cy="150" r="14" fill="${P}" stroke="${K}" stroke-width="5"/><path d="M20 166v34M6 182h28M20 200l-12 18M20 200l12 18" ${ST(K, 5)}/></g></svg>
       <span class="c21-tag">Spotify Island</span>
       <p class="c21-p" data-mask><b>${esc(before(E.points[0]))}</b> ${esc(after(E.points[0]))}</p>
     </div>
     <div class="c21-half h1">
       <b class="c21-h" data-mask>Agregar una capa</b>
-      <div class="c21-cam" data-cam><i class="c21-face"></i>${[0, 1, 2, 3, 4].map(k => `<i class="c21-fx f${k}" data-fx>♪</i>`).join('')}<span class="c21-corner"></span></div>
+      <div class="c21-cam" data-cam><i class="c21-face"><b></b><b></b></i>${[0, 1, 2, 3, 4].map(k => `<i class="c21-fx f${k}" data-fx>♪</i>`).join('')}<span class="c21-corner"></span></div>
       <span class="c21-tag">Lente de Snapchat</span>
       <p class="c21-p" data-mask><b>${esc(before(E.points[1]))}</b> ${esc(after(E.points[1]))}</p>
     </div>
@@ -141,7 +142,7 @@ export const outside = (E) => ({
     const tl = gsap.timeline({ delay });
     maskUp(tl, masks, 0.05);
     tl.fromTo(halves, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EASE.in, stagger: 0.12, clearProps: 'transform,opacity' }, 0.2);
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 + READ });
     loop.set(av, { x: 0, scale: 1, opacity: 1, transformOrigin: '40px 180px' }, 0).set(fx, { scale: 0, opacity: 0 }, 0).set(scan, { top: '0%', opacity: 0 }, 0).set(play, { scale: 0 }, 0)
       // entrar al mundo: el avatar camina hacia el portal y entra
       .to(av, { x: 100, duration: BEAT * 2, ease: 'none' }, 0.1)
@@ -192,7 +193,7 @@ export const access = (E) => ({
     tl.fromTo(card, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: EASE.in }, 0.2)
       .fromTo(sr, { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: EASE.in }, 0.35);
     const loops = [gsap.to(sw, { opacity: 0.2, duration: BEAT / 2, yoyo: true, repeat: -1 })];
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 + READ });
     const total = BEAT * 6;
     loop.set(ph, { left: '0%' }, 0).to(ph, { left: '100%', duration: total, ease: 'none' }, 0);
     words.forEach((w, k) => loop.add(() => words.forEach((x, j) => x.classList.toggle('on', j === k)), (total * k) / words.length));
@@ -231,7 +232,7 @@ export const impact = (E) => ({
     tl.fromTo(test, { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, ease: EASE.in }, 0.5);
     const loops = [gsap.to(bars, { scaleY: () => 0.4 + Math.random() * 0.6, duration: BEAT / 2, repeat: -1, yoyo: true, repeatRefresh: true, ease: 'sine.inOut', stagger: 0.02 })];
     tl.add(() => loops.push(...slabBreathe(gsap, chars)), 1.6);
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 + READ });
     loop.set(imp, { width: '86%' }, 0).to(imp, { width: '48%', duration: BEAT * 4, ease: EASE.move }, BEAT).to({}, { duration: 0.01 }, BEAT * 9);
     return () => { tl.kill(); loop.kill(); loops.forEach(l => l.kill()); };
   },
@@ -267,11 +268,11 @@ export const recap = (E) => ({
     if (!gsap || reduced) { rows.forEach(r => r.classList.add('on')); return; }
     const tl = gsap.timeline({ delay });
     maskUp(tl, masks, 0.05);
-    tl.fromTo(rec, { x: -160, rotation: -90, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: 1.1, ease: EASE.in }, 0.2)
+    tl.fromTo(rec, { x: -120, rotation: -20, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: 1.1, ease: EASE.in }, 0.2)
       .fromTo(card, { y: 220, rotation: 8, opacity: 0 }, { y: 0, rotation: 2, opacity: 1, duration: 1.0, ease: EASE.in }, 0.3)
       .fromTo(rows, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: EASE.in, stagger: 0.12, clearProps: 'transform,opacity' }, 0.8);
     const loops = [gsap.to(spin, { rotation: 360, duration: 6, ease: 'none', repeat: -1, svgOrigin: '0 0' })];
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 + READ });
     const lit = (k) => { rows.forEach((r, j) => r.classList.toggle('on', j <= k)); ws.forEach((w, j) => w.classList.toggle('on', j === k)); };
     [0, 1, 2].forEach(k => loop.add(() => lit(k), BEAT * (k * 2.4)));
     loop.to(card, { y: -16, rotation: 0, duration: 0.5, ease: EASE.move }, BEAT * 7.6)

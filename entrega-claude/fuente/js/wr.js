@@ -19,7 +19,9 @@ export function splitChars(el) {
 export const BEAT = 60 / 112;
 // Curvas: entrar = expo.out (rápido al inicio, se asienta); moverse en pantalla = expo.inOut;
 // sólo el elemento héroe de cada diapositiva puede rebotar un poco (back.out suave).
-export const EASE = { in: 'expo.out', move: 'expo.inOut', hero: 'back.out(1.35)' };
+export const EASE = { in: 'expo.out', move: 'power3.inOut', hero: 'expo.out' };
+// Pausa de lectura: el bucle explicativo arranca sólo después de que el público leyó la diapositiva
+export const READ = 1.4;
 export const DUR = { hero: 1.1, block: 0.8, detail: 0.5 };
 
 // Texto de apoyo: entra EN BLOQUE con una máscara que se abre de abajo hacia arriba (como Wrapped),

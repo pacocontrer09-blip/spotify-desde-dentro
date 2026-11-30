@@ -7,7 +7,7 @@
 //  16 MIS · rojo pleno     · los inicios fallidos caen en carriles; las barras crecen; la lupa marca el segmento
 //  17 DSS · carbón + lila  · carrera: entrega actual vs. alternativa, por arranque y cortes
 //  18 ERP · hueso + lima   · dos registros se cruzan renglón por renglón; la diferencia se marca antes del cierre
-import { BEAT, EASE, splitChars } from './wr.js';
+import { BEAT, EASE, READ, splitChars } from './wr.js';
 import { logo } from './logos.js';
 import { slab, band, grain, scribble, slabIn, slabBreathe, drawIn, bandIn, esc, maskUp } from './kit.js';
 
@@ -63,7 +63,7 @@ export const receipt = (E) => ({
     tl.fromTo(card, { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EASE.in }, 0.3);
     el.querySelectorAll('.f14-ar path, .f14-link path').forEach((p, k) => drawIn(gsap, tl, p, 0.8 + k * 0.12, 0.35));
     let ok = true;
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 + READ });
     loop.add(() => { lightStep(el, 0); rows.forEach(r => r.classList.remove('on')); stamp.className = 'f14-stamp'; }, 0)
       .set(rec, { clipPath: 'inset(0 0 100% 0)' }, 0)
       .fromTo(pulse, { scale: 0.6, opacity: 1 }, { scale: 2.4, opacity: 0, duration: 0.7, ease: 'power2.out' }, 0.1)
@@ -107,7 +107,7 @@ export const support = (E) => ({
       .fromTo(el.querySelector('[data-phones]'), { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: EASE.in }, 0.4)
       .fromTo(bubble, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: EASE.hero }, 0.6);
     el.querySelectorAll('.f15-ar path').forEach((p, k) => drawIn(gsap, tl, p, 1 + k * 0.3, k ? 0.12 : 0.35));
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.6 + READ });
     loop.add(() => { lightStep(el, -1); crows.forEach(r => r.classList.remove('on')); tick.classList.remove('on'); state.textContent = 'Abierto'; state.classList.remove('done'); }, 0)
       .set(pl, { x: 0, opacity: 1 }, 0).set(q, { opacity: 0 }, 0).set(bubble, { x: 0, opacity: 1 }, 0)
       // cambia de teléfono: las playlists no llegan
@@ -150,7 +150,7 @@ export const report = (E) => ({
     const { tl, loops } = intro(gsap, el, delay);
     tl.fromTo(rep, { y: 60, opacity: 0, rotation: 3 }, { y: 0, opacity: 1, rotation: -1.5, duration: 0.9, ease: EASE.in }, 0.25);
     const lc = circ.getTotalLength();
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 + READ });
     loop.add(() => lightStep(el, 0), 0)
       .set(bars, { scaleX: 0, transformOrigin: 'left center' }, 0).set(mag, { x: 640, y: 260, opacity: 0 }, 0).set(circ, { strokeDasharray: lc, strokeDashoffset: lc }, 0)
       // cada inicio fallido cae en su carril (red o dispositivo)
@@ -158,7 +158,7 @@ export const report = (E) => ({
       .to(bars, { scaleX: 1, duration: BEAT * 2.4, ease: EASE.move, stagger: 0.15 }, BEAT * 0.8)
       // gerencia detecta el segmento
       .add(() => lightStep(el, 1), BEAT * 4.2)
-      .to(mag, { x: 560, y: 70, opacity: 1, duration: BEAT * 1.2, ease: EASE.move }, BEAT * 4.2)
+      .to(mag, { x: 560, y: 24, opacity: 1, duration: BEAT * 1.2, ease: EASE.move }, BEAT * 4.2)
       .to(circ, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.in' }, BEAT * 5.6)
       .to({}, { duration: 0.01 }, BEAT * 13);
     return () => { tl.kill(); loop.kill(); loops.forEach(l => l.kill()); };
@@ -189,7 +189,7 @@ export const decision = (E) => ({
     if (!gsap || reduced) { splitChars(el.querySelector('[data-slab]')); return; }
     const { tl, loops } = intro(gsap, el, delay);
     tl.fromTo(opts, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EASE.in, stagger: 0.12, clearProps: 'transform,opacity' }, 0.3);
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 + READ });
     const lr = ring.getTotalLength();
     loop.add(() => { lightStep(el, 0); win.classList.remove('on'); opts[1].classList.remove('won'); }, 0)
       .set([...st, ...ct], { scaleX: 0, transformOrigin: 'left center' }, 0).set(ring, { strokeDasharray: lr, strokeDashoffset: lr }, 0)
@@ -225,7 +225,7 @@ export const ledger = (E) => ({
     if (!gsap || reduced) { splitChars(el.querySelector('[data-slab]')); flag.classList.add('on'); return; }
     const { tl, loops } = intro(gsap, el, delay);
     tl.fromTo(book, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: EASE.in }, 0.25);
-    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 });
+    const loop = gsap.timeline({ repeat: -1, delay: delay + 1.4 + READ });
     loop.add(() => { lightStep(el, 0); flag.classList.remove('on'); links.forEach(l => l.classList.remove('lit')); }, 0)
       .set(stamp, { opacity: 0, scale: 1.5 }, 0);
     links.forEach((l, k) => loop.add(() => l.classList.add('lit'), BEAT * (0.5 + k * 0.7)));

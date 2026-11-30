@@ -10,6 +10,8 @@ const bar = document.getElementById('progress-bar');
 const indexEl = document.getElementById('index');
 const indexList = document.getElementById('index-list');
 const channel = 'BroadcastChannel' in window ? new BroadcastChannel('spotify-por-dentro-final') : null;
+const T_FWD = 0.75, T_BACK = 0.55;   // duración de la transición al avanzar / al regresar
+let trans = null;                    // transición en curso (se termina, no se corta, si el ponente presiona rápido)
 const themes = { ink: '#232323', paper: '#EFF0EB', lime: '#97CB10', red: '#FF4834', lilac: '#A99BFF', pink: '#FF6FB5' };
 
 let i = 0, cleanup = null, first = true;
@@ -40,6 +42,7 @@ function render(index, back = false) {
   document.body.classList.toggle('static-screen', Boolean(sl.static));
   bg.style.backgroundColor = themes[theme] || themes.ink;
 
+  if (trans) { trans.progress(1).kill(); trans = null; }
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
   for (const leaving of deck.querySelectorAll('.leaving')) {
     gsap?.killTweensOf(leaving);
@@ -47,7 +50,7 @@ function render(index, back = false) {
   }
   const old = deck.querySelector('.slide:not(.leaving)');
   const sec = document.createElement('section');
-  sec.className = `slide t-${theme} ${sl.className}`;
+  sec.className = `slide gs t-${theme} ${sl.className || ''}`;
   sec.setAttribute('aria-label', sl.title);
   const footer = sl.speaker ? `<footer class="foot"><span>${sl.topic ? `<b class="topic">${sl.topic}</b>` : ''}
     <em>${sl.speaker}</em></span><span>${sl.source || ''}</span></footer>` : '';
@@ -67,23 +70,46 @@ function render(index, back = false) {
       const shot = snapshot();
       shot.className = 'frozen-bg';
       old.prepend(shot);
-      const [ox, oy] = document.body.classList.contains('portrait') ? [380, 910] : (prev.focus || [960, 540]);
+      // Al avanzar, la nueva se abre desde el punto focal de la anterior (o desde su propio enterFrom).
+      // Al regresar, el gesto se invierte: la diapositiva que dejas se cierra hacia su punto focal.
+      const portrait = document.body.classList.contains('portrait');
+      const fwdO = portrait ? [380, 910] : (sl.enterFrom || prev.focus || [960, 540]);
+      const backO = portrait ? [380, 910] : (prev.enterFrom || sl.focus || [960, 540]);
       old.style.background = themes[prev.theme];
       sec.style.background = themes[theme] || themes.ink;
-      gsap.fromTo(sec, { clipPath: `circle(0px at ${ox}px ${oy}px)` }, { clipPath: `circle(2300px at ${ox}px ${oy}px)`, duration: 0.84, ease: 'expo.inOut',
-        onComplete: () => { old.remove(); sec.style.background = ''; sec.style.clipPath = ''; } });
-      gsap.to(old, { scale: 0.96, transformOrigin: `${ox}px ${oy}px`, filter: 'brightness(0.82)', duration: 0.84, ease: 'expo.inOut' });
+      if (back) {
+        const [bx, by] = backO;
+        old.style.zIndex = 3;
+        trans = gsap.timeline({ onComplete: () => { trans = null; } })
+          .fromTo(old, { clipPath: `circle(2300px at ${bx}px ${by}px)` }, { clipPath: `circle(0px at ${bx}px ${by}px)`, duration: T_BACK, ease: 'power3.inOut',
+            onComplete: () => { old.remove(); sec.style.background = ''; } }, 0)
+          .fromTo(sec, { scale: 1.03, filter: 'brightness(0.85)' }, { scale: 1, filter: 'brightness(1)', duration: T_BACK, ease: 'power3.inOut', clearProps: 'transform,filter' }, 0);
+      } else {
+        const [ox, oy] = fwdO;
+        trans = gsap.timeline({ onComplete: () => { trans = null; } })
+          .fromTo(sec, { clipPath: `circle(0px at ${ox}px ${oy}px)` }, { clipPath: `circle(2300px at ${ox}px ${oy}px)`, duration: T_FWD, ease: 'power3.inOut',
+            onComplete: () => { old.remove(); sec.style.background = ''; sec.style.clipPath = ''; } }, 0)
+          .to(old, { scale: 0.96, transformOrigin: `${ox}px ${oy}px`, filter: 'brightness(0.82)', duration: T_FWD, ease: 'power3.inOut' }, 0);
+      }
     } else if (animate) {
-      gsap.to(old, { yPercent: back ? 100 : -100, duration: 0.74, ease: 'expo.inOut', onComplete: () => old.remove() });
-      gsap.fromTo(sec, { yPercent: back ? -100 : 100 }, { yPercent: 0, duration: 0.74, ease: 'expo.inOut' });
+      const d = back ? T_BACK : T_FWD;
+      trans = gsap.timeline({ onComplete: () => { trans = null; } })
+        .to(old, { yPercent: back ? 100 : -100, duration: d, ease: 'power3.inOut', onComplete: () => old.remove() }, 0)
+        .fromTo(sec, { yPercent: back ? -100 : 100 }, { yPercent: 0, duration: d, ease: 'power3.inOut' }, 0);
     } else old.remove();
   }
 
-  setWorld({ ink: theme, static: sl.static, ...(sl.world || {}) }, animate ? 0.84 : 0);
+  setWorld({ ink: theme, static: sl.static, ...(sl.world || {}) }, animate ? (back ? T_BACK : T_FWD) : 0);
   // Escena 3D propia de la diapositiva (p. ej. el catálogo que sale del vinil); las demás no traen
   mount(typeof sl.scene === 'function' ? sl.scene : null);
   if (sl.enter) {
-    const r = sl.enter(sec, { gsap, stage, reduced: reducedNow(), delay: animate ? 0.2 : 0 });
+    const made = [];
+    const origTl = gsap && gsap.timeline;
+    if (gsap && back) gsap.timeline = (...a) => { const t = origTl.apply(gsap, a); made.push(t); return t; };
+    let r;
+    try { r = sl.enter(sec, { gsap, stage, reduced: reducedNow(), delay: animate ? (back ? 0 : (iris ? 0.4 : 0.32)) : 0 }); }
+    finally { if (gsap && back) gsap.timeline = origTl; }
+    made.forEach(t => { if (t.repeat() !== -1) t.progress(1); });
     if (typeof r === 'function') cleanup = r;
   }
   first = false;
@@ -130,6 +156,7 @@ document.getElementById('btn-presenter').onclick = openPresenter;
 indexEl.addEventListener('click', e => { if (e.target === indexEl) closeIndex(); });
 
 window.addEventListener('keydown', e => {
+  if (e.repeat) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
   if (!indexEl.hidden) { if (k === 'Escape' || k === 'i' || k === 'I') closeIndex(); return; }
