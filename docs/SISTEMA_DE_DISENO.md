@@ -11,7 +11,8 @@ Todo lo que necesitas para montar una diapositiva nueva con el mismo estilo. Si 
 5. **Un acento de color por diapositiva** y se alterna el fondo (carbón ↔ hueso), como en Wrapped.
 6. **Ningún fondo liso.** Fondo carbón: anillos (con pulso o dos campos). Fondo hueso: tablero ondulado (`mode: 'checker'`, `accent: 'bone2'`). Siempre con movimiento lento y dejando limpia la zona del texto.
 7. **La transición es parte del diseño.** Si cambia el color de fondo, la nueva entra por un iris que se abre desde el punto focal de la anterior (`focus: [x, y]` en la anterior, o `enterFrom` en la nueva); si es el mismo color, empuje vertical. Mejor aún: que un elemento de la anterior se transforme en el de la nueva (anillos → vinil en 00 → 01).
-8. **Nada de relleno de IA:** sin etiquetas encima de los títulos, sin cadenas con « · », sin flechas pegadas al texto, sin títulos con una sola palabra de otro color.
+8. **Cuando se muestre algo de Spotify, que se vea como la app:** interfaz ilustrativa (fondo #121212, cabecera con degradado del color de la portada, play verde #1ED760, filas de lista con texto gris #B3B3B3), con profundidad (inclinación 3D, sombra, se mece lento) y la nota «Interfaz ilustrativa». Ejemplo: la ficha de la 06 (`slides/05-publicar.js`, clases `.sp-ui`).
+9. **Nada de relleno de IA:** sin etiquetas encima de los títulos, sin cadenas con « · », sin flechas pegadas al texto, sin títulos con una sola palabra de otro color.
 
 ## Cómo está armado
 
