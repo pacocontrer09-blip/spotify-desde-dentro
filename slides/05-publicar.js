@@ -37,13 +37,21 @@ export default {
   html: `
     <svg class="pub-lines" data-lines viewBox="0 0 1920 1080">${ACT.map(a => `<line x1="${a.at[0]}" y1="${a.at[1]}" x2="${a.at[0]}" y2="${a.at[1]}" style="stroke:${a.col}"/>`).join('')}</svg>
 
-    <div class="pub-card" data-card style="left:${CARD.x}px;top:${CARD.y}px;width:${CARD.w}px;height:${CARD.h}px">
-      <div class="pub-top">
-        <div class="pub-cover" data-zone="cover"><svg viewBox="-50 -50 100 100"><g data-spin>${[44, 36, 28, 20, 12].map((r, k) => `<circle r="${r}" cx="${k % 2 ? 2 : 0}" fill="${k % 2 ? '#232323' : '#A99BFF'}"/>`).join('')}<circle r="5" fill="#EFF0EB"/></g></svg></div>
-        <div class="pub-meta"><span>Lanzamiento</span><b>Primer sencillo</b><em>Ficha de ejemplo</em></div>
+    <div class="pub-stage" data-stage style="left:${CARD.x}px;top:${CARD.y - 20}px;width:${CARD.w}px;height:${CARD.h + 40}px">
+    <div class="pub-card sp-ui" data-card>
+      <div class="sp-head">
+        <div class="sp-cover" data-zone="cover"><svg viewBox="-50 -50 100 100"><g data-spin>${[44, 36, 28, 20, 12].map((r, k) => `<circle r="${r}" cx="${k % 2 ? 2 : 0}" fill="${k % 2 ? '#232323' : '#A99BFF'}"/>`).join('')}<circle r="5" fill="#EFF0EB"/></g></svg></div>
+        <div class="sp-meta"><span>Sencillo</span><b>Primer sencillo</b><div class="sp-artist"><i></i>La artista</div></div>
       </div>
-      <ul class="pub-rows">${ROWS.map(([ic, t], k) => `<li data-row="${k}"><i class="pub-ic">${svg(ICON[ic])}</i><span>${t}</span><b class="pub-ok">${svg(ICON.check)}</b></li>`).join('')}</ul>
+      <div class="sp-actions"><span class="sp-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="sp-ico">${svg('<path d="M12 20.5s-8-4.9-8-10.3A4.5 4.5 0 0 1 12 7.6a4.5 4.5 0 0 1 8 2.6c0 5.4-8 10.3-8 10.3z" fill="none" stroke="currentColor" stroke-width="2"/>')}</span><span class="sp-ico">${svg('<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>')}</span></div>
+      <ul class="pub-rows sp-rows">
+        <li data-row="0"><i class="pub-ic">${svg(ICON.user)}</i><span><b>Perfil correcto</b><em>La artista, no otra con su nombre</em></span><b class="pub-ok">${svg(ICON.check)}</b></li>
+        <li data-row="1"><i class="pub-ic">${svg(ICON.credits)}</i><span><b>Créditos completos</b><em>Interpretada, escrita y producida por</em></span><b class="pub-ok">${svg(ICON.check)}</b></li>
+        <li data-row="2"><i class="pub-ic">${svg(ICON.date)}</i><span><b>Fecha confirmada</b><em>Día de lanzamiento acordado</em></span><b class="pub-ok">${svg(ICON.check)}</b></li>
+      </ul>
       <p class="pub-ready" data-ready>Lista para publicar</p>
+    </div>
+    <p class="sp-note">Interfaz ilustrativa</p>
     </div>
 
     ${ACT.map(a => `<div class="pub-actor" data-actor style="left:${a.at[0]}px;top:${a.at[1]}px;--c:${a.col}">
@@ -91,13 +99,15 @@ export default {
 
     // Hoja de tiempos: 1) la ficha cae girando y se asienta (héroe) · 2) título · 3) actores · 4) texto en bloque
     const tl = gsap.timeline({ delay });
-    tl.fromTo(card, { y: -60, rotation: -8, scale: 0.9, opacity: 0 }, { y: 0, rotation: -2, scale: 1, opacity: 1, duration: DUR.hero, ease: EASE.hero }, 0)
+    tl.fromTo(card, { y: 80, rotationY: -40, rotationX: 18, opacity: 0 }, { y: 0, rotationY: -12, rotationX: 5, opacity: 1, duration: DUR.hero + 0.2, ease: EASE.in }, 0)
       .from(lines, { yPercent: 115, duration: DUR.hero, ease: EASE.in, stagger: 0.08 }, 0.1)
       .fromTo(chars, { '--w': 62 }, { '--w': 100, duration: 1.2, ease: EASE.in, stagger: 0.01 }, 0.1)
       .fromTo(actors, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: EASE.hero, stagger: 0.12 }, 0.5);
     maskIn(tl, blocks, 0.7, { stagger: 0.1 });
 
-    const loops = [gsap.to(el.querySelector('[data-spin]'), { rotation: 360, duration: 12, ease: 'none', repeat: -1, svgOrigin: '0 0' })];
+    const loops = [gsap.to(el.querySelector('[data-spin]'), { rotation: 360, duration: 12, ease: 'none', repeat: -1, svgOrigin: '0 0' }),
+      // La pantalla se mece en 3D, lento (no se queda plana)
+      gsap.to(card, { rotationY: -6, rotationX: 2, duration: BEAT * 8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: delay + 1.6 })];
     // El acto completo dura 16 tiempos
     const act = gsap.timeline({ repeat: -1, delay: delay + 1.6 });
     const reset = () => { rows.forEach(r => r.classList.remove('done')); zones.forEach(z => z.style.removeProperty('--look')); zones.forEach(z => z.classList.remove('look')); ready.classList.remove('on'); terms.forEach(t => t.classList.remove('on')); card.classList.remove('glow'); };
@@ -115,7 +125,7 @@ export default {
        .to(segs, { attr: { x2: CARD.x + CARD.w / 2, y2: CARD.y + 420 }, duration: 0.5, ease: EASE.move, stagger: 0.06 }, tv);
     rows.forEach((r, k) => act.add(() => r.classList.add('done'), tv + 0.6 + k * BEAT));
     act.add(() => { ready.classList.add('on'); card.classList.add('glow'); }, tv + 0.6 + 3 * BEAT)
-       .fromTo(card, { scale: 1.04 }, { scale: 1, duration: BEAT, ease: EASE.in }, tv + 0.6 + 3 * BEAT)
+       .fromTo(card, { scale: 1.04 }, { scale: 1, duration: BEAT, ease: EASE.in, overwrite: false }, tv + 0.6 + 3 * BEAT)
        .to(segs.map((s, k) => s), { attr: { x2: (k) => ACT[k].at[0], y2: (k) => ACT[k].at[1] }, duration: 0.5, ease: EASE.move }, BEAT * 15)
        .to({}, { duration: 0.01 }, BEAT * 16);
 
