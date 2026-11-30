@@ -5,6 +5,8 @@ import dVinyl from './d-vinyl.js';
 import dChoice from './d-choice.js';
 import dEco from './d-eco.js';
 import dRelease from './d-release.js';
+import dCredits from './d-credits.js';
+import dPlaylist from './d-playlist.js';
 import { history as dHistory, funding as dFunding } from './d-extra.js';
 
 const assets = /* EMBED_ASSETS */ {};
@@ -160,6 +162,8 @@ const disenadas = {
   choice: e => dChoice(e),
   ecosystem: e => dEco(e),
   release: e => dRelease(e),
+  credits: e => dCredits(e),
+  playlist: e => dPlaylist(e),
 };
 slides.forEach((sl, k) => { const d = disenadas[entries[k].scene]; if (d) slides[k] = d(entries[k]); });
 

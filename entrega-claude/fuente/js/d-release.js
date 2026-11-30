@@ -24,9 +24,9 @@ const ICON = {
   lib: '<rect x="3" y="3" width="3" height="18" rx="1"/><rect x="8.5" y="3" width="3" height="18" rx="1"/><path d="M14 4l3-1 4 17-3 1z"/>',
 };
 const ACT = [
-  { name: 'La artista', goal: 'quiere que encuentren su canción.', icon: `<svg viewBox="0 0 24 24">${LI.mic}</svg>`, col: '#EFF0EB', at: [930, 300], zone: 'cover' },
-  { name: 'La distribuidora', goal: 'entrega la grabación y los datos.', icon: `<svg viewBox="0 0 24 24">${LI.up}</svg>`, col: '#EFF0EB', at: [930, 570], zone: 'row1' },
-  { name: 'Spotify', goal: 'necesita el perfil, los créditos y la fecha correctos.', icon: logo('spotify', '#232323', 50), col: '#EFF0EB', at: [930, 840], zone: 'row0' },
+  { name: 'La artista', goal: 'quiere que encuentren su canción.', icon: `<svg viewBox="0 0 24 24">${LI.mic}</svg>`, col: '#EFF0EB', at: [930, 270], zone: 'cover' },
+  { name: 'La distribuidora', goal: 'entrega la grabación y los datos.', icon: `<svg viewBox="0 0 24 24">${LI.up}</svg>`, col: '#EFF0EB', at: [930, 525], zone: 'row1' },
+  { name: 'Spotify', goal: 'necesita el perfil, los créditos y la fecha correctos.', icon: logo('spotify', '#232323', 50), col: '#EFF0EB', at: [930, 780], zone: 'row0' },
 ];
 
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -63,7 +63,7 @@ export default (E) => ({
         <nav class="v3-nav"><span>${F(ICON.home)}Inicio</span><span>${F(ICON.search)}Buscar</span><span>${F(ICON.lib)}Tu biblioteca</span></nav>
       </div>
     </div>
-    <svg class="v3-scribble" data-scrib viewBox="0 0 300 110"><path d="M40 62 C 30 20, 230 8, 268 40 S 220 104, 120 98 S 8 80, 52 34 S 210 10, 282 30"/></svg>
+    <svg class="v3-scribble" data-scrib viewBox="0 0 300 110" preserveAspectRatio="none"><path d="M40 62 C 30 20, 230 8, 268 40 S 220 104, 120 98 S 8 80, 52 34 S 210 10, 282 30"/></svg>
 
     ${ACT.map(a => `<div class="v3-actor" data-actor style="left:${a.at[0]}px;top:${a.at[1]}px;--c:${a.col}">
       <div class="v3-ring">${a.icon}</div>
