@@ -1161,3 +1161,19 @@
 .c20-p1 { top: 730px !important; }
 .c20-flow { top: 460px !important; }
 .c20-prop { top: 760px !important; }
+/* ===== Pulido final ===== */
+.ytl-stop b { font-weight: 900 !important; font-variation-settings: 'wdth' 104 !important; letter-spacing: -0.01em !important; }
+.side-b .eco2-ex { top: -150px !important; }
+.side-b.x-l .eco2-ex { left: -215px !important; }
+.side-b.x-r .eco2-ex { left: -55px !important; }
+.side-t.x-l .eco2-ex { left: -200px !important; }
+.side-t.x-r .eco2-ex { left: -70px !important; }
+.ytl-stop b { font-size: 68px !important; }
+.w8-cap { top: 822px !important; }
+.c20-leg { top: 300px !important; }
+.c20-waves { top: 380px !important; height: 210px !important; }
+.c20-stamp { top: 420px !important; }
+.c20-p1 { top: 660px !important; }
+.c20-flow { top: 380px !important; transform: scale(1.06); transform-origin: left top; }
+.c20-prop { top: 700px !important; }
+.w8-cap { top: 836px !important; } .w8-cap span { font-size: 25px !important; }

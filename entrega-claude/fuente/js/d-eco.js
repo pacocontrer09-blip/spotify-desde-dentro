@@ -56,7 +56,7 @@ export default (E) => ({
     <div class="eco2-hub" data-hub style="left:${HUB[0] - 118}px;top:${HUB[1] - 118}px">${logo('spotify', '#232323', 66)}<b>Spotify</b><span>y socios técnicos</span><em>${esc(after(E.points[4]))}</em></div>
     ${A.map(([ic, col, tok, ex], k) => { const n = before(E.points[k]), a = after(E.points[k]);
       const [x, y, cx] = pos[k]; const side = y < HUB[1] ? 't' : 'b';
-      return `<div class="eco2-actor side-${side}" data-actor style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--bg:${col}">
+      return `<div class="eco2-actor side-${side} x-${x < HUB[0] ? 'l' : 'r'}" data-actor style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--bg:${col}">
         <div class="eco2-badge" data-badge>${svg(I[ic])}<i class="crack"></i></div>
         <p class="eco2-ex">${esc(ex)}</p>
         <div class="eco2-txt"><b>${n}</b><span>${a}</span></div>
