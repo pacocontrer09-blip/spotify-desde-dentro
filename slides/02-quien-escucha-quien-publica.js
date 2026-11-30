@@ -2,7 +2,7 @@
 // Fondo: dos campos de anillos que nacen de cada foto (verde = quien escucha, lila = quien publica)
 // y se cruzan en Spotify formando el moiré de Wrapped. Los anillos sólo viven en la franja central;
 // título, textos y comparación quedan sobre fondo limpio para leerse bien.
-import { splitChars } from '../js/wr.js';
+import { splitChars, BEAT, EASE, DUR, maskIn, kick } from '../js/wr.js';
 import { logo } from '../js/logos.js';
 const L = [480, 468], R = [1440, 468], PR = 138; // centros de las fotos y radio (px)
 const uv = ([x, y]) => [x / 1920, 1 - y / 1080];
@@ -23,9 +23,10 @@ export default {
       </h2>
       <p class="lead" data-in style="margin-top:14px;font-size:29px;max-width:1150px">Música, pódcasts y, en algunos países, audiolibros. Gratis con anuncios o pagando Premium.</p>
     </div>
-    <div class="years years-sm" data-in style="right:128px;top:86px">
-      <div><p class="yr" data-yr="2006">2006</p><p class="yr-k">nace en Suecia</p></div>
-      <div><p class="yr" data-yr="2008">2008</p><p class="yr-k">se lanza</p></div>
+    <div class="ytl" data-ytl>
+      <div class="ytl-stop"><svg class="flag" viewBox="0 0 16 10" aria-label="Bandera de Suecia"><rect width="16" height="10" rx="1.4" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC02"/><rect y="4" width="16" height="2" fill="#FECC02"/></svg><b>2006</b><span>nace en Suecia</span></div>
+      <div class="ytl-line"><i></i><em></em></div>
+      <div class="ytl-stop"><span class="play" data-play><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><b>2008</b><span>se lanza</span></div>
     </div>
 
     <div class="wr-circle ph ph-l" data-photo style="left:${L[0] - PR}px;top:${L[1] - PR}px;width:${PR * 2}px;height:${PR * 2}px"><img src="assets/oyente_estudiando.jpg" alt="Persona que estudia con audífonos"></div>
@@ -63,17 +64,24 @@ export default {
     const tl = gsap.timeline({ delay });
     // Las ondas nacen de cada foto y se encuentran en Spotify
     tl.fromTo(w.uRadius, { value: 0 }, { value: 2.5, duration: 2.4, ease: 'expo.out' }, 0.1)
-      .from(photos, { scale: 0, duration: 1.0, ease: 'back.out(1.5)', stagger: 0.12 }, 0)
-      .from(hub, { scale: 0, rotation: -30, duration: 0.9, ease: 'back.out(1.8)' }, 0.7)
+      .from(photos, { scale: 0.7, opacity: 0, duration: DUR.hero, ease: EASE.hero, stagger: 0.1 }, 0)
+      .from(hub, { scale: 0.6, opacity: 0, duration: 0.8, ease: EASE.hero }, 0.6)
       .from(lines, { yPercent: 115, duration: 1.0, ease: 'expo.out', stagger: 0.09 }, 0)
       .fromTo(chars, { '--w': 62 }, { '--w': 100, duration: 1.2, ease: 'expo.out', stagger: 0.008 }, 0)
       .from(ins, { y: 34, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.07 }, 0.45)
-      .from(el.querySelectorAll('[data-yr]'), { textContent: (k, t) => +t.dataset.yr - 30, snap: { textContent: 1 }, duration: 1.4, ease: 'expo.out' }, 0.4)
+      .fromTo(el.querySelector('.ytl-line i'), { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: EASE.move }, 0.5)
+      .from(el.querySelectorAll('.ytl-stop'), { opacity: 0, y: 12, duration: 0.6, ease: EASE.in, stagger: 0.35 }, 0.4)
       .from(band, { yPercent: 110, duration: 0.9, ease: 'expo.out' }, 0.8)
       .from(vs, { y: 26, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.08 }, 1.0);
     const loops = [];
     tl.add(() => {
-      loops.push(gsap.to(hub, { scale: 1.07, duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+      loops.push(kick(gsap, hub, { amount: 0.06 }));
+      // El punto viaja de 2006 a 2008 (dos años en cuatro tiempos) y al llegar «suena» el play
+      const play = el.querySelector('[data-play]');
+      loops.push(gsap.timeline({ repeat: -1, repeatDelay: BEAT * 2 })
+        .fromTo(el.querySelector('.ytl-line em'), { left: '0%' }, { left: '100%', duration: BEAT * 4, ease: EASE.move })
+        .to(play, { scale: 1.25, duration: 0.1, ease: 'power2.out' })
+        .to(play, { scale: 1, duration: BEAT, ease: EASE.in }));
     }, 1.6);
     return () => { tl.kill(); loops.forEach(l => l.kill()); };
   },
