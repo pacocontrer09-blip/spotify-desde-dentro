@@ -11,7 +11,7 @@ const before = p => p.split(' · ')[0];
 const after = p => p.includes(' · ') ? p.split(' · ').slice(1).join(' · ') : p;
 
 const MX = [400, 960, 1520], MY = 655, R = 170;          // medallones
-const STOPS = [['Buscar', 420], ['Encontrar', 960], ['Guardar', 1500], ['Volver', 640]];
+const STOPS = [['Buscar', 420], ['Encontrar', 960], ['Guardar', 1500], ['Volver', 1230]];
 const CYCLE = 'M240 372 C 520 352, 760 388, 1000 368 S 1480 352, 1680 372 C 1790 384, 1790 452, 1680 452 C 1400 456, 760 440, 300 452 C 200 455, 180 392, 236 376';
 const G = '#1ED760', P = '#EFF0EB', K = '#232323';
 const ST = `fill="none" stroke="${K}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"`;
@@ -42,7 +42,7 @@ export default (E) => ({
   html: `
     ${slab('Tu playlist', { color: G, size: 138, style: 'left:120px;top:56px', cls: 'w8-slab on-ink' })}
     <p class="w8-lead" data-mask>${esc(E.lead)}</p>
-    ${scribble([CYCLE, 'M262 362 L238 376 L262 390'], { color: P, width: 3.5, cls: 'w8-cycle' })}
+    ${scribble([CYCLE, 'M724 432 L700 446 L724 460'], { color: P, width: 3.5, cls: 'w8-cycle' })}
     ${STOPS.map(([n, x], k) => `<div class="w8-stop${k === 3 ? ' back' : ''}" data-stop style="left:${x}px"><i></i><b>${n}</b></div>`).join('')}
     <i class="w8-dot" data-dot></i>
     <i class="w8-song" data-song></i>

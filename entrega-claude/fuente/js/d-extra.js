@@ -54,7 +54,7 @@ export const history = (E, photo) => ({
 // ── 3 · Quién paga para que puedas escuchar: dos entradas (Gratis / Premium) → Spotify → Acceso
 const days = Array.from({ length: 30 }, () => '<i></i>').join('');
 const UNUSED = new Set([3, 8, 12, 13, 19, 24, 26, 29]);
-const P = { gratis: 'M 700 470 C 800 470, 810 600, 880 600', premium: 'M 700 760 C 800 760, 810 600, 880 600', out: 'M 1100 600 L 1290 600' };
+const P = { gratis: 'M 700 470 C 790 470, 800 590, 856 596', premium: 'M 700 760 C 790 760, 800 610, 856 604', out: 'M 1100 600 L 1290 600' };
 export const funding = (E) => ({
   ...base(E), theme: 'paper', focus: [990, 600],
   world: { mode: 'checker', accent: 'bone2', rings: 1, density: 6, speed: -0.1, warp: 0.8, center: [0.5, 0.0], fade: [0.35, 1.0], floor: 0 },

@@ -48,7 +48,9 @@ export default (E) => ({
   world: { mode: 'dots', accent: 'pink', rings: 0.3, center: [HUB[0] / 1920, 1 - HUB[1] / 1080], density: 30, fade: [0.25, 0.75], floor: 0 },
   html: `
     <svg class="eco2-paths" data-paths viewBox="0 0 1920 1080">
-      ${pos.map(([x, y]) => `<path d="M ${x.toFixed(0)} ${y.toFixed(0)} Q ${((x + HUB[0]) / 2 + (y - HUB[1]) * 0.12).toFixed(0)} ${((y + HUB[1]) / 2 - (x - HUB[0]) * 0.12).toFixed(0)} ${HUB[0]} ${HUB[1]}"/>`).join('')}
+      <defs><marker id="eco-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><polygon points="0,0 10,5 0,10" fill="#EFF0EB"/></marker></defs>
+      ${pos.map(([x, y]) => { const d = Math.hypot(x - HUB[0], y - HUB[1]), ex = HUB[0] + (x - HUB[0]) / d * 136, ey = HUB[1] + (y - HUB[1]) / d * 136;
+        return `<path d="M ${x.toFixed(0)} ${y.toFixed(0)} Q ${((x + ex) / 2 + (y - HUB[1]) * 0.1).toFixed(0)} ${((y + ey) / 2 - (x - HUB[0]) * 0.1).toFixed(0)} ${ex.toFixed(0)} ${ey.toFixed(0)}" marker-end="url(#eco-tip)"/>`; }).join('')}
     </svg>
     <div class="eco2-tokens" data-tokens></div>
     <div class="eco2-hub" data-hub style="left:${HUB[0] - 118}px;top:${HUB[1] - 118}px">${logo('spotify', '#232323', 66)}<b>Spotify</b><span>y socios técnicos</span><em>${esc(after(E.points[4]))}</em></div>

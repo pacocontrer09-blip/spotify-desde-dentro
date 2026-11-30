@@ -1097,3 +1097,20 @@
 .g-slab .ch { background: #EFF0EB !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #EFF0EB !important; -webkit-text-stroke: 0.025em #232323 !important; -webkit-background-clip: text !important; background-clip: text !important; }
 .finale .foot em { background: #232323; padding: 4px 12px; border-radius: 4px; }
 .money-paths { color: #232323; }
+/* ===== Pasada 2 ===== */
+.f17-ring { left: -22px !important; width: 480px !important; top: -32px !important; }
+.d13-q b, .d13-q span { color: #232323 !important; opacity: 1 !important; }
+.d13-q:not(.on) b, .d13-q:not(.on) span { opacity: 0.72 !important; }
+.foot { bottom: 92px !important; }
+.foot > span { padding: 4px 10px; border-radius: 4px; }
+.t-ink .foot > span { background: rgba(35,35,35,0.92); }
+.t-paper .foot > span { background: rgba(239,240,235,0.92); }
+.t-lime .foot > span { background: rgba(151,203,16,0.95); }
+.t-pink .foot > span { background: rgba(255,111,181,0.95); }
+.t-red .foot > span { background: rgba(255,72,52,0.95); }
+.t-lilac .foot > span { background: rgba(169,155,255,0.95); }
+.foot > span:last-child { max-width: 1380px; }
+.c24-w::before { left: -70px !important; width: 62px !important; }
+.c21-art path:nth-of-type(3) { display: none; }
+.eco2-paths path { stroke-width: 3; }
+.foot { bottom: 64px !important; right: 400px !important; }
