@@ -1,6 +1,6 @@
 // Motor de la presentación: navegación, pasos, índice, pantalla completa y vista del ponente.
 import { order } from './order.js';
-import { mount, step as stepScene, resize, setReduced } from './stage.js';
+import { mount, step as stepScene, resize, setReduced, setWorld, stage } from './stage.js';
 
 const slides = await Promise.all(order.map(name =>
   import(`../slides/${name}.js`).then(m => ({ name, ...m.default })).catch(err => {
@@ -19,7 +19,9 @@ const indexList = document.getElementById('index-list');
 const channel = 'BroadcastChannel' in window ? new BroadcastChannel('spotify-deck') : null;
 const themes = { ink: '#232323', paper: '#EFF0EB', lime: '#97CB10', red: '#FF4834', lilac: '#A99BFF', pink: '#FF6FB5' };
 
-let i = 0, s = 0, steps = [], maxStep = 0;
+let i = 0, s = 0, steps = [], maxStep = 0, cleanup = null, first = true;
+const gsap = window.gsap;
+const reducedNow = () => document.body.classList.contains('reduced') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function fit() {
   const w = window.innerWidth, h = window.innerHeight;
@@ -31,16 +33,39 @@ function fit() {
 }
 
 function render(index, showAll = false, back = false) {
+  const prevI = i;
   i = Math.max(0, Math.min(slides.length - 1, index));
   const sl = slides[i];
   const theme = sl.theme || 'ink';
+  const animate = gsap && !reducedNow() && !first && prevI !== i;
   bg.style.backgroundColor = themes[theme] || themes.ink;
-  deck.innerHTML = `<section class="slide t-${theme}${back ? ' back' : ''}" aria-label="${sl.title}">${sl.html}
-    <div class="foot"><span>${String(i).padStart(2, '0')} · ${sl.speaker || ''}</span><span>${sl.source || ''}</span></div></section>`;
-  steps = [...deck.querySelectorAll('[data-step]')];
+
+  // La diapositiva que sale: se suelta su animación en bucle y sube arrastrada (sin fundido)
+  if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
+  const old = deck.querySelector('.slide:not(.leaving)');
+  const sec = document.createElement('section');
+  sec.className = `slide t-${theme}${gsap ? ' gs' : ''}${back ? ' back' : ''}`;
+  sec.setAttribute('aria-label', sl.title);
+  sec.innerHTML = `${sl.html}
+    <div class="foot"><span>${sl.speaker || ''}</span><span>${sl.source || ''}</span></div>`;
+  deck.appendChild(sec);
+  if (old) {
+    old.classList.add('leaving');
+    if (animate) {
+      gsap.to(old, { yPercent: back ? 100 : -100, duration: 0.9, ease: 'expo.inOut', onComplete: () => old.remove() });
+      gsap.fromTo(sec, { yPercent: back ? -100 : 100 }, { yPercent: 0, duration: 0.9, ease: 'expo.inOut' });
+    } else old.remove();
+  }
+
+  steps = [...sec.querySelectorAll('[data-step]')];
   maxStep = steps.reduce((m, el) => Math.max(m, +el.dataset.step || 0), 0);
   mount(sl.scene || null);
-  if (sl.enter) sl.enter(deck.firstElementChild);
+  setWorld({ ink: theme, ...(sl.world || {}) }, animate ? 1.1 : 0);
+  if (sl.enter) {
+    const r = sl.enter(sec, { gsap, stage, reduced: reducedNow(), delay: animate ? 0.55 : 0.1 });
+    if (typeof r === 'function') cleanup = r;
+  }
+  first = false;
   setStep(showAll ? maxStep : 0);
   if (location.hash !== '#' + i) history.replaceState(null, '', '#' + i);
 }
