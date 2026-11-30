@@ -68,8 +68,19 @@ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMateri
         float aw = fwidth(sq) * 1.2;
         ring = smoothstep(-aw, aw, sq);
       }
+      // Modo 4: pista de baile — tablero en perspectiva bajo el horizonte (uCenter.y), avanza hacia ti
+      if (uMode > 3.5) {
+        float hz = uCenter.y;
+        float dep = hz - vUv.y;
+        if (dep > 0.0) {
+          vec2 q = vec2((vUv.x - uCenter.x) * uAspect * 0.55 / dep, 0.28 / dep + uTime * uSpeed);
+          float sq4 = sin(q.x * 3.14159) * sin(q.y * 3.14159);
+          float aw4 = fwidth(sq4) * 1.2;
+          ring = smoothstep(-aw4, aw4, sq4) * smoothstep(0.0, 0.16, dep);
+        } else { ring = 0.0; }
+      }
       // Modo 3: rayas tipo código de barras (Wrapped 2025). Anchos distintos por raya, avanzan lento.
-      if (uMode > 2.5) {
+      if (uMode > 2.5 && uMode < 3.5) {
         float gx = vUv.x * uAspect * uDensity + uTime * uSpeed;
         float idx = floor(gx);
         float wdt = 0.18 + 0.6 * hash(vec2(idx, 3.7));
@@ -138,7 +149,7 @@ export function setWorld(spec = {}, dur = 1.1) {
   const to = {
     uAmount: spec.rings ?? 0, uDensity: spec.density ?? 13, uHole: spec.hole ?? 0,
     uSpeed: spec.speed ?? 0.32, uRadius: spec.radius ?? 2.5,
-    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1, uDual: spec.center2 ? 1 : 0, uBandOn: spec.band ? 1 : 0, uSpeed2: spec.speed2 ?? spec.speed ?? 0.32, uPulse: spec.pulse ?? 0, uBase: spec.base ?? 1, uMode: ({ checker: 1, dots: 2, bars: 3 })[spec.mode] ?? 0,
+    uFadeIn: spec.fade?.[0] ?? 0.45, uFadeOut: spec.fade?.[1] ?? 0.9, uFloor: spec.floor ?? 0.07, uSheen: spec.sheen ?? 0, uWarp: spec.warp ?? 1, uDual: spec.center2 ? 1 : 0, uBandOn: spec.band ? 1 : 0, uSpeed2: spec.speed2 ?? spec.speed ?? 0.32, uPulse: spec.pulse ?? 0, uBase: spec.base ?? 1, uMode: ({ checker: 1, dots: 2, bars: 3, floor: 4 })[spec.mode] ?? 0,
   };
   const g = window.gsap;
   if (!g || reduced || dur === 0) {

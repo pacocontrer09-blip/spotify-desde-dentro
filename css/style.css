@@ -154,7 +154,7 @@ body.reduced #grain { animation: none; }
   font-family: 'Archivo', Arial, sans-serif; font-weight: 800; letter-spacing: -0.035em;
   line-height: 0.86; margin: 0; font-variation-settings: 'wdth' var(--w);
 }
-.wr-hero .ln { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.wr-hero .ln { display: block; white-space: nowrap; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .wr-hero .ln > span { display: inline-block; }
 .wr-hero .ch { display: inline-block; font-variation-settings: 'wdth' var(--w); }
 .wr-sub { font-family: 'Archivo', Arial, sans-serif; font-weight: 500; font-size: 30px; line-height: 1.25; margin: 0; font-variation-settings: 'wdth' 100; }
@@ -485,6 +485,62 @@ body.reduced .alt-wave i { animation: none; transform: scaleY(0.6); }
 .sp3-def b { color: #FF6FB5; font-weight: 900; }
 .sp3-small { font-size: 25px; opacity: 0.8; margin-top: 24px; }
 .sp3-small b { color: #FF6FB5; }
+
+/* 06 v3 · teléfono con pantalla de lanzamiento sobre op-art, actores de línea fina, sin cajas */
+.v3-lines { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 7; }
+.v3-lines line { stroke-width: 2.5; }
+.v3-phone { position: absolute; z-index: 5; border-radius: 58px; background: #000; padding: 14px; transform: perspective(1600px) rotateY(-12deg); }
+.v3-screen { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: linear-gradient(180deg, #4E4495 0%, #26214C 30%, #121212 52%); color: #fff;
+  font-family: 'Archivo', Arial, sans-serif; display: flex; flex-direction: column; padding: 18px 22px 0; }
+.v3-status { display: flex; justify-content: space-between; align-items: center; font-size: 17px; height: 28px; }
+.v3-status span { width: 92px; height: 26px; border-radius: 14px; background: #000; margin: 0 auto; position: absolute; left: 50%; translate: -50% 0; top: 16px; }
+.v3-hero { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 22px; }
+.v3-cover { width: 220px; height: 220px; border-radius: 6px; background: #121212; padding: 10px; box-shadow: 0 24px 50px rgba(0,0,0,0.55); outline: 0 solid transparent; transition: outline-color 200ms; }
+.v3-cover svg { width: 100%; height: 100%; display: block; }
+.v3-kind { margin-top: 18px; font-size: 15px; font-weight: 700; opacity: 0.8; }
+.v3-title { font-size: 38px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin-top: 4px; font-variation-settings: 'wdth' 108; }
+.v3-artist { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 17px; font-weight: 800; }
+.v3-artist i { width: 24px; height: 24px; border-radius: 50%; background: #A99BFF; display: block; }
+.v3-actions { display: flex; justify-content: flex-end; margin: 6px 0 4px; }
+.v3-play { width: 54px; height: 54px; border-radius: 50%; background: #1ED760; display: flex; align-items: center; justify-content: center; }
+.v3-play svg { width: 26px; height: 26px; color: #000; }
+.v3-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.v3-rows li { display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 6px; outline: 0 solid transparent; }
+.v3-rows li i { width: 44px; height: 44px; flex: none; border-radius: 4px; background: #282828; display: flex; align-items: center; justify-content: center; }
+.v3-rows li i svg { width: 22px; height: 22px; }
+.v3-rows li span b { display: block; font-size: 20px; font-weight: 800; }
+.v3-rows li span em { display: block; font-style: normal; font-size: 16px; color: #B3B3B3; margin-top: 2px; }
+.v3-rows li u { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #535353; display: flex; align-items: center; justify-content: center; color: transparent; text-decoration: none; transition: background 180ms, border-color 180ms, color 180ms; flex: none; }
+.v3-rows li u svg { width: 18px; height: 18px; }
+.v3-rows li.done u { background: #1ED760; border-color: #1ED760; color: #000; }
+.v3-cover.look, .v3-rows li.look { outline: 3px solid #97CB10; outline-offset: 3px; }
+.v3-ready { margin: 10px 0 0; align-self: center; font-size: 16px; font-weight: 800; padding: 9px 20px; border-radius: 999px; background: #2A2A2A; color: #8A8A8A; transition: background 200ms, color 200ms; }
+.v3-ready.on { background: #1ED760; color: #000; }
+.v3-nav { margin-top: auto; display: flex; justify-content: space-around; padding: 12px 0 22px; background: linear-gradient(0deg, #000 60%, transparent); font-size: 12px; color: #B3B3B3; }
+.v3-nav span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.v3-nav span:first-child { color: #fff; }
+.v3-nav svg { width: 22px; height: 22px; }
+.v3-note { position: absolute; left: 1186px; width: 404px; top: 962px; margin: 0; text-align: center; font-family: 'Archivo', Arial, sans-serif; font-size: 16px; opacity: 0.5; }
+.v3-actor { position: absolute; z-index: 8; width: 0; height: 0; color: var(--c); font-family: 'Archivo', Arial, sans-serif; }
+.v3-ring { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; border-radius: 50%; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.v3-ring svg { width: 46px; height: 46px; }
+.v3-actor p { position: absolute; top: 62px; left: -130px; width: 260px; margin: 0; text-align: center; font-size: 24px; line-height: 1.18; color: rgba(239,240,235,0.85); }
+.v3-actor p b { display: block; font-size: 30px; font-weight: 900; color: var(--paper); font-variation-settings: 'wdth' 112; }
+.v3-p { font-family: 'Archivo', Arial, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.2; margin: 36px 0 0; max-width: 600px; }
+.v3-term { font-family: 'Archivo', Arial, sans-serif; font-size: 28px; line-height: 1.22; margin: 22px 0 0; max-width: 620px; opacity: 0.32; transition: opacity 300ms; }
+.v3-term b { font-weight: 900; color: #A99BFF; }
+.v3-term.on { opacity: 1; }
+.v3-fail { font-family: 'Archivo', Arial, sans-serif; font-size: 24px; line-height: 1.25; margin: 30px 0 0; max-width: 560px; color: rgba(239,240,235,0.75); }
+
+/* 06 v3 · concepto como letra gigante; garabato que encierra el botón */
+.v3-big { position: relative; height: 330px; margin-top: 28px; }
+.v3-word { position: absolute; left: 0; top: 0; margin: 0; width: 640px; opacity: 0; transition: opacity 280ms, transform 420ms cubic-bezier(0.23,1,0.32,1); transform: translateY(24px); }
+.v3-word.on { opacity: 1; transform: none; }
+.v3-word b { display: block; font-family: 'Archivo', Arial, sans-serif; font-size: 96px; font-weight: 900; line-height: 0.86; letter-spacing: -0.04em; font-variation-settings: 'wdth' 122; color: #97CB10; }
+.v3-word span { display: block; margin-top: 16px; font-family: 'Archivo', Arial, sans-serif; font-size: 30px; line-height: 1.22; max-width: 600px; }
+.v3-scribble { position: absolute; z-index: 9; width: 300px; height: 110px; left: 1262px; top: 0; pointer-events: none; overflow: visible; }
+.v3-scribble path { fill: none; stroke: #97CB10; stroke-width: 6; stroke-linecap: round; }
+.foot b.topic { background: none !important; padding: 0 !important; }
 
 /* Pie: tema de clase (lo que el profe busca) + ponente */
 .foot b.topic { font-weight: 800; font-variation-settings: 'wdth' 110; margin-right: 18px; padding: 4px 12px; border-radius: 8px; background: rgba(239,240,235,0.12); }

@@ -1,143 +1,144 @@
-// 06 (archivo 05) · Daniela · DISEÑO WRAPPED · Visión compartida (estructura de Leo)
-// La ficha del lanzamiento es la protagonista. Bucle en dos actos:
-//  1) DISTANCIA COGNITIVA: cada actor ilumina con su color sólo la parte de la ficha que le importa.
-//  2) VISIÓN COMPARTIDA: las tres miradas convergen en la ficha y se marcan perfil, créditos y fecha.
-// Remate: mini escena donde la canción cae en otro perfil con el mismo nombre (rojo) y regresa al correcto.
-// Fondo: rayas tipo código de barras, lilas y tenues.
-import { splitChars, BEAT, EASE, DUR, maskIn, kick } from '../js/wr.js';
+// 06 (archivo 05) · Daniela · VISIÓN COMPARTIDA · lenguaje Wrapped 2025
+// Protagonista: un teléfono con la pantalla de lanzamiento (interfaz ilustrativa estilo app).
+// Detrás: un disco de op-art blanco y negro a todo contraste que se abre desde el teléfono.
+// Tres actores como círculos de línea fina. Conceptos como tipografía suelta (el activo se enciende).
+// Acto 1, distancia cognitiva: cada actor marca SU parte de la pantalla. Acto 2, visión compartida:
+// los tres apuntan al mismo lanzamiento y se marcan perfil, créditos y fecha. Sin cajas, sin sombras, sin rebotes.
+import { splitChars, BEAT, EASE } from '../js/wr.js';
 import { logo } from '../js/logos.js';
 
-const CARD = { x: 1040, y: 300, w: 470, h: 530 };
+const PH = { x: 1210, y: 250, w: 404, h: 860 }, C = [1412, 560];
+const ST = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const LI = {
+  mic: `<rect x="9" y="3" width="6" height="11" rx="3" ${ST}/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" ${ST}/>`,
+  up: `<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 14v6h16v-6" ${ST}/>`,
+};
+const F = (p) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`;
 const ICON = {
-  mic: '<rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="11" y="17.5" width="2" height="3.5"/><rect x="7.5" y="20.5" width="9" height="2.2" rx="1.1"/>',
-  upload: '<path d="M12 2.5l5.5 5.5H14v6h-4V8H6.5z"/><path d="M3 13.5h4.2v4h9.6v-4H21V21H3z"/>',
-  check: '<path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
   user: '<circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z"/>',
   credits: '<rect x="3" y="4" width="18" height="3" rx="1.5"/><rect x="3" y="10.5" width="13" height="3" rx="1.5"/><rect x="3" y="17" width="16" height="3" rx="1.5"/>',
-  date: '<rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="5" width="18" height="5" rx="2"/><rect x="7" y="2" width="2.4" height="5" rx="1.2"/><rect x="14.6" y="2" width="2.4" height="5" rx="1.2"/><rect x="7" y="13" width="4" height="4" rx="1"/>',
+  date: '<rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="5" width="18" height="5" rx="2"/><rect x="7" y="2" width="2.4" height="5" rx="1.2"/><rect x="14.6" y="2" width="2.4" height="5" rx="1.2"/>',
+  check: '<path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  home: '<path d="M12 3l9 8h-3v10h-4.5v-6h-3v6H6V11H3z"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  lib: '<rect x="3" y="3" width="3" height="18" rx="1"/><rect x="8.5" y="3" width="3" height="18" rx="1"/><path d="M14 4l3-1 4 17-3 1z"/>',
 };
-const svg = (p) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`;
-// Actores: posición de la insignia, a qué parte de la ficha mira (distancia) y su color
 const ACT = [
-  { id: 'artista', name: 'Artista', goal: 'quiere que encuentren la canción', icon: svg(ICON.mic), col: '#97CB10', at: [1712, 372], look: [1162, 422] },
-  { id: 'dist', name: 'Distribuidora', goal: 'entrega el audio y los datos', icon: svg(ICON.upload), col: '#A99BFF', at: [842, 672], look: [1150, 670] },
-  { id: 'spotify', name: 'Spotify', goal: 'la muestra en el perfil correcto', icon: logo('spotify', '#232323', 60), col: '#1ED760', at: [1712, 760], look: [1150, 592] },
+  { name: 'Artista', goal: 'quiere que encuentren la canción', icon: `<svg viewBox="0 0 24 24">${LI.mic}</svg>`, col: '#EFF0EB', at: [930, 300], zone: 'cover' },
+  { name: 'Distribuidora', goal: 'entrega el audio y los datos', icon: `<svg viewBox="0 0 24 24">${LI.up}</svg>`, col: '#EFF0EB', at: [930, 570], zone: 'row1' },
+  { name: 'Spotify', goal: 'la muestra en el perfil correcto', icon: logo('spotify', '#232323', 50), col: '#EFF0EB', at: [930, 840], zone: 'row0' },
 ];
-const ROWS = [['user', 'Perfil correcto'], ['credits', 'Créditos completos'], ['date', 'Fecha confirmada']];
 
 export default {
   title: 'Cómo llega el sencillo al perfil correcto',
   topic: 'Visión compartida',
-  focus: [1275, 560],
+  focus: [1388, 540],
   speaker: 'Daniela',
   time: '0:55',
   theme: 'ink',
-  source: 'Manual pp. 8–9, 11 · Ficha de ejemplo del equipo',
-  world: { mode: 'bars', accent: 'lilac', rings: 0.22, density: 9, speed: 0.18, center: [1360 / 1920, 1 - 560 / 1080], fade: [0.3, 0.75], floor: 0 },
+  source: 'Manual pp. 8–9, 11 · Pantalla ilustrativa, ejemplo del equipo',
+  world: { mode: 'rings', accent: 'paper', rings: 1, center: [C[0] / 1920, 1 - C[1] / 1080], density: 13, speed: 0.1, warp: 0.25, radius: 0.37, hole: 0, fade: [3, 4], floor: 1 },
   html: `
-    <svg class="pub-lines" data-lines viewBox="0 0 1920 1080">${ACT.map(a => `<line x1="${a.at[0]}" y1="${a.at[1]}" x2="${a.at[0]}" y2="${a.at[1]}" style="stroke:${a.col}"/>`).join('')}</svg>
+    <svg class="v3-lines" data-lines viewBox="0 0 1920 1080">${ACT.map(a => `<line x1="${a.at[0]}" y1="${a.at[1]}" x2="${a.at[0]}" y2="${a.at[1]}" style="stroke:${a.col}"/>`).join('')}</svg>
 
-    <div class="pub-stage" data-stage style="left:${CARD.x}px;top:${CARD.y - 20}px;width:${CARD.w}px;height:${CARD.h + 40}px">
-    <div class="pub-card sp-ui" data-card>
-      <div class="sp-head">
-        <div class="sp-cover" data-zone="cover"><svg viewBox="-50 -50 100 100"><g data-spin>${[44, 36, 28, 20, 12].map((r, k) => `<circle r="${r}" cx="${k % 2 ? 2 : 0}" fill="${k % 2 ? '#232323' : '#A99BFF'}"/>`).join('')}<circle r="5" fill="#EFF0EB"/></g></svg></div>
-        <div class="sp-meta"><span>Sencillo</span><b>Primer sencillo</b><div class="sp-artist"><i></i>La artista</div></div>
+    <div class="v3-phone" data-phone style="left:${PH.x}px;top:${PH.y}px;width:${PH.w}px;height:${PH.h}px">
+      <div class="v3-screen">
+        <div class="v3-status"><b>9:41</b><span></span></div>
+        <div class="v3-hero">
+          <div class="v3-cover" data-zone="cover"><svg viewBox="-50 -50 100 100"><g data-spin>${[46, 38, 30, 22, 14].map((r, k) => `<circle r="${r}" fill="${k % 2 ? '#121212' : '#EFF0EB'}"/>`).join('')}<circle r="6" fill="#A99BFF"/></g></svg></div>
+          <span class="v3-kind">Sencillo</span>
+          <b class="v3-title">Primer sencillo</b>
+          <div class="v3-artist"><i></i>La artista</div>
+        </div>
+        <div class="v3-actions"><span class="v3-play">${F('<path d="M8 5v14l11-7z"/>')}</span></div>
+        <ul class="v3-rows">
+          <li data-zone="row0"><i>${F(ICON.user)}</i><span><b>Perfil correcto</b><em>La artista, no otra con su nombre</em></span><u>${F(ICON.check)}</u></li>
+          <li data-zone="row1"><i>${F(ICON.credits)}</i><span><b>Créditos completos</b><em>Interpretada, escrita y producida por</em></span><u>${F(ICON.check)}</u></li>
+          <li data-zone="row2"><i>${F(ICON.date)}</i><span><b>Fecha confirmada</b><em>Día de lanzamiento acordado</em></span><u>${F(ICON.check)}</u></li>
+        </ul>
+        <p class="v3-ready" data-ready>Lista para publicar</p>
+        <nav class="v3-nav"><span>${F(ICON.home)}Inicio</span><span>${F(ICON.search)}Buscar</span><span>${F(ICON.lib)}Tu biblioteca</span></nav>
       </div>
-      <div class="sp-actions"><span class="sp-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="sp-ico">${svg('<path d="M12 20.5s-8-4.9-8-10.3A4.5 4.5 0 0 1 12 7.6a4.5 4.5 0 0 1 8 2.6c0 5.4-8 10.3-8 10.3z" fill="none" stroke="currentColor" stroke-width="2"/>')}</span><span class="sp-ico">${svg('<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>')}</span></div>
-      <ul class="pub-rows sp-rows">
-        <li data-row="0"><i class="pub-ic">${svg(ICON.user)}</i><span><b>Perfil correcto</b><em>La artista, no otra con su nombre</em></span><b class="pub-ok">${svg(ICON.check)}</b></li>
-        <li data-row="1"><i class="pub-ic">${svg(ICON.credits)}</i><span><b>Créditos completos</b><em>Interpretada, escrita y producida por</em></span><b class="pub-ok">${svg(ICON.check)}</b></li>
-        <li data-row="2"><i class="pub-ic">${svg(ICON.date)}</i><span><b>Fecha confirmada</b><em>Día de lanzamiento acordado</em></span><b class="pub-ok">${svg(ICON.check)}</b></li>
-      </ul>
-      <p class="pub-ready" data-ready>Lista para publicar</p>
     </div>
-    <p class="sp-note">Interfaz ilustrativa</p>
-    </div>
+    <svg class="v3-scribble" data-scrib viewBox="0 0 300 110"><path d="M40 62 C 30 20, 230 8, 268 40 S 220 104, 120 98 S 8 80, 52 34 S 210 10, 282 30"/></svg>
 
-    ${ACT.map(a => `<div class="pub-actor" data-actor style="left:${a.at[0]}px;top:${a.at[1]}px;--c:${a.col}">
-      <div class="pub-badge">${a.icon}</div>
-      <div class="pub-txt"><b>${a.name}</b><span>${a.goal}</span></div>
+    ${ACT.map(a => `<div class="v3-actor" data-actor style="left:${a.at[0]}px;top:${a.at[1]}px;--c:${a.col}">
+      <div class="v3-ring">${a.icon}</div>
+      <p><b>${a.name}</b>${a.goal}</p>
     </div>`).join('')}
 
-    <div class="abs wr" style="left:128px;top:96px;width:1300px">
-      <h2 class="wr-hero" data-hero style="font-size:88px;--w:100;letter-spacing:-0.03em">
-        <span class="ln">Cómo llega el sencillo</span>
-        <span class="ln">al perfil correcto</span>
+    <div class="abs wr" style="left:128px;top:96px;width:660px">
+      <h2 class="wr-hero" data-hero style="font-size:64px;--w:104;line-height:0.9">
+        <span class="ln">Cómo llega el</span>
+        <span class="ln">sencillo al</span>
+        <span class="ln">perfil correcto</span>
       </h2>
-    </div>
-    <div class="abs wr pub-left" style="left:128px;top:330px;width:560px">
-      <p class="pub-say" data-block>Tres partes miran el mismo lanzamiento de forma distinta.</p>
-      <div class="pub-term" data-block data-term="0"><b>Distancia cognitiva</b><span>Cada quien sabe y se fija en algo distinto.</span></div>
-      <div class="pub-term" data-block data-term="1"><b>Visión compartida</b><span>Se ponen de acuerdo en lo básico: perfil, créditos y fecha.</span></div>
-    </div>
-
-    <div class="pub-fail" data-block style="left:128px;top:770px">
-      <p>Si el perfil falla, el sencillo puede aparecer en la página de otra artista.</p>
-      <div class="pub-mini" data-mini>
-        <span class="chip ok">${svg(ICON.user)}Perfil de la artista</span>
-        <span class="chip bad">${svg(ICON.user)}Otro perfil, mismo nombre</span>
-        <i class="song" data-song>♪</i>
+      <p class="v3-p" data-block style="margin-top:28px">Tres partes miran el mismo lanzamiento de forma distinta.</p>
+      <div class="v3-big" data-block>
+        <p class="v3-word" data-word><b>Distancia<br>cognitiva</b><span>Cada quien sabe y se fija en algo distinto.</span></p>
+        <p class="v3-word" data-word><b>Visión<br>compartida</b><span>Se ponen de acuerdo en lo básico: perfil, créditos y fecha.</span></p>
       </div>
+      <p class="v3-fail" data-block>Si el perfil falla, el sencillo puede aparecer en la página de otra artista.</p>
     </div>`,
   notes: "Idea en una frase: Para que una canción salga bien, la artista, su distribuidora y Spotify tienen que ponerse de acuerdo en los mismos datos.\nExplicación sencilla: Es como organizar una fiesta entre tres amigos: cada uno piensa en algo distinto (la música, la comida, el lugar), pero todos tienen que acordar la fecha.\nPalabras técnicas, en simple: Distancia cognitiva = cada quien sabe y se fija en cosas distintas. Visión compartida = ponerse de acuerdo en lo básico. Arquitectura de participación = cada quien entra con su propia herramienta. Protocolos = las reglas de cómo se entregan los datos y se paga.\n\nLO QUE SE DICE:\n«Cuando una artista saca una canción, tres partes miran lo mismo de forma distinta. La artista piensa en promocionarla. La distribuidora necesita la grabación y los datos completos. Spotify tiene que ponerla en el perfil correcto. Que cada quien sepa y se fije en cosas distintas se llama distancia cognitiva. Para que salga bien, tienen que ponerse de acuerdo en lo básico: el perfil, los créditos y la fecha. A ese acuerdo se le llama visión compartida. Por ejemplo, si la canción aparece en el perfil de otro artista con el mismo nombre, los tres revisan los mismos datos y lo corrigen.»\n\nPARA LA RONDA DE PREGUNTAS:\nOtros conceptos del marco (manual p. 9): flexibilidad estructural, sumar pódcasts o audiolibros amplía la red; integridad estructural, la red conserva datos de catálogo, identidad del artista y licencias; arquitectura de participación, cada actor entra con su herramienta; protocolos, metadatos, licencias y reglas para pagar a los titulares.",
 
-  enter(el, { gsap, reduced, delay }) {
+  enter(el, { gsap, stage, reduced, delay }) {
     const lines = [...el.querySelectorAll('[data-hero] .ln')].map(splitChars);
     const chars = el.querySelectorAll('[data-hero] .ch');
     const blocks = el.querySelectorAll('[data-block]');
-    const card = el.querySelector('[data-card]');
+    const phone = el.querySelector('[data-phone]');
     const actors = [...el.querySelectorAll('[data-actor]')];
     const segs = [...el.querySelectorAll('[data-lines] line')];
-    const rows = [...el.querySelectorAll('[data-row]')];
-    const cover = el.querySelector('[data-zone="cover"]');
+    const zone = (id) => el.querySelector(`[data-zone="${id}"]`);
+    const rows = [zone('row0'), zone('row1'), zone('row2')];
     const ready = el.querySelector('[data-ready]');
-    const terms = [...el.querySelectorAll('[data-term]')];
-    const song = el.querySelector('[data-song]');
-    const chips = el.querySelectorAll('.pub-mini .chip');
-    const zones = [cover, rows[1], rows[0]]; // lo que mira cada actor: portada, créditos, perfil
-    if (!gsap || reduced) { rows.forEach(r => r.classList.add('done')); ready.classList.add('on'); return; }
+    const terms = [...el.querySelectorAll('[data-word]')];
+    const scrib = el.querySelector('[data-scrib] path');
+    if (!gsap || reduced) { rows.forEach(r => r.classList.add('done')); ready.classList.add('on'); terms[1].classList.add('on'); return; }
+    const slen = scrib.getTotalLength(); gsap.set(scrib, { strokeDasharray: slen, strokeDashoffset: slen });
+    // Punto de una zona de la pantalla en coordenadas de la diapositiva (la pantalla está inclinada en 3D)
+    const at = (node, side = 'left') => {
+      const sr = el.getBoundingClientRect(), r = node.getBoundingClientRect(), k = 1920 / sr.width;
+      return [((side === 'right' ? r.right : r.left) - sr.left) * k, ((r.top + r.bottom) / 2 - sr.top) * k];
+    };
+    const w = stage.world;
+    const placeScrib = () => {
+      const sr = el.getBoundingClientRect(), r = ready.getBoundingClientRect(), k = 1920 / sr.width;
+      const cx = ((r.left + r.right) / 2 - sr.left) * k, cy = ((r.top + r.bottom) / 2 - sr.top) * k;
+      Object.assign(scrib.parentNode.style, { left: (cx - 150) + 'px', top: (cy - 55) + 'px' });
+    };
 
-    // Hoja de tiempos: 1) la ficha cae girando y se asienta (héroe) · 2) título · 3) actores · 4) texto en bloque
+    // Entrada: el teléfono sube en bloque y el disco de op-art se abre desde él; título y texto suben juntos
     const tl = gsap.timeline({ delay });
-    tl.fromTo(card, { y: 80, rotationY: -40, rotationX: 18, opacity: 0 }, { y: 0, rotationY: -12, rotationX: 5, opacity: 1, duration: DUR.hero + 0.2, ease: EASE.in }, 0)
-      .from(lines, { yPercent: 115, duration: DUR.hero, ease: EASE.in, stagger: 0.08 }, 0.1)
-      .fromTo(chars, { '--w': 62 }, { '--w': 100, duration: 1.2, ease: EASE.in, stagger: 0.01 }, 0.1)
-      .fromTo(actors, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: EASE.hero, stagger: 0.12 }, 0.5);
-    maskIn(tl, blocks, 0.7, { stagger: 0.1 });
+    tl.fromTo(w.uRadius, { value: 0 }, { value: 0.37, duration: 1.6, ease: EASE.in }, 0.1)
+      .fromTo(phone, { yPercent: 30, opacity: 0, rotationY: -26 }, { yPercent: 0, opacity: 1, rotationY: -12, duration: 1.1, ease: EASE.in }, 0)
+      .from(lines, { yPercent: 110, duration: 0.9, ease: EASE.in }, 0.05)
+      .fromTo(chars, { '--w': 70 }, { '--w': 112, duration: 1.1, ease: EASE.in }, 0.05)
+      .fromTo(blocks, { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, ease: EASE.in, clearProps: 'opacity,transform' }, 0.4)
+      .from(actors, { opacity: 0, y: 20, duration: 0.7, ease: EASE.in }, 0.6);
 
-    const loops = [gsap.to(el.querySelector('[data-spin]'), { rotation: 360, duration: 12, ease: 'none', repeat: -1, svgOrigin: '0 0' }),
-      // La pantalla se mece en 3D, lento (no se queda plana)
-      gsap.to(card, { rotationY: -6, rotationX: 2, duration: BEAT * 8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: delay + 1.6 })];
-    // El acto completo dura 16 tiempos
-    const act = gsap.timeline({ repeat: -1, delay: delay + 1.6 });
-    const reset = () => { rows.forEach(r => r.classList.remove('done')); zones.forEach(z => z.style.removeProperty('--look')); zones.forEach(z => z.classList.remove('look')); ready.classList.remove('on'); terms.forEach(t => t.classList.remove('on')); card.classList.remove('glow'); };
-    act.add(reset, 0).add(() => terms[0].classList.add('on'), 0.05);
-    // 1) distancia cognitiva: cada actor por turno mira SU parte
+    const loops = [gsap.to(el.querySelector('[data-spin]'), { rotation: 360, duration: 14, ease: 'none', repeat: -1, svgOrigin: '0 0' })];
+    const act = gsap.timeline({ repeat: -1, delay: delay + 1.5 });
+    const point = (k, target) => act.to(segs[k], { attr: { x2: () => target()[0], y2: () => target()[1] }, duration: 0.5, ease: EASE.move }, '<');
+    act.add(() => { rows.forEach(r => r.classList.remove('done')); ['cover', 'row0', 'row1'].forEach(z => zone(z).classList.remove('look')); ready.classList.remove('on'); terms[0].classList.add('on'); terms[1].classList.remove('on'); }, 0);
+    // Acto 1 · distancia cognitiva: cada uno a su parte
     ACT.forEach((a, k) => {
-      const t = 0.1 + k * BEAT * 2;
-      act.to(segs[k], { attr: { x2: a.look[0], y2: a.look[1] }, duration: 0.45, ease: EASE.move }, t)
-         .add(() => { zones[k].style.setProperty('--look', a.col); zones[k].classList.add('look'); }, t + 0.35)
-         .add(() => zones[k].classList.remove('look'), t + BEAT * 2 - 0.05);
+      const t = 0.15 + k * BEAT * 2;
+      act.to(segs[k], { attr: { x2: () => at(zone(a.zone), a.at[0] > C[0] ? 'right' : 'left')[0], y2: () => at(zone(a.zone))[1] }, duration: 0.5, ease: EASE.move }, t)
+         .add(() => { zone(a.zone).style.setProperty('--look', a.col); zone(a.zone).classList.add('look'); }, t + 0.4)
+         .add(() => zone(a.zone).classList.remove('look'), t + BEAT * 2 - 0.05);
     });
-    // 2) visión compartida: las tres miradas convergen en la ficha y se marcan los tres renglones
-    const tv = 0.1 + BEAT * 6.4;
+    // Acto 2 · visión compartida: los tres al mismo lanzamiento; se marcan los tres renglones
+    const tv = 0.15 + BEAT * 6.4;
     act.add(() => { terms[0].classList.remove('on'); terms[1].classList.add('on'); }, tv)
-       .to(segs, { attr: { x2: CARD.x + CARD.w / 2, y2: CARD.y + 420 }, duration: 0.5, ease: EASE.move, stagger: 0.06 }, tv);
-    rows.forEach((r, k) => act.add(() => r.classList.add('done'), tv + 0.6 + k * BEAT));
-    act.add(() => { ready.classList.add('on'); card.classList.add('glow'); }, tv + 0.6 + 3 * BEAT)
-       .fromTo(card, { scale: 1.04 }, { scale: 1, duration: BEAT, ease: EASE.in, overwrite: false }, tv + 0.6 + 3 * BEAT)
-       .to(segs.map((s, k) => s), { attr: { x2: (k) => ACT[k].at[0], y2: (k) => ACT[k].at[1] }, duration: 0.5, ease: EASE.move }, BEAT * 15)
+       .to(segs, { attr: { x2: () => at(phone, 'left')[0] - 6, y2: (k) => at(rows[k])[1] }, duration: 0.6, ease: EASE.move }, tv);
+    rows.forEach((r, k) => act.add(() => r.classList.add('done'), tv + 0.7 + k * BEAT * 0.8));
+    act.add(() => { placeScrib(); ready.classList.add('on'); }, tv + 0.7 + BEAT * 2.6)
+       .to(scrib, { strokeDashoffset: 0, duration: 0.35, ease: 'power2.out' }, tv + 0.7 + BEAT * 2.6)
+       .to(scrib, { strokeDashoffset: -slen, duration: 0.3, ease: 'power2.in' }, BEAT * 14.6)
+       .set(scrib, { strokeDashoffset: slen }, BEAT * 15.2)
+       .to(segs, { attr: { x2: (k) => ACT[k].at[0], y2: (k) => ACT[k].at[1] }, duration: 0.5, ease: EASE.move }, BEAT * 15)
        .to({}, { duration: 0.01 }, BEAT * 16);
-
-    // Remate: la canción se va al perfil equivocado (rojo) y regresa al correcto
-    const mini = gsap.timeline({ repeat: -1, delay: delay + 2, repeatDelay: BEAT * 2 });
-    mini.set(song, { left: '38%' })
-        .to(song, { left: '80%', duration: 0.7, ease: EASE.move }, BEAT)
-        .add(() => chips[1].classList.add('hit'), BEAT + 0.7)
-        .to(song, { left: '16%', duration: 0.9, ease: EASE.move }, BEAT * 4)
-        .add(() => { chips[1].classList.remove('hit'); chips[0].classList.add('hit'); }, BEAT * 4 + 0.9)
-        .add(() => chips[0].classList.remove('hit'), BEAT * 7)
-        .to(song, { left: '38%', duration: 0.5, ease: EASE.move }, BEAT * 7);
-    return () => { tl.kill(); act.kill(); mini.kill(); loops.forEach(l => l.kill()); };
+    return () => { tl.kill(); act.kill(); loops.forEach(l => l.kill()); };
   },
 };
