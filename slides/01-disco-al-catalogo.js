@@ -8,6 +8,7 @@ const CX = 1450, CY = 560, R = 300, LABEL = 92;
 
 export default {
   title: 'Del disco al catálogo',
+  topic: 'Evolución del servicio',
   speaker: 'Leonardo',
   time: '0:50',
   theme: 'ink',
@@ -24,13 +25,13 @@ export default {
 
       <div class="timeline" data-tl style="margin-top:58px">
         <div class="tl-line"><b></b></div>
-        <div class="tl-stop" data-stop><i></i><p class="tl-when">Antes</p><p class="tl-what">Disco</p><p class="tl-how">Comprabas el objeto: vinilo, casete o CD.</p></div>
-        <div class="tl-stop" data-stop><i></i><p class="tl-when">Después</p><p class="tl-what">Descarga</p><p class="tl-how">Comprabas cada archivo, como en iTunes.</p></div>
-        <div class="tl-stop now" data-stop><i></i><p class="tl-when">Hoy</p><p class="tl-what">Catálogo</p><p class="tl-how">Entras a un catálogo con licencia y escuchas lo que quieras.</p></div>
+        <div class="tl-stop" data-stop><i></i><p class="tl-when">Antes</p><p class="tl-what">Disco</p><p class="tl-how">Comprabas una copia: vinilo, casete o CD.</p></div>
+        <div class="tl-stop" data-stop><i></i><p class="tl-when">Después</p><p class="tl-what">Descarga</p><p class="tl-how">Guardabas un archivo, como en iTunes.</p></div>
+        <div class="tl-stop now" data-stop><i></i><p class="tl-when">Hoy</p><p class="tl-what">Catálogo</p><p class="tl-how">Escuchas bajo demanda desde un catálogo licenciado.</p></div>
       </div>
 
-      <p class="def" data-in style="margin-top:52px">Un servicio son actividades que resuelven una necesidad. La necesidad de escuchar no cambió: cambió cómo se cubre.</p>
-      <div class="terms" data-in style="margin-top:30px">
+      <p class="def" data-in style="margin-top:60px">Cada vez que vuelves, Spotify tiene que mantener el acceso.</p>
+      <div class="terms" data-in style="margin-top:28px">
         <p><b>Intangible.</b> Pagas el acceso, no un objeto.</p>
         <p><b>Licuefacción de recursos.</b> El audio se despega del disco y viaja por internet.</p>
       </div>

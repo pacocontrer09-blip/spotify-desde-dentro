@@ -2,7 +2,6 @@
 // Fondo: anillos del mundo continuo (js/stage.js) con hueco donde va la foto: los anillos son su marco.
 // Bucles: anillos que laten (shader), letras que se estiran como onda de sonido, garabato que se dibuja y se borra.
 import { splitChars } from '../js/wr.js';
-const NOTES = "LO QUE SE DICE:\n«Buenas tardes. Somos Daniela, Jesús Nicolas, Francisco y Leonardo. Hoy vamos a responder una pregunta que cualquier inversionista se haría: ¿qué tiene que funcionar para que alguien quiera volver a Spotify mañana?»\n\nPARA LA RONDA DE PREGUNTAS:\nLa pregunta sale de la introducción del manual (p. 3) y se responde en la diapositiva 15.";
 
 // Parte una línea en letras para poder animar el ancho de cada una
 
@@ -25,17 +24,18 @@ export default {
         <span class="ln">por</span>
         <span class="ln">dentro</span>
       </h1>
-      <svg class="scribble" data-scribble viewBox="0 0 620 60" style="left:-6px;top:506px;width:600px;height:60px">
+      <p class="wr-sub" data-in style="position:absolute;top:530px;left:0;font-size:34px;font-weight:700;width:900px">Cómo un catálogo se vuelve servicio</p>
+      <svg class="scribble" data-scribble viewBox="0 0 620 60" style="left:-6px;top:590px;width:600px;height:60px">
         <path d="M6 38 C 90 18, 180 50, 262 30 S 420 12, 500 34 S 590 44, 612 22" stroke="#97CB10" stroke-width="9"/>
       </svg>
-      <div class="wr-names" data-in style="margin-top:84px">
+      <div class="wr-names" data-in style="margin-top:132px">
         <span>Daniela Olvera Campos</span><span>Jesús Nicolas Ureña Bonilla</span>
         <span>Francisco Contreras Martínez</span><span>Leonardo Figueroa Álvarez</span>
       </div>
       <p class="wr-sub" data-in style="margin-top:26px;font-size:24px">Ciencia de los Servicios, ITESO</p>
       <p class="wr-sub" data-in style="font-size:24px;opacity:.75">Profesor Sergio Aldaz García</p>
     </div>`,
-  notes: NOTES,
+  notes: "LO QUE SE DICE:\n«Buenas tardes. Somos Daniela, Jesús Nicolas, Francisco y Leonardo. Hoy vamos a responder una pregunta que cualquier inversionista se haría: ¿qué tiene que funcionar para que alguien quiera volver a Spotify mañana?»\n\nPARA LA RONDA DE PREGUNTAS:\nLa pregunta sale de la introducción del manual (p. 3) y se responde en la diapositiva 15.",
 
   enter(el, { gsap, stage, reduced, delay }) {
     const lines = [...el.querySelectorAll('[data-hero] .ln')].map(splitChars);

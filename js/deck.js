@@ -47,7 +47,7 @@ function render(index, showAll = false, back = false) {
   sec.className = `slide t-${theme}${gsap ? ' gs' : ''}${back ? ' back' : ''}`;
   sec.setAttribute('aria-label', sl.title);
   sec.innerHTML = `${sl.html}
-    <div class="foot"><span>${sl.speaker || ''}</span><span>${sl.source || ''}</span></div>`;
+    <div class="foot"><span>${sl.topic ? `<b class="topic">${sl.topic}</b>` : ''}<em>${sl.speaker || ''}</em></span><span>${sl.source || ''}</span></div>`;
   deck.appendChild(sec);
   if (old) {
     old.classList.add('leaving');

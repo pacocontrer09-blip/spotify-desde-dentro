@@ -3,7 +3,7 @@
 export const order = [
   '00-portada',
   '01-disco-al-catalogo',
-  '02-quien-escucha-quien-publica',
+  '02-quien-escucha-quien-publica', '02b-diferenciacion',
   '03-ecosistema',
   '04-dinero',
   '05-publicar',

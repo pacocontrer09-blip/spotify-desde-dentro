@@ -9,24 +9,25 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 |---|---|---|---|---|
 | 0 | Spotify por dentro | Leonardo | 0:15 | Diseñada |
 | 1 | Del disco al catálogo | Leonardo | 0:50 | Diseñada |
-| 2 | ¿Qué cambia para quien escucha y para quien publica? | Leonardo | 0:55 | Diseñada |
-| 3 | Todo está relacionado | Leonardo | 1:00 | Diseñada |
-| 4 | ¿Quién paga, quién cobra y qué recibe? | Leonardo | 0:50 | Diseñada |
-| 5 | Publicar una canción también es ponerse de acuerdo | Daniela | 0:55 | Diseñada |
-| 6 | Tú también armas la experiencia | Daniela | 1:10 | Diseñada |
-| 7 | ¿Por qué Spotify te sugiere esa canción? | Daniela | 0:55 | Diseñada |
-| 8 | Con Wrapped, tu escucha regresa como historia | Daniela | 0:55 | Diseñada |
-| 9 | Qué tiene que funcionar cuando le das play | Francisco | 1:00 | Contenido listo, falta diseño |
-| 10 | ¿Cómo sabemos si el servicio es bueno? | Francisco | 1:00 | Contenido listo, falta diseño |
-| 11 | Un cobro fallido pasa por varias manos | Francisco | 1:00 | Contenido listo, falta diseño |
-| 12 | ¿Quién puede usar el servicio y con qué cuidado? | Jesús Nicolas | 1:00 | Contenido listo, falta diseño |
-| 13 | ¿Cuándo vale la pena ampliar la experiencia? | Jesús Nicolas | 0:45 | Contenido listo, falta diseño |
-| 14 | ¿Qué cuesta sostener el servicio en el tiempo? | Jesús Nicolas | 0:40 | Contenido listo, falta diseño |
-| 15 | ¿Qué probaríamos primero antes de invertir? | Jesús Nicolas | 1:00 | Contenido listo, falta diseño |
-| 16 | Respaldo · Qué es un servicio y sus 5 características | Respaldo | — | Contenido listo, falta diseño |
-| 17 | Respaldo · Las 11 premisas de la lógica dominante del servicio | Respaldo | — | Contenido listo, falta diseño |
-| 18 | Respaldo · Cómo lo mediríamos: indicadores | Respaldo | — | Contenido listo, falta diseño |
-| 19 | Respaldo · Fuentes | Respaldo | — | Contenido listo, falta diseño |
+| 2 | Qué obtiene quien escucha y quien publica | Leonardo | 0:30 | Diseñada |
+| 3 | Qué hace que alguien elija Spotify | Leonardo | 0:25 | Diseñada |
+| 4 | Todo está relacionado | Leonardo | 1:00 | Diseñada |
+| 5 | ¿Quién paga, quién cobra y qué recibe? | Leonardo | 0:50 | Diseñada |
+| 6 | Publicar una canción también es ponerse de acuerdo | Daniela | 0:55 | Diseñada |
+| 7 | Tú también armas la experiencia | Daniela | 1:10 | Diseñada |
+| 8 | ¿Por qué Spotify te sugiere esa canción? | Daniela | 0:55 | Diseñada |
+| 9 | Con Wrapped, tu escucha regresa como historia | Daniela | 0:55 | Diseñada |
+| 10 | Qué tiene que funcionar cuando le das play | Francisco | 1:00 | Contenido listo, falta diseño |
+| 11 | ¿Cómo sabemos si el servicio es bueno? | Francisco | 1:00 | Contenido listo, falta diseño |
+| 12 | Un cobro fallido pasa por varias manos | Francisco | 1:00 | Contenido listo, falta diseño |
+| 13 | ¿Quién puede usar el servicio y con qué cuidado? | Jesús Nicolas | 1:00 | Contenido listo, falta diseño |
+| 14 | ¿Cuándo vale la pena ampliar la experiencia? | Jesús Nicolas | 0:45 | Contenido listo, falta diseño |
+| 15 | ¿Qué cuesta sostener el servicio en el tiempo? | Jesús Nicolas | 0:40 | Contenido listo, falta diseño |
+| 16 | ¿Qué probaríamos primero antes de invertir? | Jesús Nicolas | 1:00 | Contenido listo, falta diseño |
+| 17 | Respaldo · Qué es un servicio y sus 5 características | Respaldo | — | Contenido listo, falta diseño |
+| 18 | Respaldo · Las 11 premisas de la lógica dominante del servicio | Respaldo | — | Contenido listo, falta diseño |
+| 19 | Respaldo · Cómo lo mediríamos: indicadores | Respaldo | — | Contenido listo, falta diseño |
+| 20 | Respaldo · Fuentes | Respaldo | — | Contenido listo, falta diseño |
 
 ## Temas obligatorios de los lineamientos y dónde se cubren
 
@@ -63,16 +64,12 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 
 - **Ponente:** Leonardo  ·  **Tiempo:** 0:15  ·  **Estado:** Diseñada
 - **Archivo:** `slides/00-portada.js`
-- **Conceptos de clase:** ¿Qué tiene que funcionar para que vuelvas mañana?
+- **Conceptos de clase:** Cómo un catálogo se vuelve servicio
 - **Fuente:** ITESO · Otoño 2026 · Fotografía ilustrativa generada para el manual
 
 **En pantalla:**
-- ITESO · Ciencia de los Servicios
-- Daniela Olvera Campos
-- Jesús Nicolas Ureña Bonilla
-- Francisco Contreras Martínez
-- Leonardo Figueroa Álvarez
-- Profesor: Sergio Aldaz García · O2026_ESI3204B
+- Daniela Olvera Campos Jesús Nicolas Ureña Bonilla Francisco Contreras Martínez Leonardo Figueroa Álvarez Ciencia de los Servicios, ITESO
+- Profesor Sergio Aldaz García
 
 **Notas del ponente:**
 
@@ -86,13 +83,21 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 
 - **Ponente:** Leonardo  ·  **Tiempo:** 0:50  ·  **Estado:** Diseñada
 - **Archivo:** `slides/01-disco-al-catalogo.js`
-- **Conceptos de clase:** Qué es un servicio · de la propiedad al acceso · intangibilidad · licuefacción de recursos
+- **Conceptos de clase:** Antes
 - **Fuente:** Manual pp. 3–5, 9
 
 **En pantalla:**
-- Antes: comprabas un disco o una descarga.
-- Ahora: entras a un catálogo licenciado y reproduces bajo demanda.
-- Un servicio son actividades e interacciones que resuelven una necesidad. La necesidad de escuchar no cambió: cambió cómo se cubre.
+- Disco
+- Comprabas una copia: vinilo, casete o CD.
+- Después
+- Descarga
+- Guardabas un archivo, como en iTunes.
+- Hoy
+- Catálogo
+- Escuchas bajo demanda desde un catálogo licenciado.
+- Cada vez que vuelves, Spotify tiene que mantener el acceso.
+- Intangible. Pagas el acceso, no un objeto.
+- Licuefacción de recursos. El audio se despega del disco y viaja por internet.
 
 **Notas del ponente:**
 
@@ -101,29 +106,22 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > Palabras técnicas, en simple: Licuefacción de recursos = el audio se 'despega' del disco físico y puede viajar por internet, como el agua que toma la forma de cualquier vaso.
 >
 > LO QUE SE DICE:
-> «Antes, para escuchar una canción cuando quisieras, comprabas un disco: vinilo, casete o CD. Luego llegaron las descargas, como iTunes, donde comprabas cada archivo. [clic] Con Spotify ya no compras una copia: entras a un catálogo con licencia y escuchas lo que quieras, cuando quieras. El audio se separó del disco y ahora viaja por internet. [clic] Eso es un servicio: actividades e interacciones que resuelven una necesidad. La necesidad de escuchar música no cambió; cambió la forma de cubrirla. Y como no te llevas nada físico, decimos que el servicio es intangible: pagas por el acceso, no por un objeto.»
+> «Antes, para escuchar una canción cuando quisieras, comprabas un disco: vinilo, casete o CD. Luego llegaron las descargas, como iTunes, donde comprabas cada archivo. Con Spotify ya no compras una copia: entras a un catálogo con licencia y escuchas lo que quieras, cuando quieras. El audio se separó del disco y ahora viaja por internet. Eso es un servicio: actividades e interacciones que resuelven una necesidad. La necesidad de escuchar música no cambió; cambió la forma de cubrirla. Y como no te llevas nada físico, decimos que el servicio es intangible: pagas por el acceso, no por un objeto.»
 >
 > PARA LA RONDA DE PREGUNTAS:
 > La definición viene de Fitzsimmons, Fitzsimmons y Bordoloi y de Vargo y Lusch (manual p. 5). Que el audio se separe del disco y se combine con datos es la licuefacción de recursos del marco de Lusch y Nambisan (p. 9).
 
-## 2 · ¿Qué cambia para quien escucha y para quien publica?
+## 2 · Qué obtiene quien escucha y quien publica
 
-- **Ponente:** Leonardo  ·  **Tiempo:** 0:55  ·  **Estado:** Diseñada
+- **Ponente:** Leonardo  ·  **Tiempo:** 0:30  ·  **Estado:** Diseñada
 - **Archivo:** `slides/02-quien-escucha-quien-publica.js`
-- **Conceptos de clase:** La empresa y su servicio · propuesta de valor · Suecia 2006, lanzada en 2008
-- **Fuente:** Manual pp. 4–5, 8, 11
+- **Conceptos de clase:** 2008 se lanza Spotify Oyente
+- **Fuente:** Manual pp. 4–5, 8, 11 · Fotos ilustrativas del manual
 
 **En pantalla:**
-- Encuentra y escucha
-- Buscas, armas listas, descubres y sigues en otro dispositivo.
-- Playlist
-- Publica y llega a una audiencia
-- Llevas tu lanzamiento al catálogo con una distribuidora y ves cómo llegó.
-- Ficha de lanzamiento
-- Spotify: descubrimiento + Connect + Jam
-- Apple Music · fidelidad
-- YouTube Music · video
-- Amazon Music · audio HD
+- Encuentra música para estudiar y guarda la selección que le sirve.
+- Artista
+- Publica su primer sencillo con una distribuidora y consulta cómo llegó a su audiencia.
 
 **Notas del ponente:**
 
@@ -132,20 +130,45 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > Palabras técnicas, en simple: Propuesta de valor = lo que una empresa te promete que vas a obtener si la usas. Connect = seguir escuchando en otro equipo compatible, por ejemplo pasar la música del celular a una bocina. Jam = una sesión en la que varias personas agregan canciones a la misma lista. Descubrimiento semanal = una lista que Spotify arma con música que te puede gustar.
 >
 > LO QUE SE DICE:
-> «Spotify nació en Suecia en 2006 y se lanzó en 2008. Sirve para escuchar música, pódcasts y, en algunos países, audiolibros, gratis con anuncios o pagando Premium. Le sirve a dos personas a la vez. Si escuchas, buscas, armas tus listas, descubres música nueva y sigues escuchando en otro aparato. Si haces música, subes tu canción con ayuda de una distribuidora y ves cómo la están escuchando. [clic] ¿Por qué Spotify y no Apple Music, YouTube Music o Amazon Music? Cada uno destaca en algo: calidad de audio, video o audio HD. Spotify combina tres cosas: te ayuda a descubrir música, te deja pasarla del celular a una bocina con Connect y armarla en grupo con Jam.»
+> «Spotify nació en Suecia en 2006 y se lanzó en 2008. Sirve para escuchar música, pódcasts y, en algunos países, audiolibros, gratis con anuncios o pagando Premium. Le sirve a dos personas a la vez. Si escuchas, buscas, armas tus listas, descubres música nueva y sigues escuchando en otro aparato. Si haces música, subes tu canción con ayuda de una distribuidora y ves cómo la están escuchando.»
+>
+> PARA LA RONDA DE PREGUNTAS:
+> Spotify da acceso a música, pódcasts y, según el mercado, audiolibros; la ventaja del oyente y la de la artista se conectan por el mismo catálogo (manual pp. 4–5, 8, 11).
+
+## 3 · Qué hace que alguien elija Spotify
+
+- **Ponente:** Leonardo  ·  **Tiempo:** 0:25  ·  **Estado:** Diseñada
+- **Archivo:** `slides/02b-diferenciacion.js`
+- **Conceptos de clase:** Prioriza la fidelidad con audio sin pérdida.
+- **Fuente:** Manual p. 4, refs. [2–8]
+
+**En pantalla:**
+- Alterna entre la canción y su video cuando estén disponibles.
+- Aprovecha el audio HD en planes y equipos compatibles.
+- Las funciones varían por mercado, plan y dispositivo.
+
+**Notas del ponente:**
+
+> Idea en una frase: cada plataforma destaca en algo; Spotify junta descubrir, seguir en otro equipo y escuchar en grupo.
+> Explicación sencilla: es como elegir dónde comer: uno va por el mejor sabor, otro por la vista; Spotify gana por la combinación.
+> Palabras técnicas, en simple: Connect = seguir escuchando en otro equipo compatible, por ejemplo pasar la música del celular a una bocina. Jam = una sesión en la que varias personas agregan canciones a la misma lista.
+>
+> LO QUE SE DICE:
+> «¿Por qué Spotify y no Apple Music, YouTube Music o Amazon Music? Cada uno destaca en algo: Apple en calidad de audio, YouTube en el video y Amazon en audio HD. Spotify combina tres cosas: te ayuda a descubrir música, te deja pasarla del celular a una bocina con Connect y armarla en grupo con Jam.»
 >
 > PARA LA RONDA DE PREGUNTAS:
 > La comparación es por necesidades de uso, no un ranking; las funciones cambian por país, aparato y plan (manual p. 4).
 
-## 3 · Todo está relacionado
+## 4 · Todo está relacionado
 
 - **Ponente:** Leonardo  ·  **Tiempo:** 1:00  ·  **Estado:** Diseñada
 - **Archivo:** `slides/03-ecosistema.js`
-- **Conceptos de clase:** Ecosistema de servicios · marco de Lusch y Nambisan
+- **Conceptos de clase:** Si uno falla, fallan todos
 - **Fuente:** Manual pp. 8–9 · Elaboración propia
 
 **En pantalla:**
-- Spotify
+- Para que suene una canción participan muchos. Spotify los coordina, y si uno falla, fallan todos.
+- Lo analizamos con el marco de Lusch y Nambisan, en tres partes:
 
 **Notas del ponente:**
 
@@ -159,26 +182,19 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > Distinguir a los titulares de derechos musicales de los accionistas que escuchan la presentación. Dónde se ve cada parte del marco: ecosistema en 03 y 05; plataforma en 01 (el audio se separa del disco), 07 (reunir catálogo, datos y curaduría) y 09 (funciones conectadas); cocreación en 06.
 
-## 4 · ¿Quién paga, quién cobra y qué recibe?
+## 5 · ¿Quién paga, quién cobra y qué recibe?
 
 - **Ponente:** Leonardo  ·  **Tiempo:** 0:50  ·  **Estado:** Diseñada
 - **Archivo:** `slides/04-dinero.js`
-- **Conceptos de clase:** Modelo de ingresos · acceso · caducidad
-- **Fuente:** Manual pp. 4–5, 8–9
+- **Conceptos de clase:** Entran dos
+- **Fuente:** Manual pp. 4–5, 8–9 · Barras y calendario ilustrativos
 
 **En pantalla:**
-- Premium
-- Paga acceso por un periodo. El mes que no usas se vence.
-- Opción gratuita
-- Escucha con anuncios.
-- Anunciantes
-- Pagan por llegar a esa audiencia.
-- Spotify
-- Regalías
-- Van a titulares de derechos, según su participación en reproducciones elegibles.
-- Artistas
-- Reciben lo que les toque según sus acuerdos.
-- Nuestra lectura: el catálogo atrae oyentes, la audiencia sostiene los ingresos y los titulares hacen posible el contenido.
+- Sale una
+- Caducidad. El día que no usas se pierde: no se guarda para después.
+- Los anunciantes pagan por ese espacio.
+- Según su participación en las reproducciones.
+- El contrato con su sello o distribuidora decide cuánto les llega.
 
 **Notas del ponente:**
 
@@ -187,20 +203,19 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > Palabras técnicas, en simple: Caducidad = lo que no usaste a tiempo no se guarda para después. Regalías = el pago a quien tiene los derechos de una canción.
 >
 > LO QUE SE DICE:
-> «¿Cómo gana dinero? Hay dos entradas. Quien paga Premium compra acceso por mes, y si un mes no lo usa, ese mes se pierde: eso es la caducidad, otra característica de los servicios. Quien usa la versión gratis escucha con anuncios, y los anunciantes pagan por ese espacio. [clic] Y hay una salida: Spotify reparte regalías a los dueños de los derechos según su participación en las reproducciones, y los artistas reciben lo que diga su contrato. [clic] Nuestra lectura para un inversionista: el catálogo atrae oyentes, los oyentes generan ingresos y los dueños de la música hacen posible tener ese catálogo. Ahora, ¿cómo entra una canción nueva?»
+> «¿Cómo gana dinero? Hay dos entradas. Quien paga Premium compra acceso por mes, y si un mes no lo usa, ese mes se pierde: eso es la caducidad, otra característica de los servicios. Quien usa la versión gratis escucha con anuncios, y los anunciantes pagan por ese espacio. Y hay una salida: Spotify reparte regalías a los dueños de los derechos según su participación en las reproducciones, y los artistas reciben lo que diga su contrato. Nuestra lectura para un inversionista: el catálogo atrae oyentes, los oyentes generan ingresos y los dueños de la música hacen posible tener ese catálogo. Ahora, ¿cómo entra una canción nueva?»
 >
 > PARA LA RONDA DE PREGUNTAS:
 > No dar porcentajes de ingresos, márgenes ni rentabilidad: el manual no los calcula. Regalías de grabación: se distribuyen por participación en reproducciones elegibles; no hay una tarifa fija por reproducción (manual pp. 9, 16).
 
-## 5 · Publicar una canción también es ponerse de acuerdo
+## 6 · Publicar una canción también es ponerse de acuerdo
 
 - **Ponente:** Daniela  ·  **Tiempo:** 0:55  ·  **Estado:** Diseñada
 - **Archivo:** `slides/05-publicar.js`
-- **Conceptos de clase:** Distancia cognitiva · visión compartida · arquitectura de participación · protocolos
+- **Conceptos de clase:** Ficha de lanzamiento
 - **Fuente:** Manual pp. 8–9, 11, 16 · [10], [11], [14]
 
 **En pantalla:**
-- Ficha de lanzamiento
 - Primer sencillo
 - ✓ Perfil
 - ✓ Créditos
@@ -211,7 +226,7 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 - Necesita la grabación y los datos completos.
 - Spotify
 - La muestra en el perfil correcto.
-- Mismo lanzamiento, miradas distintas. Coincidir en lo básico es la visión compartida.
+- Mismo lanzamiento, miradas distintas: distancia cognitiva. Coincidir en lo básico es la visión compartida.
 
 **Notas del ponente:**
 
@@ -225,11 +240,11 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > Otros conceptos del marco (manual p. 9): flexibilidad estructural, sumar pódcasts o audiolibros amplía la red; integridad estructural, la red conserva datos de catálogo, identidad del artista y licencias; arquitectura de participación, cada actor entra con su herramienta; protocolos, metadatos, licencias y reglas para pagar a los titulares.
 
-## 6 · Tú también armas la experiencia
+## 7 · Tú también armas la experiencia
 
 - **Ponente:** Daniela  ·  **Tiempo:** 1:10  ·  **Estado:** Diseñada
 - **Archivo:** `slides/06-armas-la-experiencia.js`
-- **Conceptos de clase:** Lógica dominante del servicio · participación · heterogeneidad · cocreación · valor en uso
+- **Conceptos de clase:** Participación: tú pones tiempo y gustos. Cocreación: el valor se crea entre todos. Heterogeneidad: cada quien vive la playlist distinto.
 - **Fuente:** Manual pp. 6–7, 10 · Fotografía ilustrativa generada para el manual
 
 **En pantalla:**
@@ -241,10 +256,10 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 - Compartir
 - Decides qué agregar y con quién
 - En una Jam
-- 1 · la pone el anfitrión
-- 2 · la agrega un invitado
-- 3 · la cola cambia
-- Lógica dominante del servicio: el valor aparece cuando lo usas, y lo decides tú.
+- 1 la pone el anfitrión
+- 2 la agrega un invitado
+- 3 la cola cambia
+- Lógica dominante del servicio: el valor aparece cuando lo usas (valor en uso), y lo decides tú.
 
 **Notas del ponente:**
 
@@ -258,22 +273,21 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > Premisas que se ven aquí (Vargo y Lusch, 2016): FP6, varios actores crean valor juntos, incluido quien lo recibe; FP9, todos integran recursos; FP10, cada quien decide el valor que vive. Las 11 premisas y los 5 axiomas están en el respaldo r1.
 
-## 7 · ¿Por qué Spotify te sugiere esa canción?
+## 8 · ¿Por qué Spotify te sugiere esa canción?
 
 - **Ponente:** Daniela  ·  **Tiempo:** 0:55  ·  **Estado:** Diseñada
 - **Archivo:** `slides/07-sugerencias.js`
-- **Conceptos de clase:** Personalización · perfil de gustos · IA · densidad de recursos
+- **Conceptos de clase:** Lo que escuchas
 - **Fuente:** Manual pp. 9–10, 14 · [5], [15]
 
 **En pantalla:**
-- Lo que escuchas
 - →
 - Perfil de gustos
 - Se alimenta de tus señales de escucha e interacción
 - →
 - Sugerencias
 - Descubrimiento semanal y el DJ, que combina IA y criterio editorial
-- Inteligencia artificial: sistemas que aprenden de tus señales de escucha para recomendarte algo.
+- Personalización con inteligencia artificial: sistemas que aprenden de tus señales de escucha para recomendarte algo. Reunir catálogo, tus datos y selección de expertos en el momento justo es densidad de recursos.
 - ¿Una canción para la tarea = tu favorita?
 - Puedes reducir su influencia en tu perfil
 
@@ -289,22 +303,21 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > No atribuir un efecto exacto o inmediato a saltarse una canción. Los modos de reproducción aleatoria no están en el manual.
 
-## 8 · Con Wrapped, tu escucha regresa como historia
+## 9 · Con Wrapped, tu escucha regresa como historia
 
 - **Ponente:** Daniela  ·  **Tiempo:** 0:55  ·  **Estado:** Diseñada
 - **Archivo:** `slides/08-wrapped.js`
-- **Conceptos de clase:** Emociones en el servicio · valor creado con datos de uso
+- **Conceptos de clase:** Emociones en el servicio: lo que sientes cuando algo te importa.
 - **Fuente:** Manual pp. 7, 10, 14 · [13]
 
 **En pantalla:**
-- Emoción: lo que sientes cuando algo te importa.
-- Tu año en audio · ilustrativo
+- Tu año en audio (ilustrativo)
 - 72 h
 - 72 h
 - 72 h
 - Tu artista más escuchado te acompañó en exámenes.
-- Publicidad en la sesión → molestia
-- Recomendaciones repetidas → frustración
+- Publicidad en la sesión: molestia
+- Recomendaciones repetidas: frustración
 - Orgullo
 - Nostalgia
 - Pertenencia
@@ -321,17 +334,16 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > Los datos de la tarjeta son ilustrativos. El manual (p. 7) pregunta: «¿La música te ayudó a concentrarte?» y «¿Qué fue lo más difícil de encontrar?»: un guardado dice qué hiciste, no cómo te sentiste. Relevo: Francisco retoma la última frase.
 
-## 9 · Qué tiene que funcionar cuando le das play
+## 10 · Qué tiene que funcionar cuando le das play
 
 - **Ponente:** Francisco  ·  **Tiempo:** 1:00  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/09-play.js`
-- **Conceptos de clase:** Procesos · mapa del servicio · simultaneidad · modularidad
+- **Conceptos de clase:** Tú ves tres momentos: eliges, empieza a sonar y sigues escuchando.
 - **Fuente:** Manual p. 11 · Mapa conceptual del equipo · [F]
 
 **En pantalla:**
-- Tú ves tres momentos: eliges, empieza a sonar y sigues escuchando.
-- Detrás, sin que lo veas: revisar que la canción exista y que la puedas oír, preparar el audio y mandarlo sin cortes.
-- Si algo falla detrás, tú lo sientes adelante. Es un mapa nuestro para entender el servicio, no el sistema real de Spotify.
+- Detrás, sin que lo veas: revisar que la canción exista y que la puedas oír, preparar el audio y mandarlo sin cortes. Esos pasos son el proceso.
+- Lo ordenamos en un mapa de servicio: arriba lo que ves, abajo lo que no. El audio se produce mientras lo escuchas: simultaneidad. Si algo falla detrás, tú lo sientes adelante. Es un mapa nuestro para entender el servicio, no el sistema real de Spotify.
 
 **Notas del ponente:**
 
@@ -344,16 +356,15 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > Método de Bitner, Ostrom y Morgan (manual p. 11). Capas: evidencia, acción del oyente, respuesta visible, operación interna y soporte (catálogo y licencias, red y dispositivo, infraestructura y monitoreo). Si la canción no está disponible, explicar por qué; si tarda, es otra falla. Proceso de la artista: entrega por distribuidora, revisa perfil, publica y ve estadísticas en Spotify for Artists.
 
-## 10 · ¿Cómo sabemos si el servicio es bueno?
+## 11 · ¿Cómo sabemos si el servicio es bueno?
 
 - **Ponente:** Francisco  ·  **Tiempo:** 1:00  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/10-medir.js`
-- **Conceptos de clase:** Modelos de calidad: SERVQUAL y E-S-QUAL
+- **Conceptos de clase:** Esperas que la canción empiece al instante. Si tarda, hay una brecha entre lo que esperabas y lo que recibiste.
 - **Fuente:** Manual p. 12 · [G], [H]
 
 **En pantalla:**
-- Esperas que la canción empiece al instante. Si tarda, hay una brecha entre lo que esperabas y lo que recibiste.
-- SERVQUAL mide esa brecha en cinco cosas: que reproduzca sin errores · que te ayuden si hay un problema · que confíes en sus controles · que considere distintas necesidades · cómo se ve la app.
+- SERVQUAL, un modelo de calidad, mide esa brecha en cinco cosas: que reproduzca sin errores, que te ayuden si hay un problema, que confíes en sus controles, que considere distintas necesidades y cómo se ve la app.
 - E-S-QUAL hace lo mismo para apps: ¿fue fácil reproducir? ¿estaba la canción? ¿funcionó? ¿entendiste qué datos compartías?
 - En el sistema medimos dos cosas: de cada cien veces que alguien toca play, cuántas sí suenan, y cuánto esperan los que más tardan.
 - La canción puede arrancar perfecto y aun así no gustarte. Por eso se mide lo que hace el sistema y lo que siente la persona.
@@ -370,16 +381,15 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > Nombres de las dimensiones. SERVQUAL (Parasuraman, Zeithaml y Berry): fiabilidad, capacidad de respuesta, seguridad, empatía y elementos tangibles. E-S-QUAL: eficiencia, cumplimiento, disponibilidad del sistema y privacidad. Los dos indicadores son inicio exitoso y tiempo de inicio P95; fórmulas y el ejemplo hipotético del 97 % en el respaldo r2.
 
-## 11 · Un cobro fallido pasa por varias manos
+## 12 · Un cobro fallido pasa por varias manos
 
 - **Ponente:** Francisco  ·  **Tiempo:** 1:00  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/11-cobro-fallido.js`
-- **Conceptos de clase:** Sistemas de información: TPS · CRM · MIS · DSS · ERP
+- **Conceptos de clase:** Falla el cobro de una suscripción Premium: ese ingreso está en riesgo.
 - **Fuente:** Manual p. 13 · [I] · Aplicación conceptual
 
 **En pantalla:**
-- Falla el cobro de una suscripción Premium: ese ingreso está en riesgo.
-- Registrar lo que pasó (TPS) · atender a la persona (CRM) · ver si se repite (MIS) · decidir qué cambiar (DSS) · cuadrar las cuentas (ERP).
+- Cinco sistemas de información: uno registra lo que pasó (TPS), otro atiende a la persona (CRM), otro ve si se repite (MIS), otro ayuda a decidir qué cambiar (DSS) y otro cuadra las cuentas (ERP).
 - El mismo problema, visto por cinco áreas. Son ejemplos nuestros, no los sistemas reales de Spotify.
 
 **Notas del ponente:**
@@ -393,16 +403,15 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > Decisión de diseño del manual (p. 13): un mismo identificador del evento en todos los sistemas y que cada área vea sólo lo que necesita.
 
-## 12 · ¿Quién puede usar el servicio y con qué cuidado?
+## 13 · ¿Quién puede usar el servicio y con qué cuidado?
 
 - **Ponente:** Jesús Nicolas  ·  **Tiempo:** 1:00  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/12-acceso-y-control.js`
-- **Conceptos de clase:** Inclusión · accesibilidad · ética en la tecnología
+- **Conceptos de clase:** Inclusión y accesibilidad: que más personas puedan usarlo solas. Una transcripción deja seguir un pódcast a quien no oye bien.
 - **Fuente:** Manual pp. 14, 16 · [16], [17], [19], [20], [K]
 
 **En pantalla:**
-- Inclusión: que más personas puedan usarlo solas. Una transcripción deja seguir un pódcast a quien no oye bien.
-- Ética: cuidar tus datos, dar oportunidad a artistas nuevos y frenar voces falsas hechas con IA.
+- Ética en la tecnología: cuidar tus datos, dar oportunidad a artistas nuevos y frenar voces falsas hechas con IA.
 - Nosotros mediríamos si la gente entiende sus controles y cuánto tarda en resolverse un reporte.
 
 **Notas del ponente:**
@@ -416,15 +425,14 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > Spotify documentó mejoras de legibilidad, tamaño de texto y transcripciones en pódcasts disponibles (manual p. 16). El manual no dice que haya transcripción en todo ni da resultados con lector de pantalla.
 
-## 13 · ¿Cuándo vale la pena ampliar la experiencia?
+## 14 · ¿Cuándo vale la pena ampliar la experiencia?
 
 - **Ponente:** Jesús Nicolas  ·  **Tiempo:** 0:45  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/13-ampliar-experiencia.js`
-- **Conceptos de clase:** Realidad virtual · realidad aumentada · evaluar una propuesta
+- **Conceptos de clase:** Una propuesta de realidad virtual o aumentada vale la pena sólo si agrega algo que escuchar normal no da y cualquiera lo puede usar.
 - **Fuente:** Manual p. 15 · [18], [22]
 
 **En pantalla:**
-- Vale la pena sólo si agrega algo que escuchar normal no da y cualquiera lo puede usar.
 - Realidad virtual: te mete en un mundo hecho por computadora. Ejemplo real: Spotify Island en Roblox, 2022.
 - Realidad aumentada: pone cosas digitales sobre lo que ve tu cámara. Ejemplo real: lente de Snapchat para compartir música, 2024.
 - Nuestra propuesta: apuntar la cámara a la portada de un disco y ver un adelanto. Con opción para entrar sin cámara.
@@ -440,17 +448,16 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > Spotify Island se presenta como mundo virtual; no decir que usaba visor. La portada es propuesta del equipo, no existe.
 
-## 14 · ¿Qué cuesta sostener el servicio en el tiempo?
+## 15 · ¿Qué cuesta sostener el servicio en el tiempo?
 
 - **Ponente:** Jesús Nicolas  ·  **Tiempo:** 0:40  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/14-sostener.js`
-- **Conceptos de clase:** Sostenibilidad ambiental y del ecosistema
+- **Conceptos de clase:** Sostenibilidad ambiental: la música viaja desde computadoras enormes que gastan energía.
 - **Fuente:** Manual p. 16 · [14], [21]
 
 **En pantalla:**
-- La música viaja desde computadoras enormes que gastan energía.
 - 55 542 toneladas de CO₂ equivalente sólo por servicios de nube (informe 2025). Es sólo esa parte, no todo.
-- Sostener también es que los artistas entiendan cómo se les paga.
+- Sostenibilidad del ecosistema: que los artistas entiendan cómo se les paga.
 
 **Notas del ponente:**
 
@@ -464,16 +471,15 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > La cifra está en la categoría 1 del alcance 3 de su inventario: emisiones de proveedores, aquí los servicios de nube (manual p. 16).
 
-## 15 · ¿Qué probaríamos primero antes de invertir?
+## 16 · ¿Qué probaríamos primero antes de invertir?
 
 - **Ponente:** Jesús Nicolas  ·  **Tiempo:** 1:00  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/15-decision.js`
-- **Conceptos de clase:** Conclusiones y decisiones
+- **Conceptos de clase:** ¿Qué tiene que funcionar para que vuelvas mañana? Spotify dejó de vender copias para sostener el acceso: tiene que cumplir cada vez que alguien regresa.
 - **Fuente:** Manual p. 17 · Prioridad propuesta por el equipo
 
 **En pantalla:**
-- ¿Qué tiene que funcionar para que vuelvas mañana? Spotify dejó de vender copias para sostener el acceso: tiene que cumplir cada vez que alguien regresa.
-- Tres pruebas: que la música no se corte · lanzamientos sin errores · más control sobre lo que te recomienda.
+- Tres pruebas: que la música no se corte, lanzamientos sin errores y más control sobre lo que te recomienda.
 - Así se decide con evidencia si un cambio crea valor, se puede sostener y deja participar a más personas.
 
 **Notas del ponente:**
@@ -486,15 +492,14 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > PARA LA RONDA DE PREGUNTAS:
 > El orden de prioridad es propuesta del equipo; el manual presenta las tres decisiones sin orden (p. 17).
 
-## 16 · Respaldo · Qué es un servicio y sus 5 características
+## 17 · Respaldo · Qué es un servicio y sus 5 características
 
 - **Ponente:** Respaldo  ·  **Tiempo:** respaldo  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/r0-servicio.js`
-- **Conceptos de clase:** Introducción a los servicios
+- **Conceptos de clase:** Servicio: actividades e interacciones que resuelven una necesidad o generan valor.
 - **Fuente:** Manual p. 5 · [A], [B]
 
 **En pantalla:**
-- Servicio: actividades e interacciones que resuelven una necesidad o generan valor.
 - Intangibilidad: pagas acceso, no te llevas un objeto.
 - Simultaneidad: en línea, el audio se entrega mientras escuchas.
 - Caducidad: el mes de suscripción que no usaste no se guarda.
@@ -505,32 +510,30 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 
 > Pantalla de respaldo para preguntas sobre qué es un servicio. Definición de Fitzsimmons, Fitzsimmons y Bordoloi y de Vargo y Lusch, aplicada a Spotify en el manual p. 5.
 
-## 17 · Respaldo · Las 11 premisas de la lógica dominante del servicio
+## 18 · Respaldo · Las 11 premisas de la lógica dominante del servicio
 
 - **Ponente:** Respaldo  ·  **Tiempo:** respaldo  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/r1-premisas.js`
-- **Conceptos de clase:** Lógica dominante del servicio · los axiomas son FP1, FP6, FP9, FP10 y FP11
+- **Conceptos de clase:** FP1 (axioma): el servicio es la base del intercambio. FP2: el intercambio indirecto puede ocultar el servicio. FP3: los bienes permiten entregar servicios.
 - **Fuente:** Manual p. 6 · Vargo y Lusch (2016) [C]
 
 **En pantalla:**
-- FP1 (axioma): el servicio es la base del intercambio. · FP2: el intercambio indirecto puede ocultar el servicio. · FP3: los bienes permiten entregar servicios.
-- FP4: las capacidades son fuente de ventaja. · FP5: todas las economías se basan en servicios. · FP6 (axioma): varios actores crean valor juntos, incluido quien lo recibe.
-- FP7: las empresas ofrecen propuestas de valor y participan en crearlo. · FP8: el servicio se orienta a quien lo recibe y es una relación.
-- FP9 (axioma): todos los actores integran recursos. · FP10 (axioma): cada quien decide el valor que vive. · FP11 (axioma): reglas y acuerdos coordinan todo.
+- FP4: las capacidades son fuente de ventaja. FP5: todas las economías se basan en servicios. FP6 (axioma): varios actores crean valor juntos, incluido quien lo recibe.
+- FP7: las empresas ofrecen propuestas de valor y participan en crearlo. FP8: el servicio se orienta a quien lo recibe y es una relación.
+- FP9 (axioma): todos los actores integran recursos. FP10 (axioma): cada quien decide el valor que vive. FP11 (axioma): reglas y acuerdos coordinan todo.
 
 **Notas del ponente:**
 
 > Pantalla de respaldo. En Spotify (manual p. 6): FP3 audífonos y teléfono; FP4 curaduría; FP5 el disco también daba acceso al trabajo del artista; FP6 la Jam; FP7 Spotify propone y tú decides; FP8 tu biblioteca se vuelve rutina; FP9 artista graba, distribuidora pone datos, tú pones tu dispositivo; FP10 la misma canción ayuda a entrenar y distrae al que estudia; FP11 licencias y condiciones de uso.
 
-## 18 · Respaldo · Cómo lo mediríamos: indicadores
+## 19 · Respaldo · Cómo lo mediríamos: indicadores
 
 - **Ponente:** Respaldo  ·  **Tiempo:** respaldo  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/r2-indicadores.js`
-- **Conceptos de clase:** Calidad del servicio
+- **Conceptos de clase:** Inicio exitoso = inicios con audio ÷ intentos de reproducción × 100
 - **Fuente:** Manual p. 12 · [G], [H]
 
 **En pantalla:**
-- Inicio exitoso = inicios con audio ÷ intentos de reproducción × 100
 - Tiempo de inicio P95 = segundos desde el toque hasta el audio que no supera el 95 % de los inicios exitosos
 - Interrupciones = sesiones con al menos una pausa involuntaria por carga ÷ sesiones con audio × 100
 - Satisfacción = respuestas de 4 o 5 ÷ respuestas válidas × 100, en escala de 1 a 5
@@ -542,17 +545,16 @@ Generado con `python3 tools/mapa.py` a partir de `slides/`.
 > Propuesta de medición semanal del equipo. Comparar el mismo segmento y periodo y reportar el tamaño de muestra. El 97 % de la diapositiva 10 es un ejemplo hipotético.
 > Ejemplo hipotético del manual (p. 12), sólo para preguntas: 9 700 de 10 000 intentos = 97 %. Si la semana anterior fue 94 % para el mismo grupo, subió 3 puntos porcentuales, que equivalen a +3.19 % relativo (3 ÷ 94). No es un dato de Spotify. P95 = el tiempo que tarda en empezar la música para 95 de cada 100 inicios exitosos; se usa en lugar del promedio porque el promedio esconde a quienes esperaron mucho.
 
-## 19 · Respaldo · Fuentes
+## 20 · Respaldo · Fuentes
 
 - **Ponente:** Respaldo  ·  **Tiempo:** respaldo  ·  **Estado:** Contenido listo, falta diseño
 - **Archivo:** `slides/r3-fuentes.js`
-- **Conceptos de clase:** Referencias
+- **Conceptos de clase:** Fitzsimmons, Fitzsimmons y Bordoloi (2014); Vargo y Lusch (2004, 2016); Lusch y Nambisan (2015); Payne, Storbacka y Frow (2008); Bitner, Ostrom y Morgan (2008)
 - **Fuente:** Manual pp. 18–20
 
 **En pantalla:**
-- Fitzsimmons, Fitzsimmons y Bordoloi (2014) · Vargo y Lusch (2004, 2016) · Lusch y Nambisan (2015) · Payne, Storbacka y Frow (2008) · Bitner, Ostrom y Morgan (2008)
-- Parasuraman, Zeithaml y Berry (1988) SERVQUAL · Parasuraman, Zeithaml y Malhotra (2005) E-S-QUAL · Sesiones de clase de Sergio Aldaz García (2026)
-- Spotify Newsroom, Ayuda de Spotify, Spotify for Artists, Loud & Clear e Informe de impacto 2025 · Apple, Google y Amazon para la comparación
+- Parasuraman, Zeithaml y Berry (1988) SERVQUAL; Parasuraman, Zeithaml y Malhotra (2005) E-S-QUAL; Sesiones de clase de Sergio Aldaz García (2026)
+- Spotify Newsroom, Ayuda de Spotify, Spotify for Artists, Loud & Clear e Informe de impacto 2025; Apple, Google y Amazon para la comparación
 - Fotografías ilustrativas generadas para el manual. Referencias completas en el manual, pp. 18–20.
 
 **Notas del ponente:**
