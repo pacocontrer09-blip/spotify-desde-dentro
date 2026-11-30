@@ -7,9 +7,8 @@ export default {
   theme: "ink",
   source: "Manual p. 15 · [18], [22]",
   html: `
-    <p class="concept">Realidad virtual · realidad aumentada · evaluar una propuesta</p>
     <h2 class="title in" style="--i:0">¿Cuándo vale la pena ampliar la experiencia?</h2>
-    <p class="say" data-step="0" style="margin-top:40px;max-width:1500px">Vale la pena sólo si agrega algo que escuchar normal no da y cualquiera lo puede usar.</p>
+    <p class="say" data-step="0" style="margin-top:40px;max-width:1500px">Una propuesta de realidad virtual o aumentada vale la pena sólo si agrega algo que escuchar normal no da y cualquiera lo puede usar.</p>
     <p class="body" data-step="1" style="margin-top:20px;max-width:1500px">Realidad virtual: te mete en un mundo hecho por computadora. Ejemplo real: Spotify Island en Roblox, 2022.</p>
     <p class="body" data-step="2" style="margin-top:20px;max-width:1500px">Realidad aumentada: pone cosas digitales sobre lo que ve tu cámara. Ejemplo real: lente de Snapchat para compartir música, 2024.</p>
     <p class="body" data-step="3" style="margin-top:20px;max-width:1500px">Nuestra propuesta: apuntar la cámara a la portada de un disco y ver un adelanto. Con opción para entrar sin cámara.</p>`,

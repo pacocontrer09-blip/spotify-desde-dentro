@@ -38,7 +38,8 @@ export default {
         <span>Daniela Olvera Campos</span><span>Jesús Nicolas Ureña Bonilla</span>
         <span>Francisco Contreras Martínez</span><span>Leonardo Figueroa Álvarez</span>
       </div>
-      <p class="wr-sub" data-in style="margin-top:24px;font-size:23px;opacity:.7">Ciencia de los Servicios, ITESO. Profesor Sergio Aldaz García, grupo O2026_ESI3204B</p>
+      <p class="wr-sub" data-in style="margin-top:26px;font-size:24px">Ciencia de los Servicios, ITESO</p>
+      <p class="wr-sub" data-in style="font-size:24px;opacity:.75">Profesor Sergio Aldaz García</p>
     </div>`,
   notes: NOTES,
 

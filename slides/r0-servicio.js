@@ -7,8 +7,7 @@ export default {
   theme: "paper",
   source: "Manual p. 5 · [A], [B]",
   html: `
-    <p class="concept">Introducción a los servicios</p>
-    <h2 class="title in" style="--i:0">Respaldo · Qué es un servicio y sus 5 características</h2>
+    <h2 class="title in" style="--i:0">Respaldo: qué es un servicio y sus 5 características</h2>
     <p class="say" data-step="0" style="margin-top:40px;max-width:1500px">Servicio: actividades e interacciones que resuelven una necesidad o generan valor.</p>
     <p class="body" data-step="1" style="margin-top:20px;max-width:1500px">Intangibilidad: pagas acceso, no te llevas un objeto.</p>
     <p class="body" data-step="2" style="margin-top:20px;max-width:1500px">Simultaneidad: en línea, el audio se entrega mientras escuchas.</p>

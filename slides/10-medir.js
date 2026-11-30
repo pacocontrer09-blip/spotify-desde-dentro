@@ -7,10 +7,9 @@ export default {
   theme: "ink",
   source: "Manual p. 12 · [G], [H]",
   html: `
-    <p class="concept">Modelos de calidad: SERVQUAL y E-S-QUAL</p>
     <h2 class="title in" style="--i:0">¿Cómo sabemos si el servicio es bueno?</h2>
     <p class="say" data-step="0" style="margin-top:40px;max-width:1500px">Esperas que la canción empiece al instante. Si tarda, hay una brecha entre lo que esperabas y lo que recibiste.</p>
-    <p class="body" data-step="1" style="margin-top:20px;max-width:1500px">SERVQUAL mide esa brecha en cinco cosas: que reproduzca sin errores · que te ayuden si hay un problema · que confíes en sus controles · que considere distintas necesidades · cómo se ve la app.</p>
+    <p class="body" data-step="1" style="margin-top:20px;max-width:1500px">SERVQUAL, un modelo de calidad, mide esa brecha en cinco cosas: que reproduzca sin errores, que te ayuden si hay un problema, que confíes en sus controles, que considere distintas necesidades y cómo se ve la app.</p>
     <p class="body" data-step="2" style="margin-top:20px;max-width:1500px">E-S-QUAL hace lo mismo para apps: ¿fue fácil reproducir? ¿estaba la canción? ¿funcionó? ¿entendiste qué datos compartías?</p>
     <p class="body" data-step="3" style="margin-top:20px;max-width:1500px">En el sistema medimos dos cosas: de cada cien veces que alguien toca play, cuántas sí suenan, y cuánto esperan los que más tardan.</p>
     <p class="say" data-step="4" style="margin-top:20px;max-width:1500px">La canción puede arrancar perfecto y aun así no gustarte. Por eso se mide lo que hace el sistema y lo que siente la persona.</p>`,

@@ -10,7 +10,6 @@ export default {
       .eq rect { transform-origin: bottom; transform-box: fill-box; animation: eq 900ms var(--ease-out) both; }
       @keyframes eq { from { transform: scaleY(0); } to { transform: scaleY(1); } }
     </style>
-    <p class="concept">Personalización · perfil de gustos · IA · densidad de recursos</p>
     <h2 class="title in" style="--i:0">¿Por qué Spotify te sugiere esa canción?</h2>
     <div class="row" style="margin-top:70px;gap:28px;align-items:center">
       <div class="card c-ink in" style="--i:1;width:440px"><p class="say" style="font-size:38px">Lo que escuchas</p>
@@ -21,7 +20,7 @@ export default {
       <p class="mega in" style="--i:4;font-size:80px">→</p>
       <div class="card c-lime in" style="--i:5;width:440px"><p class="say" style="font-size:38px">Sugerencias</p><p class="small">Descubrimiento semanal y el DJ, que combina IA y criterio editorial</p></div>
     </div>
-    <p class="body in" style="--i:6;margin-top:36px">Inteligencia artificial: sistemas que aprenden de tus señales de escucha para recomendarte algo.</p>
+    <p class="body in" style="--i:6;margin-top:36px">Personalización con inteligencia artificial: sistemas que aprenden de tus señales de escucha para recomendarte algo. Reunir catálogo, tus datos y selección de expertos en el momento justo es densidad de recursos.</p>
     <div class="row" style="margin-top:28px;gap:24px;align-items:center" data-step="1">
       <p class="pill red" style="font-size:32px">¿Una canción para la tarea = tu favorita?</p>
       <p class="pill" style="font-size:32px">Puedes reducir su influencia en tu perfil</p>

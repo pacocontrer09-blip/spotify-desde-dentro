@@ -8,12 +8,11 @@ export default {
   theme: 'ink',
   source: 'Manual pp. 3–5, 9',
   html: `
-    <p class="concept">Qué es un servicio · de la propiedad al acceso · intangibilidad · licuefacción de recursos</p>
     <h2 class="title in" style="--i:0">Del disco al catálogo</h2>
     <div class="abs col" style="left:128px;top:470px;width:700px;gap:18px">
       <p class="say" data-step="0">Antes: comprabas un disco o una descarga.</p>
       <p class="say" data-step="1" style="color:var(--lime)">Ahora: entras a un catálogo licenciado y reproduces bajo demanda.</p>
-      <p class="body" data-step="2">Un servicio son actividades e interacciones que resuelven una necesidad. La necesidad de escuchar no cambió: cambió cómo se cubre.</p>
+      <p class="body" data-step="2">Un servicio son actividades e interacciones que resuelven una necesidad. La necesidad de escuchar no cambió: cambió cómo se cubre. Como no te llevas nada físico, es intangible: pagas el acceso, no un objeto. El audio se separó del disco y viaja por internet: licuefacción de recursos.</p>
     </div>`,
   notes: "Idea en una frase: Antes comprabas la música; ahora pagas por poder escucharla cuando quieras.\nExplicación sencilla: Es como la diferencia entre comprar películas en DVD y tener Netflix: ya no guardas el disco, entras a un catálogo.\nPalabras técnicas, en simple: Licuefacción de recursos = el audio se 'despega' del disco físico y puede viajar por internet, como el agua que toma la forma de cualquier vaso.\n\nLO QUE SE DICE:\n«Antes, para escuchar una canción cuando quisieras, comprabas un disco: vinilo, casete o CD. Luego llegaron las descargas, como iTunes, donde comprabas cada archivo. [clic] Con Spotify ya no compras una copia: entras a un catálogo con licencia y escuchas lo que quieras, cuando quieras. El audio se separó del disco y ahora viaja por internet. [clic] Eso es un servicio: actividades e interacciones que resuelven una necesidad. La necesidad de escuchar música no cambió; cambió la forma de cubrirla. Y como no te llevas nada físico, decimos que el servicio es intangible: pagas por el acceso, no por un objeto.»\n\nPARA LA RONDA DE PREGUNTAS:\nLa definición viene de Fitzsimmons, Fitzsimmons y Bordoloi y de Vargo y Lusch (manual p. 5). Que el audio se separe del disco y se combine con datos es la licuefacción de recursos del marco de Lusch y Nambisan (p. 9).",
   scene(THREE, stage) {

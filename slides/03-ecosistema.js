@@ -23,8 +23,8 @@ export default {
   theme: 'ink',
   source: 'Manual pp. 8–9 · Elaboración propia',
   html: `
-    <p class="concept">Ecosistema de servicios · marco de Lusch y Nambisan</p>
     <h2 class="title in" style="--i:0">Todo está relacionado</h2>
+    <p class="body in" style="--i:1;margin-top:16px;max-width:1400px">Ecosistema de servicios: la red de quienes dan y reciben algo, con reglas compartidas (marco de Lusch y Nambisan).</p>
     <div class="abs node-label" data-node="centro"><p class="pill lime" style="font-size:34px">Spotify</p></div>
     ${actors.map(a => `<div class="abs node-label" data-node="${a.id}"><p class="pill ${a.c}">${a.name}</p></div>`).join('')}
     <div class="abs row" style="left:128px;bottom:110px;gap:12px;flex-wrap:wrap;width:1664px">
